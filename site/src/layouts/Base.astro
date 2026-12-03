@@ -21,7 +21,7 @@ const canonical = new URL(href(lang, page), site).toString();
 const fullTitle = title ? `${title} | Mahmut Burak ASLANTAŞ` : `Mahmut Burak ASLANTAŞ — ${t(lang, 'site.tagline')}`;
 const desc = description || t(lang, 'site.description');
 // WhatsApp önizlemeyi önbellekte tutar: görsel değişince ?v= artırılır.
-const ogImage = image || `${site}/img/og.jpg?v=2`;
+const ogImage = image || `${site}/img/og.jpg?v=3`;
 const ogDefault = !image;
 
 const csp = [
