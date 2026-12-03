@@ -1,6 +1,6 @@
 // Yasal metinler: uygulamadaki features/legal/texts.js'in kopyası (mobil depo). Birini değiştirince ötekini de güncelle
 // ve SURUM'u artır. Sitede sipariş alanları "Sipariş sırasında belirtilir" olarak görünür.
-export const SURUM = '2026-11-01.5';
+export const SURUM = '2026-12-03';
 
 export const SATICI = {
   unvan: 'Mahmut Burak Aslantaş (Bağlamagram)',
@@ -39,7 +39,7 @@ Gold Üyelik; satın alınan paketteki ders sayısı kadar hocayla birebir canl�
 Güncel ücretler, satın alma ekranında ve internet sitesinde vergiler dahil olarak gösterilir. Ödeme banka havalesi/EFT ile ya da Shopier aracılığıyla kredi veya banka kartıyla yapılabilir; havale/EFT ile ödemede indirimli fiyat uygulanır. Kartla ödemede kart bilgileri Shopier'in güvenli ödeme sayfasına girilir ve Bağlamagram'a ulaşmaz; kartla ödemelerde Shopier'in kullanım koşulları da geçerlidir. Havale/EFT ile ödemede Kullanıcı, alıcı adını ve IBAN'ı kontrol etmekle yükümlüdür; yanlış hesaba yapılan ödemelerden Bağlamagram sorumlu değildir. "Ödeme yaptım" bildirimi yalnız bilgilendirmedir; paket veya üyelik, ödeme Bağlamagram'ın hesabına geçip doğrulandıktan sonra açılır. Bağlamagram ücretleri ileriye dönük olarak değiştirebilir; değişiklik, ödemesi yapılmış paketleri etkilemez. Silver Üyelik bir aylıktır ve kendiliğinden yenilenmez; süresi bitince Kullanıcı dilerse yeniden satın alır.
 
 6. Ders Planlama, Erteleme ve Katılım
-Ders günü ve saati, öğrencinin tercihleri ve hocanın uygunluğuna göre birlikte belirlenir; belirlenen haftalık ders saati öğrenci adına ayrılır. Öğrenci, dersini en geç ders saatinden 6 (altı) saat önce Platform üzerinden erteleme isteği göndererek veya hocasına yazarak erteleyebilir. Ders saatine 6 saatten az kala yapılan iptaller ile haber verilmeden derse katılınmaması hâlinde o ders yapılmış sayılır ve paketteki ders hakkından düşülür. Öğrencinin 15 dakikadan fazla gecikmesi hâlinde ders yapılmış sayılabilir; geç başlayan ders, ders saatinin sonunda biter. Öğrencinin internet bağlantısı, cihazı, kamerası veya mikrofonundan kaynaklanan aksaklıklar nedeniyle yapılamayan dersler yapılmış sayılır. Hocanın iptal ettiği veya hocadan ya da Bağlamagram'dan kaynaklanan nedenlerle yapılamayan dersler için telafi dersi planlanır; telafi mümkün olmazsa o dersin bedeli iade edilir.
+Ders günü ve saati, öğrencinin tercihleri ve hocanın uygunluğuna göre birlikte belirlenir; belirlenen haftalık ders saati öğrenci adına ayrılır. Öğrenci, dersini en geç ders saatinden 4 (dört) saat önce Platform üzerinden erteleme isteği göndererek veya hocasına yazarak erteleyebilir. Ders saatine 4 saatten az kala yapılan iptaller ile haber verilmeden derse katılınmaması hâlinde o ders yapılmış sayılır ve paketteki ders hakkından düşülür. Öğrencinin 15 dakikadan fazla gecikmesi hâlinde ders yapılmış sayılabilir; geç başlayan ders, ders saatinin sonunda biter. Öğrencinin internet bağlantısı, cihazı, kamerası veya mikrofonundan kaynaklanan aksaklıklar nedeniyle yapılamayan dersler yapılmış sayılır. Hocanın iptal ettiği veya hocadan ya da Bağlamagram'dan kaynaklanan nedenlerle yapılamayan dersler için telafi dersi planlanır; telafi mümkün olmazsa o dersin bedeli iade edilir.
 
 7. Paket Geçerlilik Süresi
 ${PAKET_SURESI} Bu süre içinde kullanılmayan ders hakları, hocadan kaynaklanan aksaklıklar dışında sona erer ve bedeli iade edilmez. Sağlık sorunu gibi belgelenen haklı nedenlerle Bağlamagram süreyi uzatabilir.
@@ -179,7 +179,7 @@ Madde 4 · İfa
 ${IFA}
 
 Madde 5 · Ders planlama, erteleme ve katılım
-Alıcı, dersini en geç ders saatinden 6 saat önce erteleyebilir. Ders saatine 6 saatten az kala yapılan iptaller ile haber verilmeden derse katılınmaması hâlinde ders yapılmış sayılır ve paketteki ders hakkından düşülür. Alıcının internet bağlantısı veya cihazından kaynaklanan aksaklıklar nedeniyle yapılamayan dersler yapılmış sayılır. Satıcıdan veya hocadan kaynaklanan nedenlerle yapılamayan dersler için telafi dersi planlanır; telafi mümkün olmazsa o dersin bedeli iade edilir.
+Alıcı, dersini en geç ders saatinden 4 saat önce erteleyebilir. Ders saatine 4 saatten az kala yapılan iptaller ile haber verilmeden derse katılınmaması hâlinde ders yapılmış sayılır ve paketteki ders hakkından düşülür. Alıcının internet bağlantısı veya cihazından kaynaklanan aksaklıklar nedeniyle yapılamayan dersler yapılmış sayılır. Satıcıdan veya hocadan kaynaklanan nedenlerle yapılamayan dersler için telafi dersi planlanır; telafi mümkün olmazsa o dersin bedeli iade edilir.
 
 Madde 6 · Cayma hakkı
 ${CAYMA}
