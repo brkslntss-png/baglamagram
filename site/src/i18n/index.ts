@@ -1,17 +1,17 @@
 // Dil altyapısı: Türkçe kök adreslerde (/hakkinda.html), diğer diller önekli (/en/hakkinda.html).
 import { ui, type UIKey } from './ui';
 
-export const LANGS = ['tr', 'en', 'de', 'ru'] as const;
+export const LANGS = ['tr', 'en', 'de', 'ru', 'ja'] as const;
 export type Lang = (typeof LANGS)[number];
 export const OTHER_LANGS = LANGS.filter((l) => l !== 'tr') as Exclude<Lang, 'tr'>[];
 
-export const LANG_NAMES: Record<Lang, string> = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'Русский' };
-export const LOCALE: Record<Lang, string> = { tr: 'tr-TR', en: 'en-US', de: 'de-DE', ru: 'ru-RU' };
-export const OG_LOCALE: Record<Lang, string> = { tr: 'tr_TR', en: 'en_US', de: 'de_DE', ru: 'ru_RU' };
+export const LANG_NAMES: Record<Lang, string> = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'Русский', ja: '日本語' };
+export const LOCALE: Record<Lang, string> = { tr: 'tr-TR', en: 'en-US', de: 'de-DE', ru: 'ru-RU', ja: 'ja-JP' };
+export const OG_LOCALE: Record<Lang, string> = { tr: 'tr_TR', en: 'en_US', de: 'de_DE', ru: 'ru_RU', ja: 'ja_JP' };
 
-/** Arayüz metni. Çevirisi yoksa Türkçesi. {name} yer tutucuları doldurulur. */
+/** Arayüz metni. Çevirisi yoksa Türkçesi (Japoncada önce İngilizcesi). {name} yer tutucuları doldurulur. */
 export function t(lang: Lang, key: UIKey, vars?: Record<string, string | number>): string {
-  let s: string = (ui[lang] as Record<string, string>)[key] ?? (ui.tr as Record<string, string>)[key] ?? key;
+  let s: string = (ui[lang] as Record<string, string>)[key] ?? (lang === 'ja' ? (ui.en as Record<string, string>)[key] : undefined) ?? (ui.tr as Record<string, string>)[key] ?? key;
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
   return s;
 }
@@ -25,7 +25,7 @@ export function href(lang: Lang, page = ''): string {
 
 /** Bir adresin dilini ve dil öneki olmadan sayfa yolunu bulur. */
 export function splitPath(pathname: string): { lang: Lang; page: string } {
-  const m = pathname.match(/^\/(en|de|ru)(?:\/|$)(.*)$/);
+  const m = pathname.match(/^\/(en|de|ru|ja)(?:\/|$)(.*)$/);
   if (m) return { lang: m[1] as Lang, page: m[2] || '' };
   return { lang: 'tr', page: pathname.replace(/^\/+/, '') };
 }
