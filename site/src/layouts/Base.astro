@@ -114,7 +114,7 @@ const csp = [
         const saved = localStorage.getItem('bg_lang');
         const dismissed = sessionStorage.getItem('bg_hint_closed');
         const nav = (navigator.language || 'tr').slice(0, 2);
-        const want = ['tr', 'en', 'de', 'ru'].includes(nav) ? nav : 'en';
+        const want = ['tr', 'en', 'de', 'ru', 'ja'].includes(nav) ? nav : 'en';
         if (!saved && !dismissed && want !== pageLang) {
           const hint = document.querySelector<HTMLElement>('[data-lang-hint]');
           const link = hint?.querySelector<HTMLElement>(`[data-hint-lang="${want}"]`);

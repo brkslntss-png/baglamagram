@@ -12,6 +12,10 @@ type Q = {
   text: Record<Lang, string>;
   author?: Record<Lang, string>;
 };
+type QIn = {
+  text: Omit<Record<Lang, string>, 'ja'>;
+  author?: Omit<Record<Lang, string>, 'ja'>;
+};
 
 // Rusça seçiliyken yazar adları Kiril alfabesiyle gösterilir.
 const AUTHOR_RU: Record<string, string> = {
@@ -55,7 +59,7 @@ const quote = (
   de: string,
   ru: string,
   author: string,
-): Q => ({
+): QIn => ({
   text: { tr, en, de, ru },
   author: {
     tr: author,
@@ -65,7 +69,7 @@ const quote = (
   },
 });
 
-export const QUOTES: Q[] = [
+const RAW: QIn[] = [
   // MBA'ya ait korunacak üç söz
   {
     text: {
@@ -365,6 +369,83 @@ export const QUOTES: Q[] = [
     'Fyodor Dostoevsky',
   ),
 ];
+
+// Japonca: sözler Türkçesine göre; çevirisi yoksa İngilizcesi.
+const JA: Record<string, string> = {
+  'Sabırla bekleyen taş üstünde gül açtırır.': '辛抱強く待つ者は、石の上にもバラを咲かせる。',
+  'Hüzün de bir misafirdir; gelir, geçer, izi kalır.': '悲しみもまた客である。来て、去り、跡を残す。',
+  'Gölgen boyunu aşsa da güneş batınca hükmü biter.': '影が背丈を超えても、日が沈めばその支配は終わる。',
+  'Müziğin olduğu yerde kötülük barınmaz.': '音楽のあるところに悪は宿らない。',
+  'Gönül kimi severse, aşk onda güzeldir.': '心が愛する人のうちで、愛は美しい。',
+  'Sanat görüneni tekrarlamak değil, görünür kılmaktır.': '芸術は見えるものを再現するのではなく、見えるようにするのだ。',
+  'Her şeyden önce kendine karşı dürüst ol.': '何よりもまず、自分自身に誠実であれ。',
+  'Bildiğim tek şey, hiçbir şey bilmediğimdir.': '私が知っている唯一のことは、私が何も知らないということだ。',
+  'Nereye gidersen git, bütün kalbinle git.': 'どこへ行くにも、心をこめて行け。',
+  'Yaşamak için bir nedeni olan kişi, hemen her nasıla katlanabilir.': '生きる理由を持つ者は、ほとんどどんな生き方にも耐えられる。',
+  'Hayatımız, düşüncelerimizin rengini alır.': '人生は、思考の色に染まる。',
+  'Binlerce kilometrelik yolculuk tek bir adımla başlar.': '千里の道も一歩から。',
+  'Dün akıllıydım, dünyayı değiştirmek istedim. Bugün bilgeyim, kendimi değiştiriyorum.': '昨日の私は賢かったので、世界を変えたいと思った。今日の私は賢明なので、自分を変えている。',
+  'Sevelim, sevilelim; dünya kimseye kalmaz.': '愛し、愛されよう。この世は誰のものにもならない。',
+  'Hayatta en hakiki mürşit ilimdir.': '人生における最も真の導き手は、科学である。',
+  'Müzik, söylenemeyeni ve susulması imkânsız olanı ifade eder.': '音楽は、言葉にできず、しかも黙っていることのできないものを表現する。',
+  'Bilmek yetmez, uygulamalıyız. İstemek yetmez, yapmalıyız.': '知るだけでは足りない、用いなければならない。望むだけでは足りない、行わなければならない。',
+  'Kendin ol; diğer herkes zaten alınmış.': '自分らしくあれ。ほかの人の役はもう埋まっている。',
+  'Hayal gücü bilgiden daha önemlidir.': '想像力は知識よりも大切だ。',
+  'Öğrenmek zihni asla tüketmez.': '学ぶことは決して心を疲れさせない。',
+  'Mükemmellik bir eylem değil, bir alışkanlıktır.': '卓越とは行為ではなく、習慣である。',
+  'Bizi rahatsız eden şeyler olaylar değil, olaylara ilişkin düşüncelerimizdir.': '人を悩ませるのは物事そのものではなく、物事についての考えである。',
+  'Vakit bulamıyoruz değil; vaktimizin çoğunu boşa harcıyoruz.': '人生が短いのではない。私たちがその多くを浪費しているのだ。',
+  'Yatmaya erken, kalkmaya erken; insanı sağlıklı, varlıklı ve bilge yapar.': '早寝早起きは、人を健康に、豊かに、賢くする。',
+  'Neredeyse bütün insanlar zorluklara dayanabilir; karakterlerini sınamak istiyorsanız onlara güç verin.': 'ほとんどの人は逆境に耐えられる。人の品性を試したいなら、権力を与えてみよ。',
+  'Karanlık karanlığı kovamaz; bunu ancak ışık yapabilir. Nefret nefreti kovamaz; bunu ancak sevgi yapabilir.': '闇は闇を追い払えない。それができるのは光だけだ。憎しみは憎しみを追い払えない。それができるのは愛だけだ。',
+  'Dünyadaki en güzel şeyler görülemez, hatta dokunulamaz; kalple hissedilir.': '世界で最も美しいものは、見ることも触れることもできない。心で感じるものだ。',
+  'Kendine güven.': '自分を信じよ。',
+  'İnsanların çoğu sessiz bir çaresizlik içinde yaşar.': 'たいていの人は、静かな絶望のうちに生きている。',
+  'İnsan ancak yüreğiyle baktığında doğruyu görebilir; asıl önemli olan gözle görülmez.': '心で見なければ、ものはよく見えない。いちばん大切なことは目に見えない。',
+  'Çalışmak, sevginin görünür hâle gelmesidir.': '働くことは、目に見えるようになった愛である。',
+  'Bulutlar hayatıma artık fırtına getirmek için değil, gün batımıma renk katmak için giriyor.': '雲が私の人生にやって来るのは、雨や嵐をもたらすためではなく、夕焼けの空に色を添えるためだ。',
+  'Güzellik dünyayı kurtaracak.': '美は世界を救う。',
+};
+
+const AUTHOR_JA: Record<string, string> = {
+  'Mahmut Burak Aslantaş': 'マフムト・ブラク・アスランタシュ',
+  'Cervantes': 'セルバンテス',
+  'Miguel de Cervantes': 'ミゲル・デ・セルバンテス',
+  'Neşet Ertaş': 'ネシェト・エルタシュ',
+  'Paul Klee': 'パウル・クレー',
+  'William Shakespeare': 'ウィリアム・シェイクスピア',
+  'Sokrates': 'ソクラテス',
+  'Konfüçyüs': '孔子',
+  'Friedrich Nietzsche': 'フリードリヒ・ニーチェ',
+  'Marcus Aurelius': 'マルクス・アウレリウス',
+  'Lao Tzu': '老子',
+  'Mevlânâ Celâleddîn-i Rûmî': 'ジャラール・ウッディーン・ルーミー',
+  'Yunus Emre': 'ユヌス・エムレ',
+  'Mustafa Kemal Atatürk': 'ムスタファ・ケマル・アタテュルク',
+  'Victor Hugo': 'ヴィクトル・ユゴー',
+  'Johann Wolfgang von Goethe': 'ヨハン・ヴォルフガング・フォン・ゲーテ',
+  'Oscar Wilde': 'オスカー・ワイルド',
+  'Albert Einstein': 'アルベルト・アインシュタイン',
+  'Leonardo da Vinci': 'レオナルド・ダ・ヴィンチ',
+  'Aristoteles': 'アリストテレス',
+  'Epiktetos': 'エピクテトス',
+  'Seneca': 'セネカ',
+  'Benjamin Franklin': 'ベンジャミン・フランクリン',
+  'Abraham Lincoln': 'エイブラハム・リンカーン',
+  'Martin Luther King Jr.': 'マーティン・ルーサー・キング・ジュニア',
+  'Helen Keller': 'ヘレン・ケラー',
+  'Ralph Waldo Emerson': 'ラルフ・ワルド・エマーソン',
+  'Henry David Thoreau': 'ヘンリー・デイヴィッド・ソロー',
+  'Antoine de Saint-Exupéry': 'アントワーヌ・ド・サン＝テグジュペリ',
+  'Khalil Gibran': 'カリール・ジブラーン',
+  'Rabindranath Tagore': 'ラビンドラナート・タゴール',
+  'Fyodor Dostoevsky': 'フョードル・ドストエフスキー',
+};
+
+export const QUOTES: Q[] = RAW.map((q) => ({
+  text: { ...q.text, ja: JA[q.text.tr] ?? q.text.en },
+  author: q.author ? { ...q.author, ja: AUTHOR_JA[q.author.tr] ?? q.author.en } : undefined,
+}));
 
 /** Yılın gününe göre söz. Dört dilde aynı indeks kullanılır. */
 export function quoteIndexFor(date = new Date()) {

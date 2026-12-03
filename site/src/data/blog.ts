@@ -9,17 +9,17 @@ type Block = { type: 'p' | 'h2' | 'h3' | 'note'; text: string };
 export type Post = { slug: string; page: string; date: string; cat: 'egitim' | 'teknik' | 'teknoloji'; image: string; title: string; blocks: Block[] };
 
 const TR = tr as { slug: string; page: string; date: string; cat: Post['cat']; image: string; title: string; blocks: [Block['type'], string][] }[];
-const T: Record<Exclude<Lang, 'tr'>, Record<string, { title: string; blocks: string[] }>> = { en, de, ru };
+const T: Record<'en' | 'de' | 'ru', Record<string, { title: string; blocks: string[] }>> = { en, de, ru };
 
 export const CATS: Record<Post['cat'], Record<Lang, string>> = {
-  egitim: { tr: 'Eğitim', en: 'Education', de: 'Unterricht', ru: 'Обучение' },
-  teknik: { tr: 'Teknik bilgi', en: 'Technical notes', de: 'Technik', ru: 'Техника' },
-  teknoloji: { tr: 'Teknoloji', en: 'Technology', de: 'Technologie', ru: 'Технологии' },
+  egitim: { tr: 'Eğitim', en: 'Education', de: 'Unterricht', ru: 'Обучение', ja: 'レッスン' },
+  teknik: { tr: 'Teknik bilgi', en: 'Technical notes', de: 'Technik', ru: 'Техника', ja: '技術メモ' },
+  teknoloji: { tr: 'Teknoloji', en: 'Technology', de: 'Technologie', ru: 'Технологии', ja: 'テクノロジー' },
 };
 
 export function posts(lang: Lang): Post[] {
   return TR.map((p) => {
-    const tx = lang === 'tr' ? null : T[lang][p.slug];
+    const tx = lang === 'tr' ? null : (T[lang as keyof typeof T] ?? T.en)[p.slug]; // Japoncası yok: İngilizcesi
     return {
       ...p,
       title: tx?.title ?? p.title,

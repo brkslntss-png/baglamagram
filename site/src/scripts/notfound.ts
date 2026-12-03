@@ -5,9 +5,9 @@ const path = location.pathname;
 if (path.startsWith('/portal')) {
   location.replace('/portal/');
 } else {
-  const m = path.match(/^\/(en|de|ru)\//);
+  const m = path.match(/^\/(en|de|ru|ja)\//);
   if (m) {
-    const lang = m[1] as 'en' | 'de' | 'ru';
+    const lang = m[1] as 'en' | 'de' | 'ru' | 'ja';
     const d = ui[lang];
     const set = (sel: string, v?: string) => { const el = document.querySelector(sel); if (el && v) el.textContent = v; };
     set('[data-nf-title]', d['nf.title']);
