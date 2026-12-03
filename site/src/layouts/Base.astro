@@ -20,7 +20,9 @@ const site = 'https://baglamagram.com.tr';
 const canonical = new URL(href(lang, page), site).toString();
 const fullTitle = title ? `${title} | Mahmut Burak ASLANTAŞ` : `Mahmut Burak ASLANTAŞ — ${t(lang, 'site.tagline')}`;
 const desc = description || t(lang, 'site.description');
-const ogImage = image || `${site}/img/og.jpg`;
+// WhatsApp önizlemeyi önbellekte tutar: görsel değişince ?v= artırılır.
+const ogImage = image || `${site}/img/og.jpg?v=2`;
+const ogDefault = !image;
 
 const csp = [
   "default-src 'self'",
@@ -59,8 +61,14 @@ const csp = [
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    {ogDefault ? <meta property="og:image:type" content="image/jpeg" /> : null}
+    {ogDefault ? <meta property="og:image:width" content="1200" /> : null}
+    {ogDefault ? <meta property="og:image:height" content="630" /> : null}
+    <meta property="og:image:alt" content={fullTitle} />
     <meta property="og:locale" content={OG_LOCALE[lang]} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     {jsonLd ? <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} /> : null}
   </head>
   <body>
