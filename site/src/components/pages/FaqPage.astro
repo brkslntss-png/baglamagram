@@ -1,0 +1,45 @@
+---
+// Sık sorulan sorular (alt bilgide "Keşfet" altında). Sorular paketler sayfasındakilerle aynı;
+// paketler kapalıyken fiyat ve ödemeyle ilgili olanlar gösterilmez.
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import { href, t, type Lang } from '../../i18n';
+import { PAKETLER_ACIK } from '../../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const sorular = PAKETLER_ACIK ? [1, 2, 3, 4, 5, 6, 7] : [1, 2, 3, 6];
+---
+<Base title={t(lang, 'pk.faq.title')} description={t(lang, 'faq.lead')}>
+  <section class="page-hero">
+    <div class="container narrow">
+      <h1 class="title-xl">{t(lang, 'pk.faq.title')}</h1>
+      <p class="lead">{t(lang, 'faq.lead')}</p>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container narrow">
+      <div class="faq reveal">
+        {sorular.map((n, i) => (
+          <details open={i === 0}>
+            <summary>{t(lang, `pk.q${n}` as any)}<Icon name="chevron-right" size={18} /></summary>
+            <p>{t(lang, `pk.a${n}` as any)}</p>
+          </details>
+        ))}
+      </div>
+      <p class="more">{t(lang, 'faq.more')} <a href={href(lang, 'online-egitim.html') + '#basvuru'}>{t(lang, 'footer.trial')}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .faq { display: grid; gap: 10px; }
+  .faq details { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); transition: border-color 0.2s; }
+  .faq details[open] { border-color: var(--gold-line); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; font-weight: 600; font-size: 16.5px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary :global(.icon) { color: var(--gold); transition: transform 0.2s; flex-shrink: 0; }
+  .faq details[open] summary :global(.icon) { transform: rotate(90deg); }
+  .faq p { padding: 0 20px 18px; color: var(--text-2); font-size: 15.5px; line-height: 1.6; }
+  .more { margin-top: 28px; text-align: center; color: var(--text-2); }
+  .more a { color: var(--gold-2); font-weight: 600; }
+</style>
