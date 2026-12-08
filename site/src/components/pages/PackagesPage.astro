@@ -27,6 +27,10 @@ const gold4 = paketler.find((p) => p.id === 'gold4')!;
 const silver = paketler.find((p) => p.id === 'silver')!;
 const dersBasi = gold4.havale / gold4.ders;
 const deneme = href(lang, 'online-egitim.html') + '#basvuru';
+// Fiyatlar Yönetim → Ders fiyatları'ndan da değişebilir (Firestore ayarlar/fiyatlar; uygulama features/access/plans.js).
+// Sayfa yayındaki varsayılanlarla çizilir, açılınca güncel fiyatlar okunup data-f alanlarına yazılır (aşağıdaki betik).
+// data-tpl: içinde {p} {q} {n} {a} {b} yer tutucuları olan metin (dilin kendi kalıbı).
+const tpl = (k: string, v: Record<string, string>) => t(lang, k as any, v);
 
 const adimlar = [
   ['user-plus', 'pk.s1'],
@@ -72,7 +76,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
         </div>
         <ul class="chips">
           <li><Icon name="video" size={15} />{t(lang, 'pk.chip.live')}</li>
-          <li><Icon name="gift" size={15} />{t(lang, 'pk.chip.off', indirim)}</li>
+          <li><Icon name="gift" size={15} /><span data-f="indirim" data-tpl={tpl('pk.chip.off', { a: '{a}', b: '{b}' })}>{t(lang, 'pk.chip.off', indirim)}</span></li>
           <li><Icon name="shield-check" size={15} />{t(lang, 'pk.chip.safe')}</li>
         </ul>
       </div>
@@ -299,10 +303,10 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
             <h3 class="serif">{t(lang, p.key)}</h3>
             <div class="price">
               <span class="muted small-label">{t(lang, 'packages.transfer')}</span>
-              <strong>{fiyat(p.havale)}{p.uyelik === 'silver' ? <small> {t(lang, 'packages.month')}</small> : null}</strong>
-              {p.uyelik === 'gold' ? <span class="per">{t(lang, 'pk.perLesson', { p: fiyat(p.havale / (p as any).ders) })}</span> : null}
-              <span class="save-row"><span class="save">{t(lang, 'packages.off', { n: p.oran })}</span><span class="gain">{t(lang, 'pk.save', { p: fiyat(p.kart - p.havale) })}</span></span>
-              <span class="muted card-price">
+              <strong><span data-f="havale" data-p={p.id}>{fiyat(p.havale)}</span>{p.uyelik === 'silver' ? <small> {t(lang, 'packages.month')}</small> : null}</strong>
+              {p.uyelik === 'gold' ? <span class="per" data-f="perHavale" data-p={p.id} data-tpl={tpl('pk.perLesson', { p: '{p}' })}>{t(lang, 'pk.perLesson', { p: fiyat(p.havale / (p as any).ders) })}</span> : null}
+              <span class="save-row"><span class="save" data-f="oran" data-p={p.id} data-tpl={tpl('packages.off', { n: '{n}' })}>{t(lang, 'packages.off', { n: p.oran })}</span><span class="gain" data-f="fark" data-p={p.id} data-tpl={tpl('pk.save', { p: '{p}' })}>{t(lang, 'pk.save', { p: fiyat(p.kart - p.havale) })}</span></span>
+              <span class="muted card-price" data-f="kart" data-p={p.id} data-tpl={p.uyelik === 'gold' ? tpl('pk.cardPer', { p: '{p}', q: '{q}' }) : tpl('packages.card', { p: '{p}' })}>
                 {p.uyelik === 'gold'
                   ? t(lang, 'pk.cardPer', { p: fiyat(p.kart), q: fiyat(p.kart / (p as any).ders) })
                   : t(lang, 'packages.card', { p: fiyat(p.kart) })}
@@ -362,8 +366,8 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
             <tr class="price-row">
               <th scope="row">{t(lang, 'pk.cmp.price')}</th>
               <td>{t(lang, 'pk.cmp.free')}</td>
-              <td>{t(lang, 'pk.cmp.perMonth', { p: fiyat(silver.havale) })}</td>
-              <td class="c-gold">{t(lang, 'pk.perLesson', { p: fiyat(dersBasi) })}</td>
+              <td data-f="havale" data-p="silver" data-tpl={tpl('pk.cmp.perMonth', { p: '{p}' })}>{t(lang, 'pk.cmp.perMonth', { p: fiyat(silver.havale) })}</td>
+              <td class="c-gold" data-f="perHavale" data-p="gold4" data-tpl={tpl('pk.perLesson', { p: '{p}' })}>{t(lang, 'pk.perLesson', { p: fiyat(dersBasi) })}</td>
             </tr>
             <tr class="cta-row">
               <td></td>
@@ -407,7 +411,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
           <article class="card trust">
             <span class="icon-tile"><Icon name={icon} size={20} /></span>
             <h3>{t(lang, `${k}.t` as any)}</h3>
-            <p>{t(lang, `${k}.d` as any, indirim)}</p>
+            <p data-f={k === 'pk.tr2' ? 'indirim' : undefined} data-tpl={k === 'pk.tr2' ? tpl(`${k}.d`, { a: '{a}', b: '{b}' }) : undefined}>{t(lang, `${k}.d` as any, indirim)}</p>
           </article>
         ))}
       </div>
@@ -603,6 +607,8 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
 
 <script>
   import { olay } from '../../scripts/olay';
+  import { guncelFiyatlariYaz } from '../../scripts/fiyatlar';
   olay('site_paketler');
+  guncelFiyatlariYaz();
   document.querySelectorAll('[data-kayit]').forEach((a) => a.addEventListener('click', () => olay('site_kayit_tikla')));
 </script>

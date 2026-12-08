@@ -1,6 +1,6 @@
 // Yasal metinler: uygulamadaki features/legal/texts.js'in kopyası (mobil depo). Birini değiştirince ötekini de güncelle
 // ve SURUM'u artır. Sitede sipariş alanları "Sipariş sırasında belirtilir" olarak görünür.
-export const SURUM = '2026-12-03';
+export const SURUM = '2026-12-08';
 
 export const SATICI = {
   unvan: 'Mahmut Burak Aslantaş (Bağlamagram)',
@@ -51,13 +51,13 @@ Cayma hakkı, Mesafeli Satış Sözleşmesi'nde ve 6502 sayılı Tüketicinin Ko
 Canlı dersler, ders kayıtları, veri saklama, ödeme ve bildirimler üçüncü taraf hizmetlerle (ör. Whereby, Google Firebase, Google Drive, YouTube, Shopier) sağlanır; bu hizmetlerin kendi koşulları geçerlidir ve Bağlamagram bu hizmetlerdeki kesinti veya hatalardan sorumlu değildir. Canlı derslere katılmak için kamera ve mikrofon izni gerekir. Öğrenci, derslerin, kendisinin daha sonra tekrar izleyebilmesi amacıyla Bağlamagram tarafından kaydedilebileceğini ve bu kayıtların yalnız kendisine, velisine ve hocasına açık tutulacağını kabul eder. Öğrencinin dersleri kendisi kaydetmesi, ders kayıtlarını indirmesi veya üçüncü kişilerle paylaşması yasaktır.
 
 10. Kullanıcı İçerikleri
-Ödev kayıtları ve videoları, profil fotoğrafı, mesajlar ve Kullanıcının yüklediği diğer içeriklerin hukuki sorumluluğu Kullanıcıya aittir. Kullanıcı, bu içeriklerin eğitim hizmetinin sunulması amacıyla saklanmasına ve hocası tarafından dinlenip değerlendirilmesine izin verir. Bağlamagram, depolama alanını yönetmek için değerlendirilmiş eski ödev kayıtlarını ve videolarını silebilir; yazılı geri bildirimler ve puanlar saklı kalır. Hukuka veya bu Şartlara aykırı içerikler bildirimsiz kaldırılabilir.
+Ödev kayıtları ve videoları, profil fotoğrafı, mesajlar ve Kullanıcının yüklediği diğer içeriklerin hukuki sorumluluğu Kullanıcıya aittir. Kullanıcı, bu içeriklerin eğitim hizmetinin sunulması amacıyla saklanmasına ve hocası tarafından dinlenip değerlendirilmesine izin verir. Ödev kayıtları ve videoları, depolama alanını yönetmek amacıyla yüklendikten 7 gün sonra kendiliğinden silinir; hoca bunları daha önce de silebilir. Yazılı geri bildirimler ve puanlar saklı kalır. Hukuka veya bu Şartlara aykırı içerikler bildirimsiz kaldırılabilir.
 
 11. Fikri Mülkiyet
 Platformdaki yazılım, tasarım, oyunlar, karakterler, görseller, notalar, ders içerikleri, ders kayıtları ve yöntemler Bağlamagram'a veya lisans verenlerine aittir ve 5846 sayılı Fikir ve Sanat Eserleri Kanunu başta olmak üzere ilgili mevzuatla korunur. Kullanıcıya yalnız kişisel eğitimi için, devredilemez ve münhasır olmayan bir kullanım izni verilir. İçeriklerin izinsiz kopyalanması, indirilmesi, ekran görüntüsü veya ekran kaydı alınması, çoğaltılması, satılması, başka platformlarda paylaşılması veya ticari amaçla kullanılması yasaktır. Eğitim amacıyla yer verilen üçüncü kişilere ait eser ve kayıtların hakları sahiplerine aittir; hak sahiplerinin bildirimi üzerine içerik incelenir ve gerekirse kaldırılır.
 
 12. Yasaklı Kullanımlar
-Kullanıcı; Platformun kaynak kodlarını tersine mühendisliğe tabi tutmayacağını, güvenliğini aşmaya veya hizmeti aksatmaya çalışmayacağını, otomatik araçlarla veri toplamayacağını, sıralamaları ve sonuçları hileyle değiştirmeyeceğini, hocalara ve diğer kullanıcılara yönelik hakaret, taciz veya hukuka aykırı davranışlarda bulunmayacağını kabul eder.
+Kullanıcı; Platformun kaynak kodlarını tersine mühendisliğe tabi tutmayacağını, güvenliğini aşmaya veya hizmeti aksatmaya çalışmayacağını, otomatik araçlarla veri toplamayacağını, sıralamaları ve sonuçları hileyle değiştirmeyeceğini, hocalara ve diğer kullanıcılara yönelik hakaret, taciz veya hukuka aykırı davranışlarda bulunmayacağını kabul eder. Mesajlaşma yalnız eğitimle ilgili iletişim için kullanılır; reklam, istenmeyen toplu mesaj, hakaret, taciz veya müstehcenlik içeren mesaj ve fotoğraf gönderilemez. Kullanıcı rahatsız edici bir yazışmayı bildirebilir ve kişiyi engelleyebilir; bu kurallara uymayan kullanıcının mesajlaşması veya hesabı kısıtlanabilir.
 
 13. Yapay Zekâ Hoca
 "Hoca" bölümündeki yanıtlar yapay zekâ tarafından otomatik olarak üretilir; hatalı veya eksik olabilir ve Bağlamagram'ın ya da bir hocanın görüşünü yansıtmaz. Bu yanıtlar profesyonel, tıbbi, hukuki veya mali tavsiye değildir. Yapay zekâ ile kişisel veya hassas bilgilerinizi paylaşmayın.
@@ -209,13 +209,14 @@ Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. ma
 
 1. İşlenen kişisel veriler
 Kimlik ve iletişim: ad, soyad, e-posta, telefon, profil fotoğrafı.
-Eğitim: ders, paket ve devam bilgileri, ödevler, ödev ses ve video kayıtları, canlı ders kayıtları, pratik, oyun ve test sonuçları, hocanın notları ve geri bildirimleri, ders saati tercihleri.
+Eğitim: ders, paket ve devam bilgileri, ödevler, ödev ses ve video kayıtları, canlı ders kayıtları, pratik, oyun ve test sonuçları, saz ilerlemesi, hocanın notları, geri bildirimleri ve gönderdiği notalar, aylık gelişim raporları, ders saati tercihleri.
+Mesajlaşma: mesaj içerikleri ve mesajlarda gönderilen fotoğraflar, kiminle ve ne zaman yazışıldığı, okundu ve yazıyor bilgisi, arkadaşlık istekleri, engelleme kayıtları ve bildirilen (şikâyet edilen) sohbetler.
 Ödeme: ödeme bildirimleri, tutar, ödeme yöntemi ve sipariş numaraları. Kart bilgileri Bağlamagram tarafından işlenmez; kartla ödeme Shopier'in güvenli sayfasında yapılır.
 Veli bilgileri: 18 yaşından küçük öğrencilerde velinin adı ve e-postası.
 Cihaz ve kullanım: cihaz modeli, işletim sistemi, uygulama sürümü, bildirim anahtarları, uygulama hata kayıtları ve kişiyi doğrudan tanımlamayan kullanım istatistikleri.
 
 2. İşleme amaçları
-Üyelik ve hesabın oluşturulması ve yönetilmesi; derslerin planlanması ve verilmesi; ders kayıtlarının ve eğitim içeriklerinin öğrenciye sunulması; ödevlerin değerlendirilmesi; ödemelerin alınması ve doğrulanması; ders, ödeme ve paket bildirimlerinin gönderilmesi; talep ve şikâyetlerin yanıtlanması; Platformun güvenliğinin sağlanması, hataların giderilmesi ve hizmetin iyileştirilmesi; hukuki yükümlülüklerin yerine getirilmesi.
+Üyelik ve hesabın oluşturulması ve yönetilmesi; derslerin planlanması ve verilmesi; ders kayıtlarının ve eğitim içeriklerinin öğrenciye sunulması; ödevlerin değerlendirilmesi; ödemelerin alınması ve doğrulanması; ders, ödeme ve paket bildirimlerinin gönderilmesi; talep ve şikâyetlerin yanıtlanması; öğrencinin hocasıyla, Bağlamagram'la ve kabul ettiği arkadaşlarıyla mesajlaşmasının sağlanması ve bildirilen sohbetlerin güvenlik amacıyla incelenmesi; aylık gelişim raporlarının öğrenciye ve velisine gönderilmesi; Platformun güvenliğinin sağlanması, hataların giderilmesi ve hizmetin iyileştirilmesi; hukuki yükümlülüklerin yerine getirilmesi.
 
 3. Hukuki sebepler
 Kişisel veriler, KVKK'nın 5. maddesinin 2. fıkrası uyarınca; sözleşmenin kurulması ve ifası için gerekli olması (c), hukuki yükümlülüğün yerine getirilmesi (ç), bir hakkın tesisi, kullanılması veya korunması (e) ve temel hak ve özgürlüklere zarar vermemek kaydıyla meşru menfaat (f) hukuki sebeplerine dayanılarak işlenir.
@@ -224,10 +225,10 @@ Kişisel veriler, KVKK'nın 5. maddesinin 2. fıkrası uyarınca; sözleşmenin 
 Kişisel veriler; mobil uygulama, web portalı, internet sitesindeki formlar, canlı ders ve ödev yükleme araçları ve ödeme altyapısı üzerinden elektronik ortamda toplanır.
 
 5. Aktarım
-Kişisel veriler; hizmetin sunulması için öğrencinin hocasıyla ve 18 yaşından küçük öğrencilerde velisiyle; barındırma, veri saklama ve bildirim hizmeti aldığımız Google LLC (Firebase), canlı ders hizmeti aldığımız Whereby ve kartla ödeme altyapısı Shopier ile; yetkili kamu kurum ve kuruluşlarıyla, KVKK'nın 8. ve 9. maddelerine uygun olarak paylaşılabilir. Barındırma ve bazı hizmet sağlayıcıların sunucuları yurt dışında bulunduğundan, veriler KVKK'nın 9. maddesinde öngörülen şartlara uygun olarak yurt dışına aktarılabilir.
+Mesajlar yalnız yazışmanın taraflarına açıktır; bir sohbet bildirildiğinde, son 30 mesajı yalnız güvenlik amacıyla Bağlamagram tarafından incelenir. Kişisel veriler; hizmetin sunulması için öğrencinin hocasıyla ve 18 yaşından küçük öğrencilerde velisiyle; barındırma, veri saklama ve bildirim hizmeti aldığımız Google LLC (Firebase), canlı ders hizmeti aldığımız Whereby ve kartla ödeme altyapısı Shopier ile; yetkili kamu kurum ve kuruluşlarıyla, KVKK'nın 8. ve 9. maddelerine uygun olarak paylaşılabilir. Barındırma ve bazı hizmet sağlayıcıların sunucuları yurt dışında bulunduğundan, veriler KVKK'nın 9. maddesinde öngörülen şartlara uygun olarak yurt dışına aktarılabilir.
 
 6. Saklama süresi
-Kişisel veriler, işleme amacının gerektirdiği süre boyunca ve ilgili mevzuatta öngörülen saklama süreleri kadar saklanır; süre sonunda silinir, yok edilir veya anonim hâle getirilir. Ödev kayıtları ve videoları, depolama alanını yönetmek amacıyla değerlendirildikten sonra silinebilir.
+Kişisel veriler, işleme amacının gerektirdiği süre boyunca ve ilgili mevzuatta öngörülen saklama süreleri kadar saklanır; süre sonunda silinir, yok edilir veya anonim hâle getirilir. Ödev kayıtları ve videoları yüklendikten 7 gün sonra kendiliğinden silinir. Mesajlar gönderildikten 3 ay, mesajlarda gönderilen fotoğraflar 1 gün, kabul edilmeyen arkadaşlık istekleri 30 gün ve incelenmek üzere ayrılan bildirilmiş sohbetler 3 ay sonra kendiliğinden silinir; taraflardan biri sohbeti silerse sohbet iki taraftan da silinir. Hesap silindiğinde mesajlaşma kayıtları da silinir.
 
 7. Haklarınız
 KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı ${SATICI.eposta} adresine iletebilirsiniz; başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.`;
