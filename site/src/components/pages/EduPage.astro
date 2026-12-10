@@ -473,6 +473,19 @@ const mock = {
     }
   });
 
+  // Sertifikadaki QR (…/online-egitim?s=BG-…): numara kutuya yazılır, sorgulama bölümüne gidilir ve kendiliğinden sorgulanır
+  {
+    const qs = new URLSearchParams(location.search);
+    const gelen = normalizeNo(qs.get('s') || qs.get('sertifika') || '');
+    const input = certForm?.querySelector<HTMLInputElement>('input[name=no]');
+    if (gelen && certForm && input) {
+      input.value = gelen;
+      document.getElementById('sertifika')?.scrollIntoView({ block: 'start' });
+      if (typeof certForm.requestSubmit === 'function') certForm.requestSubmit();
+      else certForm.dispatchEvent(new Event('submit', { cancelable: true }));
+    }
+  }
+
   // Başvuruyu Firestore'a (basvurular, kaynak: site) yazar; kurallar girişsiz eklemeye izin verir, tarih sunucu saati.
   const LEVEL: Record<string, string> = { sifir: 'Hiç bilmiyorum', temel: 'Başlangıç', ileri: 'İleri' };
   async function saveToApp(d: FormData) {
