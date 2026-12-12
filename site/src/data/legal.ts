@@ -1,10 +1,10 @@
 // Yasal metinler: uygulamadaki features/legal/texts.js'in kopyası (mobil depo). Birini değiştirince ötekini de güncelle
 // ve SURUM'u artır. Sitede sipariş alanları "Sipariş sırasında belirtilir" olarak görünür.
-export const SURUM = '2026-12-08';
+export const SURUM = '2026-12-12';
 
 export const SATICI = {
   unvan: 'Mahmut Burak Aslantaş (Bağlamagram)',
-  adres: '', // Burak verecek
+  adres: 'Meydan Mahallesi, Edebali Caddesi, Helin Apartmanı No: 9',
   telefon: '0533 506 0921',
   eposta: 'baglamagram@gmail.com',
   web: 'https://baglamagram.com.tr',
@@ -207,31 +207,49 @@ Sürüm: ${SURUM}
 
 Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi uyarınca, veri sorumlusu sıfatıyla ${SATICI.unvan} ("Bağlamagram") tarafından hazırlanmıştır.
 
+Veri sorumlusu: ${SATICI.unvan}
+Adres: ${adres()}
+E-posta: ${SATICI.eposta} · Telefon: ${SATICI.telefon}
+
 1. İşlenen kişisel veriler
-Kimlik ve iletişim: ad, soyad, e-posta, telefon, profil fotoğrafı.
-Eğitim: ders, paket ve devam bilgileri, ödevler, ödev ses ve video kayıtları, canlı ders kayıtları, pratik, oyun ve test sonuçları, saz ilerlemesi, hocanın notları, geri bildirimleri ve gönderdiği notalar, aylık gelişim raporları, ders saati tercihleri.
+Kimlik ve iletişim: ad, soyad, e-posta, telefon, profil fotoğrafı. Deneme dersi başvurusunda formda yazılan ad, telefon ve not.
+Eğitim: ders, paket ve devam bilgileri; ders saati tercihleri; ödevler, ödev ses ve video kayıtları; alıştırma ödevlerinin sonuçları ve cevapların ayrıntısı (ör. söylenen notaların sapması, yazılan dikte); canlı ders kayıtlarının bağlantıları; pratik, oyun ve test sonuçları; saz ilerlemesi; hocanın notları, geri bildirimleri ve gönderdiği notalar; aylık gelişim raporları; sertifika sınavlarının sonuçları ve hocanın puanlaması; verilen sertifikalar (ad, program, tarih, sertifika numarası).
 Mesajlaşma: mesaj içerikleri ve mesajlarda gönderilen fotoğraflar, kiminle ve ne zaman yazışıldığı, okundu ve yazıyor bilgisi, arkadaşlık istekleri, engelleme kayıtları ve bildirilen (şikâyet edilen) sohbetler.
-Ödeme: ödeme bildirimleri, tutar, ödeme yöntemi ve sipariş numaraları. Kart bilgileri Bağlamagram tarafından işlenmez; kartla ödeme Shopier'in güvenli sayfasında yapılır.
+Yapay zekâ hoca: BurakAI Hoca'ya yazılan sorular ve gönderilen görseller.
+Ödeme: ödeme bildirimleri, tutar, ödeme yöntemi, sipariş numaraları ve sözleşme onay kayıtları. Kart bilgileri Bağlamagram tarafından işlenmez; kartla ödeme Shopier'in güvenli sayfasında yapılır.
 Veli bilgileri: 18 yaşından küçük öğrencilerde velinin adı ve e-postası.
-Cihaz ve kullanım: cihaz modeli, işletim sistemi, uygulama sürümü, bildirim anahtarları, uygulama hata kayıtları ve kişiyi doğrudan tanımlamayan kullanım istatistikleri.
+Hesap güvenliği: iki adımlı doğrulama yöntemi, doğrulama kodları ve doğrulayıcı uygulama anahtarı, doğrulanmış oturumların giriş zamanları, uygulamanın son açıldığı zaman.
+Cihaz ve kullanım: cihaz modeli, işletim sistemi, uygulama sürümü, bildirim anahtarları, cihazın ve uygulamanın bütünlüğünün doğrulanması için Google'ın ürettiği sonuç (Android'de Play Integrity, web portalında reCAPTCHA), uygulama hata kayıtları, hata bildirimlerinde eklenen ekran görüntüleri ve kişiyi doğrudan tanımlamayan kullanım istatistikleri.
+
+Mikrofon ve kamera: akort, solfej, entonasyon, ses tekrarı ve benzeri araçlarda mikrofon sesi yalnız cihazda, anında işlenir; ses kaydedilmez ve sunucuya gönderilmez. Sunucuya yalnız öğrencinin kendisinin gönderdiği ödev kayıtları ve alıştırma ödevi sonuçları gider. Canlı derste kamera ve mikrofon Whereby üzerinden kullanılır. Ses alanı ve oyun ilerlemesinin ayrıntısı cihazda tutulur; oyun ilerlemesinin kısa özeti hocanın görebilmesi için hesaba yazılır.
 
 2. İşleme amaçları
-Üyelik ve hesabın oluşturulması ve yönetilmesi; derslerin planlanması ve verilmesi; ders kayıtlarının ve eğitim içeriklerinin öğrenciye sunulması; ödevlerin değerlendirilmesi; ödemelerin alınması ve doğrulanması; ders, ödeme ve paket bildirimlerinin gönderilmesi; talep ve şikâyetlerin yanıtlanması; öğrencinin hocasıyla, Bağlamagram'la ve kabul ettiği arkadaşlarıyla mesajlaşmasının sağlanması ve bildirilen sohbetlerin güvenlik amacıyla incelenmesi; aylık gelişim raporlarının öğrenciye ve velisine gönderilmesi; Platformun güvenliğinin sağlanması, hataların giderilmesi ve hizmetin iyileştirilmesi; hukuki yükümlülüklerin yerine getirilmesi.
+Üyelik ve hesabın oluşturulması ve yönetilmesi; derslerin planlanması ve verilmesi; ders kayıtlarının ve eğitim içeriklerinin öğrenciye sunulması; ödevlerin ve alıştırmaların değerlendirilmesi; sertifika sınavlarının yapılması, sertifikaların düzenlenmesi ve doğrulanabilmesi; ödemelerin alınması ve doğrulanması; ders, ödeme ve paket bildirimlerinin gönderilmesi; talep ve şikâyetlerin yanıtlanması; öğrencinin hocasıyla, Bağlamagram'la ve kabul ettiği arkadaşlarıyla mesajlaşmasının sağlanması ve bildirilen sohbetlerin güvenlik amacıyla incelenmesi; yapay zekâ hocanın sorulara cevap vermesi; aylık gelişim raporlarının öğrenciye ve velisine gönderilmesi; hocanın öğrencinin çalışmasını takip edebilmesi; hesapların ve Platformun güvenliğinin sağlanması (iki adımlı doğrulama, isteklerin gerçek uygulamadan geldiğinin doğrulanması, kötüye kullanımın önlenmesi); hataların giderilmesi ve hizmetin iyileştirilmesi; hukuki yükümlülüklerin yerine getirilmesi.
 
 3. Hukuki sebepler
-Kişisel veriler, KVKK'nın 5. maddesinin 2. fıkrası uyarınca; sözleşmenin kurulması ve ifası için gerekli olması (c), hukuki yükümlülüğün yerine getirilmesi (ç), bir hakkın tesisi, kullanılması veya korunması (e) ve temel hak ve özgürlüklere zarar vermemek kaydıyla meşru menfaat (f) hukuki sebeplerine dayanılarak işlenir.
+Kişisel veriler, KVKK'nın 5. maddesinin 2. fıkrası uyarınca; sözleşmenin kurulması ve ifası için gerekli olması (c), hukuki yükümlülüğün yerine getirilmesi (ç), bir hakkın tesisi, kullanılması veya korunması (e) ve temel hak ve özgürlüklere zarar vermemek kaydıyla meşru menfaat (f) hukuki sebeplerine dayanılarak işlenir. Hesap güvenliği, hata kayıtları ve kullanım istatistikleri meşru menfaate; ders, ödev, ödeme ve mesajlaşma verileri sözleşmenin ifasına dayanır.
 
 4. Toplama yöntemi
-Kişisel veriler; mobil uygulama, web portalı, internet sitesindeki formlar, canlı ders ve ödev yükleme araçları ve ödeme altyapısı üzerinden elektronik ortamda toplanır.
+Kişisel veriler; mobil uygulama, web portalı, internet sitesindeki formlar, canlı ders, ödev ve alıştırma araçları, mesajlaşma, yapay zekâ hoca ve ödeme altyapısı üzerinden, otomatik ya da kısmen otomatik yollarla elektronik ortamda toplanır.
 
-5. Aktarım
-Mesajlar yalnız yazışmanın taraflarına açıktır; bir sohbet bildirildiğinde, son 30 mesajı yalnız güvenlik amacıyla Bağlamagram tarafından incelenir. Kişisel veriler; hizmetin sunulması için öğrencinin hocasıyla ve 18 yaşından küçük öğrencilerde velisiyle; barındırma, veri saklama ve bildirim hizmeti aldığımız Google LLC (Firebase), canlı ders hizmeti aldığımız Whereby ve kartla ödeme altyapısı Shopier ile; yetkili kamu kurum ve kuruluşlarıyla, KVKK'nın 8. ve 9. maddelerine uygun olarak paylaşılabilir. Barındırma ve bazı hizmet sağlayıcıların sunucuları yurt dışında bulunduğundan, veriler KVKK'nın 9. maddesinde öngörülen şartlara uygun olarak yurt dışına aktarılabilir.
+5. Kimler görebilir ve aktarım
+Öğrencinin eğitim, ödev, devam, ödeme ve son açılış bilgilerini hocası ve Bağlamagram görür; 18 yaşından küçük öğrencilerde velisi ders, devam, ödev, ödeme ve rapor bilgilerini görür. Sertifika sınavlarının sonuçlarını yalnız hoca ve Bağlamagram görür. Mesajlar yalnız yazışmanın taraflarına açıktır; bir sohbet bildirildiğinde son 30 mesajı yalnız güvenlik amacıyla Bağlamagram tarafından incelenir. Profil fotoğrafının küçük bir kopyası, kişinin hocası ve yazıştığı kişilerce görülür. Oyun sıralamalarında öteki kullanıcılar adın ve soyadın yalnız ilk harflerini (ör. "Mah… As…") ve puanı görür; e-posta görünmez. Sertifika numarasıyla yapılan doğrulamada sitede yalnız adın ve soyadın ilk iki harfi, program ve tarih görünür.
+
+Kişisel veriler, hizmetin sunulması için aşağıdaki hizmet sağlayıcılarla ve yetkili kamu kurum ve kuruluşlarıyla, KVKK'nın 8. ve 9. maddelerine uygun olarak paylaşılabilir:
+- Google LLC (ABD) ve bağlı şirketleri: barındırma, veritabanı, dosya saklama, kimlik doğrulama, bildirimler ve sunucu işlevleri (Firebase, Google Cloud); doğrulama kodu e-postaları (Gmail); canlı ders kayıtlarının saklandığı Google Drive; uygulama ve cihaz bütünlüğünün doğrulanması (Play Integrity, reCAPTCHA); yapay zekâ hocanın cevapları (Gemini).
+- Vercel Inc. (ABD): yapay zekâ hocaya sorulan soruların Google'a iletildiği sunucu.
+- 650 Industries Inc. (Expo, ABD): mobil uygulama bildirimlerinin iletilmesi.
+- Whereby AS (Norveç): canlı ders görüntülü görüşmesi.
+- Shopier (Türkiye): kartla ödeme.
+- GitHub Inc. (ABD): internet sitesinin ve web portalının yayınlanması.
+
+Bu sağlayıcıların sunucuları yurt dışında bulunabildiğinden, kişisel veriler KVKK'nın 9. maddesinde öngörülen usul ve şartlara uygun olarak yurt dışına aktarılabilir. BurakAI Hoca'ya ve mesajlara kimlik numarası, sağlık bilgisi gibi özel nitelikli veriler yazmamanızı rica ederiz.
 
 6. Saklama süresi
-Kişisel veriler, işleme amacının gerektirdiği süre boyunca ve ilgili mevzuatta öngörülen saklama süreleri kadar saklanır; süre sonunda silinir, yok edilir veya anonim hâle getirilir. Ödev kayıtları ve videoları yüklendikten 7 gün sonra kendiliğinden silinir. Mesajlar gönderildikten 3 ay, mesajlarda gönderilen fotoğraflar 1 gün, kabul edilmeyen arkadaşlık istekleri 30 gün ve incelenmek üzere ayrılan bildirilmiş sohbetler 3 ay sonra kendiliğinden silinir; taraflardan biri sohbeti silerse sohbet iki taraftan da silinir. Hesap silindiğinde mesajlaşma kayıtları da silinir.
+Kişisel veriler, işleme amacının gerektirdiği süre boyunca ve ilgili mevzuatta öngörülen saklama süreleri kadar saklanır; süre sonunda silinir, yok edilir veya anonim hâle getirilir. Ödev kayıtları ve videoları yüklendikten 7 gün sonra kendiliğinden silinir; ödevin puanı ve yazılı geri bildirimi kalır. Mesajlar gönderildikten 3 ay, mesajlarda gönderilen fotoğraflar 1 gün, kabul edilmeyen arkadaşlık istekleri 30 gün ve incelenmek üzere ayrılan bildirilmiş sohbetler 3 ay sonra kendiliğinden silinir; taraflardan biri sohbeti silerse sohbet iki taraftan da silinir. Doğrulama kodları 10 dakika geçerlidir. BurakAI Hoca'ya sorulan sorular Bağlamagram tarafından saklanmaz. Sertifika kayıtları, sertifikanın doğrulanabilmesi için süresiz saklanır; iptal edilen sertifika doğrulamada geçersiz görünür. Ödeme ve sözleşme kayıtları vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır. Hesap silindiğinde hesaba bağlı eğitim, mesajlaşma, profil fotoğrafı ve ödeme bildirimi kayıtları silinir; mevzuat gereği saklanması gerekenler bu süre boyunca saklanır.
 
 7. Haklarınız
-KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı ${SATICI.eposta} adresine iletebilirsiniz; başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.`;
+KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, KVKK'nın 7. maddesindeki şartlar çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı yazılı olarak ${adres()} adresine ya da Platformda kayıtlı e-posta adresinizden ${SATICI.eposta} adresine iletebilirsiniz; başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.`;
 
 /** Belge listesi: anahtar → { baslik, metin(siparis) } */
 export const BELGELER = {
