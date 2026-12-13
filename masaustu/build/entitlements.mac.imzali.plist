@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Apple Developer kimliğiyle İMZALI derlemenin yetkileri (masaustu.yml, imzalı yol).
+     entitlements.mac.plist ile aynı, yalnız disable-library-validation yok: imzalı derlemede Electron çatısı
+     aynı ekip kimliğiyle imzalandığı için gerekmez, açık bırakmak başka kütüphanelerin yüklenmesine izin verir.
+     İmzasız (ad-hoc) derleme package.json'daki entitlements.mac.plist'i kullanmaya devam eder. -->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+  <true/>
+  <key>com.apple.security.device.camera</key>
+  <true/>
+  <key>com.apple.security.device.audio-input</key>
+  <true/>
+</dict>
+</plist>

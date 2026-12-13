@@ -105,7 +105,10 @@ jobs:
           if [ "$PLATFORM" = mac ]; then
             if [ -n "${MAC_CSC_LINK:-}" ]; then
               echo "Apple Developer kimliğiyle imzalanıyor"
-              CSC_LINK="$MAC_CSC_LINK" CSC_KEY_PASSWORD="${MAC_CSC_KEY_PASSWORD:-}" npx electron-builder --mac --publish never
+              # İmzalı derlemede disable-library-validation yetkisi olmayan plist kullanılır
+              CSC_LINK="$MAC_CSC_LINK" CSC_KEY_PASSWORD="${MAC_CSC_KEY_PASSWORD:-}" npx electron-builder --mac --publish never \
+                -c.mac.entitlements=build/entitlements.mac.imzali.plist \
+                -c.mac.entitlementsInherit=build/entitlements.mac.imzali.plist
             else
               echo "İmza sırrı yok: ad-hoc imzayla derleniyor"
               unset APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
