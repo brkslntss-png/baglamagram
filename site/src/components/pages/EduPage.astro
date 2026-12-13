@@ -5,15 +5,27 @@ import { href, LOCALE, t, type Lang } from '../../i18n';
 import { APP, FORMSPREE, MASAUSTU, WHATSAPP } from '../../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const features = [
-  ['video', 'edu.f.live'],
-  ['moon', 'edu.f.time'],
-  ['mic', 'edu.f.hw'],
-  ['sparkles', 'edu.f.ai'],
-  ['gamepad-2', 'edu.f.tools'],
-  ['message-circle', 'edu.f.chat'],
+// Ayrıcalıklar: ziyaretçiyi deneme dersine çeken altı neden
+const perks = [
+  ['video', 'edu.a.live'],
+  ['audio-lines', 'edu.a.listen'],
+  ['message-circle', 'edu.a.after'],
+  ['music-4', 'edu.a.turk'],
+  ['moon', 'edu.a.time'],
+  ['trophy', 'edu.a.progress'],
 ] as const;
-const portal = ['edu.portal.i1', 'edu.portal.i2', 'edu.portal.i3', 'edu.portal.i4'] as const;
+// Mikrofonla dinleyen araçlar (nasıl çalıştıkları anlatılmaz; yalnız ne yaptıkları)
+const listens = ['edu.l.i1', 'edu.l.i2', 'edu.l.i3', 'edu.l.i4'] as const;
+// Uygulamada neler var: dört grup, kısa maddeler (sayı verilmez)
+const groups = [
+  { icon: 'mic', key: 'edu.c.g1', n: 5 },
+  { icon: 'book-open', key: 'edu.c.g2', n: 5 },
+  { icon: 'gamepad-2', key: 'edu.c.g3', n: 4 },
+  { icon: 'graduation-cap', key: 'edu.c.g4', n: 5 },
+] as const;
+const steps = [1, 2, 3] as const;
+// Sazım: uygulamadaki saz ilerlemesinin aşamaları (uygulamanın kendi çizimleri), sırayla belirir
+const sazlar = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 // iPhone kurulum kılavuzu: Safari → ••• → Paylaş → Ana Ekrana Ekle → Ekle (ekran görüntüleri /img/ios/)
 const LOGIN_URL = 'https://baglamagram.com.tr/portal/?e=Login';
 const iosSteps = [1, 2, 3, 4, 5] as const;
@@ -22,43 +34,232 @@ const masaustu = [
   { os: 'win', icon: 'windows', diger: 'mac', digerIcon: 'apple', digerMetin: 'mas.otherMac' },
   { os: 'mac', icon: 'apple', diger: 'win', digerIcon: 'windows', digerMetin: 'mas.otherWin' },
 ] as const;
-const mock = {
-  tr: { hi: 'Merhaba', next: 'Sıradaki ders', when: 'Bugün 19:00', hw: 'Ödevin var', hwt: 'Uşşak dizisi', streak: '5 gün seri', tabs: ['Ana Sayfa', 'Dersler', 'Pratik', 'Hoca', 'Profil'] },
-  en: { hi: 'Hello', next: 'Next lesson', when: 'Today 7:00 PM', hw: 'Homework', hwt: 'Uşşak scale', streak: '5-day streak', tabs: ['Home', 'Lessons', 'Practice', 'Teacher', 'Profile'] },
-  de: { hi: 'Hallo', next: 'Nächste Stunde', when: 'Heute 19:00', hw: 'Hausaufgabe', hwt: 'Uşşak-Leiter', streak: '5 Tage Serie', tabs: ['Start', 'Stunden', 'Üben', 'Lehrer', 'Profil'] },
-  ru: { hi: 'Привет', next: 'Следующий урок', when: 'Сегодня 19:00', hw: 'Задание', hwt: 'Лад Ушшак', streak: 'Серия 5 дней', tabs: ['Главная', 'Уроки', 'Практика', 'Учитель', 'Профиль'] },
-  ja: { hi: 'こんにちは', next: '次のレッスン', when: '今日 19:00', hw: '宿題', hwt: 'Uşşakの音階', streak: '5日連続', tabs: ['ホーム', 'レッスン', '練習', '先生', 'プロフィール'] },
-}[lang];
 ---
-<Base title={t(lang, 'edu.title')} description={t(lang, 'edu.lead')}>
+<Base title={t(lang, 'edu.title')} description={t(lang, 'edu.h.lead')}>
   <section class="page-hero">
     <div class="container hero">
       <div class="hero-text">
-        <div class="stores">
-          <button class="apk" type="button" data-ios-open aria-haspopup="dialog"><Icon name="apple" size={17} /><span>{t(lang, 'edu.ios')}</span></button>
-          <a class="apk" href={APP.apk} rel="noopener" data-apk><Icon name="android" size={17} /><span>{t(lang, 'edu.apk')}</span><small>{t(lang, 'edu.apkVer', { v: APP.version })}</small></a>
-          <a class="apk" href={MASAUSTU.win} rel="noopener" data-mas="win"><Icon name="windows" size={15} /><span>{t(lang, 'edu.win')}</span></a>
-          <a class="apk" href={MASAUSTU.mac} rel="noopener" data-mas="mac"><Icon name="apple" size={17} /><span>{t(lang, 'edu.mac')}</span></a>
-        </div>
-        <h1 class="title-xl">{t(lang, 'edu.title')}</h1>
-        <p class="lead">{t(lang, 'edu.lead')}</p>
+        <span class="eyebrow">{t(lang, 'edu.h.eyebrow')}</span>
+        <h1 class="title-xl">{t(lang, 'edu.h.title')}</h1>
+        <p class="lead">{t(lang, 'edu.h.lead')}</p>
         <div class="cta">
-          <a class="btn btn-gold" href="/portal/"><Icon name="log-in" size={18} />{t(lang, 'edu.login')}</a>
-          <a class="btn btn-ghost" href={href(lang, 'magaza.html')}><Icon name="shopping-bag" size={18} />{t(lang, 'edu.apply')}</a>
-          <a class="btn btn-ghost" href="#sertifika"><Icon name="badge-check" size={18} />{t(lang, 'edu.certBtn')}</a>
+          <a class="btn btn-gold btn-big" href="#basvuru"><Icon name="gift" size={19} />{t(lang, 'edu.h.cta')}</a>
+          <a class="btn btn-ghost" href="/portal/"><Icon name="log-in" size={18} />{t(lang, 'edu.h.login')}</a>
+        </div>
+        <ul class="badges">
+          <li><Icon name="check" size={16} class="gold" />{t(lang, 'edu.h.b1')}</li>
+          <li><Icon name="check" size={16} class="gold" />{t(lang, 'edu.h.b2')}</li>
+          <li><Icon name="check" size={16} class="gold" />{t(lang, 'edu.h.b3')}</li>
+        </ul>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone phone-back"><img src="/img/egitim/oyunlar.webp" alt="" width="600" height="1304" loading="eager" decoding="async" /></div>
+        <div class="phone phone-front"><img src="/img/egitim/solfej.webp" alt="" width="600" height="1167" loading="eager" decoding="async" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow center">{t(lang, 'edu.why.eyebrow')}</span>
+        <h2 class="title-lg">{t(lang, 'edu.why.title')}</h2>
+      </div>
+      <div class="grid grid-3 reveal">
+        {perks.map(([icon, k]) => (
+          <article class="card feature">
+            <span class="icon-tile"><Icon name={icon} size={22} /></span>
+            <h3>{t(lang, `${k}.t` as any)}</h3>
+            <p>{t(lang, `${k}.d` as any)}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container listen reveal">
+      <div class="listen-head">
+        <span class="eyebrow">{t(lang, 'edu.l.eyebrow')}</span>
+        <h2 class="title-lg">{t(lang, 'edu.l.title')}</h2>
+        <p class="lead">{t(lang, 'edu.l.lead')}</p>
+      </div>
+      <figure class="staff">
+        <img src="/img/egitim/solfej-porte.webp" alt={t(lang, 'edu.l.alt')} width="1073" height="215" loading="lazy" decoding="async" />
+        <figcaption>
+          <span><i class="dot ok"></i>{t(lang, 'edu.l.ok')}</span>
+          <span><i class="dot near"></i>{t(lang, 'edu.l.near')}</span>
+          <span><i class="dot bad"></i>{t(lang, 'edu.l.bad')}</span>
+          <span><i class="dot miss"></i>{t(lang, 'edu.l.miss')}</span>
+        </figcaption>
+      </figure>
+      <ul class="listen-list">
+        {listens.map((k) => (
+          <li><h3>{t(lang, `${k}.t` as any)}</h3><p>{t(lang, `${k}.d` as any)}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container saz reveal">
+      <div class="saz-text">
+        <span class="eyebrow">{t(lang, 'edu.s.eyebrow')}</span>
+        <h2 class="title-lg">{t(lang, 'edu.s.title')}</h2>
+        <p class="lead">{t(lang, 'edu.s.lead')}</p>
+        <p class="muted">{t(lang, 'edu.s.d2')}</p>
+      </div>
+      <div class="saz-art" aria-hidden="true">
+        {sazlar.map((n) => <img src={`/img/egitim/saz${n}.webp`} alt="" width="900" height="253" loading="lazy" decoding="async" style={`--i:${n - 1}`} />)}
+        <div class="saz-bar">{sazlar.map((n) => <i style={`--i:${n - 1}`}></i>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow center">{t(lang, 'edu.c.eyebrow')}</span>
+        <h2 class="title-lg">{t(lang, 'edu.c.title')}</h2>
+        <p class="lead">{t(lang, 'edu.c.lead')}</p>
+      </div>
+      <div class="content reveal">
+        <div class="phone phone-solo" aria-hidden="true"><img src="/img/egitim/dersler.webp" alt="" width="600" height="1304" loading="lazy" decoding="async" /></div>
+        <div class="groups">
+          {groups.map((g) => (
+            <article class="card group">
+              <h3><span class="icon-tile sm"><Icon name={g.icon} size={18} /></span>{t(lang, `${g.key}.t` as any)}</h3>
+              <ul>
+                {Array.from({ length: g.n }, (_, i) => <li>{t(lang, `${g.key}.i${i + 1}` as any)}</li>)}
+              </ul>
+            </article>
+          ))}
         </div>
       </div>
-      <div class="device" aria-hidden="true">
-        <div class="screen">
-          <div class="s-top"><span class="s-brand"></span><span class="s-dots"><i></i><i></i></span></div>
-          <div class="s-title">{mock.hi}</div>
-          <div class="s-card s-blue"><span class="s-ic"><Icon name="calendar" size={16} /></span><div><b>{mock.next}</b><small>{mock.when}</small></div></div>
-          <div class="s-card"><span class="s-ic s-orange"><Icon name="mic" size={16} /></span><div><b class="s-red">{mock.hw}</b><small>{mock.hwt}</small></div></div>
-          <div class="s-card"><span class="s-ic s-flame"><Icon name="flame" size={16} /></span><div><b>{mock.streak}</b><small>●●●●●○○</small></div></div>
-          <div class="s-tools"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i></div>
-          <div class="s-tab">{mock.tabs.map((x, i) => <span class={i === 0 ? 'on' : ''}>{x}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container teacher reveal">
+      <picture class="teacher-photo">
+        <source srcset="/img/portre-480.webp 480w, /img/portre-960.webp 960w" sizes="(max-width: 960px) 80vw, 420px" type="image/webp" />
+        <img src="/img/portre.jpg" alt={t(lang, 'edu.t.alt')} loading="lazy" decoding="async" />
+      </picture>
+      <div class="teacher-text">
+        <span class="eyebrow">{t(lang, 'edu.t.eyebrow')}</span>
+        <h2 class="title-lg">Mahmut Burak Aslantaş</h2>
+        <p class="role">{t(lang, 'site.tagline')}</p>
+        <p class="lead">{t(lang, 'edu.t.p')}</p>
+        <ul class="ticks">
+          <li><Icon name="graduation-cap" size={18} class="gold" />{t(lang, 'edu.t.i1')}</li>
+          <li><Icon name="mic-vocal" size={18} class="gold" />{t(lang, 'edu.t.i2')}</li>
+          <li><Icon name="tv" size={18} class="gold" />{t(lang, 'edu.t.i3')}</li>
+        </ul>
+        <a class="btn btn-ghost" href={href(lang, 'hakkinda.html')}><Icon name="user" size={18} />{t(lang, 'edu.t.more')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow center">{t(lang, 'edu.st.eyebrow')}</span>
+        <h2 class="title-lg">{t(lang, 'edu.st.title')}</h2>
+      </div>
+      <ol class="steps reveal">
+        {steps.map((n) => (
+          <li class="card step">
+            <span class="step-num">{n}</span>
+            <h3>{t(lang, `edu.st.s${n}.t` as any)}</h3>
+            <p>{t(lang, `edu.st.s${n}.d` as any)}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="steps-cta reveal">
+        <a class="btn btn-gold btn-big" href="#basvuru"><Icon name="gift" size={19} />{t(lang, 'edu.h.cta')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="basvuru">
+    <div class="container form-wrap reveal">
+      <div class="form-intro">
+        <span class="eyebrow">{t(lang, 'footer.trial')}</span>
+        <h2 class="title-lg">{t(lang, 'edu.form.title')}</h2>
+        <p class="lead">{t(lang, 'edu.form.lead')}</p>
+        <div class="card app-card">
+          <span class="icon-tile"><Icon name="smartphone" size={22} /></span>
+          <div><h3>{t(lang, 'edu.app.title')}</h3><p class="muted">{t(lang, 'edu.app.text')}</p></div>
         </div>
       </div>
+      <form class="card form" action={FORMSPREE} method="POST" data-apply data-sent={t(lang, 'edu.form.sent')} data-error={t(lang, 'edu.form.error')}>
+        <input type="hidden" name="_language" value={lang} />
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="field"><label for="f-name">{t(lang, 'edu.form.name')}</label><input id="f-name" class="input" type="text" name="ad_soyad" autocomplete="name" required maxlength="80" /></div>
+        <div class="field"><label for="f-tel">{t(lang, 'edu.form.phone')}</label><input id="f-tel" class="input" type="tel" name="telefon" autocomplete="tel" required maxlength="24" inputmode="tel" /></div>
+        <div class="two">
+          <div class="field"><label for="f-age">{t(lang, 'edu.form.age')}</label><input id="f-age" class="input" type="number" name="yas" min="16" max="99" required /></div>
+          <div class="field"><label for="f-job">{t(lang, 'edu.form.job')}</label><input id="f-job" class="input" type="text" name="meslek" maxlength="60" /></div>
+        </div>
+        <div class="field">
+          <label for="f-level">{t(lang, 'edu.form.level')}</label>
+          <select id="f-level" class="select" name="seviye" required>
+            <option value="" disabled selected>—</option>
+            <option value="sifir">{t(lang, 'edu.form.level0')}</option>
+            <option value="temel">{t(lang, 'edu.form.level1')}</option>
+            <option value="ileri">{t(lang, 'edu.form.level2')}</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">{t(lang, 'edu.form.msg')}</label><textarea id="f-msg" class="textarea" name="mesaj" rows="4" required maxlength="2000"></textarea></div>
+        <button class="btn btn-gold" type="submit"><Icon name="send" size={17} />{t(lang, 'edu.form.send')}</button>
+        <p class="note">{t(lang, 'edu.form.privacy')}</p>
+        <p class="status" role="status" aria-live="polite" data-status></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section-tight" id="indir">
+    <div class="container download reveal">
+      <div>
+        <h2 class="title-md">{t(lang, 'edu.d.title')}</h2>
+        <p class="muted">{t(lang, 'edu.d.lead')}</p>
+      </div>
+      <div class="stores">
+        <button class="apk" type="button" data-ios-open aria-haspopup="dialog"><Icon name="apple" size={17} /><span>{t(lang, 'edu.ios')}</span></button>
+        <a class="apk" href={APP.apk} rel="noopener" data-apk><Icon name="android" size={17} /><span>{t(lang, 'edu.apk')}</span></a>
+        <a class="apk" href={MASAUSTU.win} rel="noopener" data-mas="win"><Icon name="windows" size={15} /><span>{t(lang, 'edu.win')}</span></a>
+        <a class="apk" href={MASAUSTU.mac} rel="noopener" data-mas="mac"><Icon name="apple" size={17} /><span>{t(lang, 'edu.mac')}</span></a>
+      </div>
+      <a class="btn btn-gold" href="/portal/"><Icon name="log-in" size={18} />{t(lang, 'edu.login')}</a>
+    </div>
+  </section>
+
+  <section class="section-tight" id="sertifika">
+    <div class="container cert reveal">
+      <div class="cert-intro">
+        <span class="icon-tile"><Icon name="award" size={22} /></span>
+        <div>
+          <span class="eyebrow">{t(lang, 'edu.cert.eyebrow')}</span>
+          <h2 class="title-md">{t(lang, 'edu.cert.title')}</h2>
+          <p class="muted">{t(lang, 'edu.cert.lead')}</p>
+        </div>
+      </div>
+      <form class="cert-form" data-cert
+        data-wait={t(lang, 'edu.cert.wait')} data-btn={t(lang, 'edu.cert.btn')}
+        data-valid={t(lang, 'edu.cert.valid')} data-invalid={t(lang, 'edu.cert.invalid')}
+        data-invalid-text={t(lang, 'edu.cert.invalidText')} data-revoked={t(lang, 'edu.cert.revoked')}
+        data-holder={t(lang, 'edu.cert.holder')} data-program={t(lang, 'edu.cert.program')} data-date={t(lang, 'edu.cert.date')}
+        data-error={t(lang, 'edu.cert.error')} data-locale={LOCALE[lang]}
+        data-p-muzik={t(lang, 'edu.cert.p.muzik')} data-p-yetenek={t(lang, 'edu.cert.p.yetenek')}
+        data-p-baglama={t(lang, 'edu.cert.p.baglama')} data-p-yetenek_baglama={t(lang, 'edu.cert.p.yetenek_baglama')}>
+        <label for="c-no">{t(lang, 'edu.cert.label')}</label>
+        <div class="cert-row">
+          <input id="c-no" class="input" type="text" name="no" placeholder="BG-2026-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required />
+          <button class="btn btn-gold" type="submit"><Icon name="search" size={17} /><span data-cert-btn>{t(lang, 'edu.cert.btn')}</span></button>
+        </div>
+        <div class="cert-result" data-cert-result role="status" aria-live="polite" hidden></div>
+        <p class="note">{t(lang, 'edu.cert.privacy')}</p>
+      </form>
     </div>
   </section>
 
@@ -152,138 +353,99 @@ const mock = {
       </div>
     </dialog>
   ))}
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow center">{t(lang, 'nav.edu')}</span>
-        <h2 class="title-lg">{t(lang, 'edu.why')}</h2>
-      </div>
-      <div class="grid grid-3 reveal">
-        {features.map(([icon, k]) => (
-          <article class="card feature">
-            <span class="icon-tile"><Icon name={icon} size={22} /></span>
-            <h3>{t(lang, `${k}.t` as any)}</h3>
-            <p>{t(lang, `${k}.d` as any)}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section-tight">
-    <div class="container portal reveal">
-      <div>
-        <h2 class="title-md">{t(lang, 'edu.portal.title')}</h2>
-        <p class="muted">{t(lang, 'edu.portal.text')}</p>
-      </div>
-      <ul>
-        {portal.map((k) => <li><Icon name="check" size={18} class="gold" />{t(lang, k)}</li>)}
-      </ul>
-      <div class="portal-cta">
-        <a class="btn btn-gold" href="/portal/"><Icon name="log-in" size={18} />{t(lang, 'edu.login')}</a>
-        <a class="btn btn-ghost" href={href(lang, 'magaza.html')}><Icon name="shopping-bag" size={18} />{t(lang, 'edu.apply')}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="basvuru">
-    <div class="container form-wrap reveal">
-      <div class="form-intro">
-        <span class="eyebrow">{t(lang, 'footer.trial')}</span>
-        <h2 class="title-lg">{t(lang, 'edu.form.title')}</h2>
-        <p class="lead">{t(lang, 'edu.form.lead')}</p>
-        <div class="card app-card">
-          <span class="icon-tile"><Icon name="smartphone" size={22} /></span>
-          <div><h3>{t(lang, 'edu.app.title')}</h3><p class="muted">{t(lang, 'edu.app.text')}</p></div>
-        </div>
-      </div>
-      <form class="card form" action={FORMSPREE} method="POST" data-apply data-sent={t(lang, 'edu.form.sent')} data-error={t(lang, 'edu.form.error')}>
-        <input type="hidden" name="_language" value={lang} />
-        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <div class="field"><label for="f-name">{t(lang, 'edu.form.name')}</label><input id="f-name" class="input" type="text" name="ad_soyad" autocomplete="name" required maxlength="80" /></div>
-        <div class="field"><label for="f-tel">{t(lang, 'edu.form.phone')}</label><input id="f-tel" class="input" type="tel" name="telefon" autocomplete="tel" required maxlength="24" inputmode="tel" /></div>
-        <div class="two">
-          <div class="field"><label for="f-age">{t(lang, 'edu.form.age')}</label><input id="f-age" class="input" type="number" name="yas" min="16" max="99" required /></div>
-          <div class="field"><label for="f-job">{t(lang, 'edu.form.job')}</label><input id="f-job" class="input" type="text" name="meslek" maxlength="60" /></div>
-        </div>
-        <div class="field">
-          <label for="f-level">{t(lang, 'edu.form.level')}</label>
-          <select id="f-level" class="select" name="seviye" required>
-            <option value="" disabled selected>—</option>
-            <option value="sifir">{t(lang, 'edu.form.level0')}</option>
-            <option value="temel">{t(lang, 'edu.form.level1')}</option>
-            <option value="ileri">{t(lang, 'edu.form.level2')}</option>
-          </select>
-        </div>
-        <div class="field"><label for="f-msg">{t(lang, 'edu.form.msg')}</label><textarea id="f-msg" class="textarea" name="mesaj" rows="4" required maxlength="2000"></textarea></div>
-        <button class="btn btn-gold" type="submit"><Icon name="send" size={17} />{t(lang, 'edu.form.send')}</button>
-        <p class="note">{t(lang, 'edu.form.privacy')}</p>
-        <p class="status" role="status" aria-live="polite" data-status></p>
-      </form>
-    </div>
-  </section>
-
-  <section class="section-tight" id="sertifika">
-    <div class="container cert reveal">
-      <div class="cert-intro">
-        <span class="icon-tile"><Icon name="award" size={22} /></span>
-        <div>
-          <span class="eyebrow">{t(lang, 'edu.cert.eyebrow')}</span>
-          <h2 class="title-md">{t(lang, 'edu.cert.title')}</h2>
-          <p class="muted">{t(lang, 'edu.cert.lead')}</p>
-        </div>
-      </div>
-      <form class="cert-form" data-cert
-        data-wait={t(lang, 'edu.cert.wait')} data-btn={t(lang, 'edu.cert.btn')}
-        data-valid={t(lang, 'edu.cert.valid')} data-invalid={t(lang, 'edu.cert.invalid')}
-        data-invalid-text={t(lang, 'edu.cert.invalidText')} data-revoked={t(lang, 'edu.cert.revoked')}
-        data-holder={t(lang, 'edu.cert.holder')} data-program={t(lang, 'edu.cert.program')} data-date={t(lang, 'edu.cert.date')}
-        data-error={t(lang, 'edu.cert.error')} data-locale={LOCALE[lang]}
-        data-p-muzik={t(lang, 'edu.cert.p.muzik')} data-p-yetenek={t(lang, 'edu.cert.p.yetenek')}
-        data-p-baglama={t(lang, 'edu.cert.p.baglama')} data-p-yetenek_baglama={t(lang, 'edu.cert.p.yetenek_baglama')}>
-        <label for="c-no">{t(lang, 'edu.cert.label')}</label>
-        <div class="cert-row">
-          <input id="c-no" class="input" type="text" name="no" placeholder="BG-2026-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required />
-          <button class="btn btn-gold" type="submit"><Icon name="search" size={17} /><span data-cert-btn>{t(lang, 'edu.cert.btn')}</span></button>
-        </div>
-        <div class="cert-result" data-cert-result role="status" aria-live="polite" hidden></div>
-        <p class="note">{t(lang, 'edu.cert.privacy')}</p>
-      </form>
-    </div>
-  </section>
 </Base>
 
 <style>
-  .portal-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-  .stores { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
-  .stores .apk { margin-bottom: 0; }
+  .stores { display: flex; flex-wrap: wrap; gap: 10px; }
   button.apk { font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-  .apk { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 14px; border-radius: 999px; border: 1px solid var(--gold-line); background: rgba(210, 172, 99, 0.08); color: var(--gold-2); font-size: 14px; font-weight: 600; margin-bottom: 6px; transition: background 0.2s, border-color 0.2s; }
+  .apk { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 14px; border-radius: 999px; border: 1px solid var(--gold-line); background: rgba(210, 172, 99, 0.08); color: var(--gold-2); font-size: 14px; font-weight: 600; transition: background 0.2s, border-color 0.2s; }
   .apk:hover { background: rgba(210, 172, 99, 0.16); border-color: var(--gold); }
-  .apk small { font-size: 12px; font-weight: 500; color: var(--text-2); padding-left: 10px; border-left: 1px solid var(--line-2); }
   /* Telefonda bilgisayar uygulaması butonları gizli (exe/dmg telefonda işe yaramaz); tablette ve bilgisayarda görünür */
   @media (max-width: 640px) and (pointer: coarse) { .stores [data-mas] { display: none; } }
-  .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
-  .hero-text { display: flex; flex-direction: column; gap: 22px; }
-  .hero-text .title-xl { font-size: clamp(38px, 5.4vw, 72px); }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
-  /* Uygulama önizlemesi (HTML ile çizilmiş temsili ekran) */
-  .device { justify-self: center; width: 280px; aspect-ratio: 9 / 18.5; border-radius: 44px; padding: 10px; background: linear-gradient(160deg, #2a2a2e, #111113); border: 1px solid var(--line-2); box-shadow: 0 50px 120px -40px rgba(210, 172, 99, 0.35), var(--shadow); transform: rotate(3deg); }
-  .screen { height: 100%; border-radius: 34px; background: #f2f2f7; color: #1c1c1e; padding: 18px 14px 12px; display: flex; flex-direction: column; gap: 9px; overflow: hidden; font-family: var(--sans); }
-  .s-top { display: flex; justify-content: space-between; align-items: center; }
-  .s-brand { width: 82px; height: 15px; background: #1c1c1e; -webkit-mask: url('/img/wordmark.png') left center / contain no-repeat; mask: url('/img/wordmark.png') left center / contain no-repeat; }
-  .s-dots { display: flex; gap: 6px; } .s-dots i { width: 24px; height: 24px; border-radius: 50%; background: #34c759; } .s-dots i + i { background: #fff; border: 1px solid #e5e5ea; }
-  .s-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 2px; }
-  .s-card { display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 16px; padding: 11px; }
-  .s-card b { display: block; font-size: 12.5px; } .s-card small { font-size: 11px; color: #8a8a8e; }
-  .s-ic { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: #5856d6; color: #fff; }
-  .s-orange { background: #ff9500; } .s-flame { background: #ff3b30; } .s-red { color: #ff3b30; }
-  .s-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 4px 2px; }
-  .s-tools i { aspect-ratio: 1; border-radius: 12px; } .t1 { background: #ff9500; } .t2 { background: #34c759; } .t3 { background: #007aff; } .t4 { background: #ff3b30; }
-  .s-tab { margin-top: auto; display: flex; justify-content: space-between; background: rgba(255,255,255,0.9); border-radius: 22px; padding: 9px 8px; font-size: 8.5px; font-weight: 600; color: #1c1c1e; }
-  .s-tab .on { color: #007aff; }
+  /* Karşılama: solda vaat ve deneme dersi çağrısı, sağda uygulamanın gerçek ekranları */
+  .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+  .hero-text { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; min-width: 0; }
+  .hero-text .title-xl { font-size: clamp(38px, 5vw, 68px); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-big { height: auto; min-height: 56px; padding: 12px 28px; font-size: 17px; white-space: normal; text-align: center; }
+  .badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--text-2); font-size: 15px; }
+  .badges li { display: inline-flex; align-items: center; gap: 8px; }
+
+  .phone { border-radius: 38px; padding: 8px; background: linear-gradient(160deg, #2c2c30, #0f0f11); border: 1px solid var(--line-2); box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.03) inset; }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 30px; }
+  .phones { position: relative; justify-self: center; width: 330px; height: 600px; }
+  .phones::before { content: ''; position: absolute; inset: 10% -10% 0; background: radial-gradient(closest-side, rgba(210, 172, 99, 0.28), transparent); filter: blur(20px); }
+  .phone-back { position: absolute; width: 230px; right: 0; top: 0; transform: rotate(6deg); opacity: 0.85; }
+  .phone-front { position: absolute; width: 250px; left: 0; bottom: 0; transform: rotate(-3deg); box-shadow: 0 50px 120px -40px rgba(210, 172, 99, 0.45), 0 30px 80px -30px rgba(0, 0, 0, 0.9); }
+
+  .feature { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .feature h3 { font-size: 18px; }
+  .feature p { color: var(--text-2); font-size: 15px; }
+
+  /* Uygulama seni dinler */
+  .listen { width: calc(100% - 2 * var(--gutter)); display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px 48px; padding: clamp(24px, 4vw, 48px); border: 1px solid var(--gold-line); border-radius: var(--radius-lg); background: radial-gradient(110% 120% at 0% 0%, rgba(210, 172, 99, 0.1), transparent 60%), var(--surface); }
+  .listen-head { display: flex; flex-direction: column; gap: 16px; }
+  .staff { margin: 0; align-self: center; display: flex; flex-direction: column; gap: 14px; }
+  .staff img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line-2); background: #1c1c1e; display: block; }
+  .staff figcaption { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--text-2); }
+  .staff figcaption span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot.ok { background: #5ec26a; } .dot.near { background: #eaa23a; } .dot.bad { background: #e5544b; } .dot.miss { background: #6b6b70; }
+  .listen-list { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .listen-list li { padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); }
+  .listen-list h3 { font-size: 16px; margin: 0 0 6px; color: var(--gold-2); }
+  .listen-list p { font-size: 14.5px; color: var(--text-2); margin: 0; }
+
+  /* Sazım: aşamalar sırayla belirir */
+  .saz { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .saz-text { display: flex; flex-direction: column; gap: 16px; }
+  .saz-art { position: relative; aspect-ratio: 900 / 253; }
+  .saz-art::before { content: ''; position: absolute; inset: -20% 0; background: radial-gradient(closest-side, rgba(210, 172, 99, 0.18), transparent); }
+  .saz-art img { position: absolute; inset: 0; width: 100%; height: auto; opacity: 0; animation: saz-step 16s infinite; animation-delay: calc(var(--i) * 2s); }
+  .saz-bar { position: absolute; left: 12%; right: 12%; bottom: -34px; display: flex; gap: 6px; }
+  .saz-bar i { flex: 1; height: 4px; border-radius: 2px; background: var(--line-2); animation: saz-bar 16s infinite; animation-delay: calc(var(--i) * 2s); }
+  @keyframes saz-step { 0% { opacity: 0; } 3% { opacity: 1; } 12.5% { opacity: 1; } 15.5% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes saz-bar { 0%, 12.5% { background: var(--gold); } 13%, 100% { background: var(--line-2); } }
+  @media (prefers-reduced-motion: reduce) {
+    .saz-art img, .saz-bar i { animation: none; }
+    .saz-art img:last-of-type { opacity: 1; }
+  }
+
+  /* Neler öğrenirsin? */
+  .content { display: grid; grid-template-columns: 260px 1fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
+  .phone-solo { width: 260px; transform: rotate(-2deg); }
+  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .group { padding: 24px; }
+  .group h3 { display: flex; align-items: center; gap: 12px; font-size: 18px; margin: 0 0 14px; }
+  .icon-tile.sm { width: 36px; height: 36px; border-radius: 11px; }
+  .group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .group li { position: relative; padding-left: 18px; color: var(--text-2); font-size: 15px; line-height: 1.45; }
+  .group li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  /* Hocan */
+  .teacher { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .teacher-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--gold-line); display: block; box-shadow: 0 40px 100px -40px rgba(210, 172, 99, 0.35); }
+  .teacher-text { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .teacher-text .title-lg { margin: 0; }
+  .role { color: var(--gold-2); font-weight: 600; margin: -4px 0 0; }
+  .ticks { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 10px; }
+  .ticks li { display: flex; gap: 10px; align-items: flex-start; color: var(--text-2); }
+  .ticks li :global(.icon) { margin-top: 2px; flex: none; }
+
+  /* Nasıl başlarım? */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .step { padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+  .step-num { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #15110a; font-weight: 800; font-size: 18px; }
+  .step h3 { font-size: 18px; margin: 4px 0 0; }
+  .step p { color: var(--text-2); font-size: 15px; margin: 0; }
+  .steps-cta { display: flex; justify-content: center; margin-top: 32px; }
+
+  /* Zaten öğrenci misin? */
+  .download { width: calc(100% - 2 * var(--gutter)); display: grid; grid-template-columns: 1fr auto; gap: 20px 32px; align-items: center; padding: 28px 32px; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--surface); }
+  .download .title-md { margin-bottom: 6px; }
+  .download .stores { grid-column: 1 / -1; }
+  .download > .btn { grid-column: 2; grid-row: 1; justify-self: end; }
 
   /* Android indirme penceresi (iPhone kılavuzunun kabuğunu kullanır) */
   .apk-guide { width: min(620px, calc(100vw - 24px)); }
@@ -333,15 +495,6 @@ const mock = {
     .ig-text h3 { font-size: 17px; } .ig-text p { font-size: 14px; }
   }
 
-  .feature { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
-  .feature h3 { font-size: 18px; }
-  .feature p { color: var(--text-2); font-size: 15px; }
-
-  .portal { width: calc(100% - 2 * var(--gutter)); display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 32px; align-items: center; padding: 32px; border: 1px solid var(--gold-line); border-radius: var(--radius-lg); background: radial-gradient(120% 140% at 0% 0%, rgba(210, 172, 99, 0.1), transparent 60%), var(--surface); }
-  .portal ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .portal li { display: flex; gap: 10px; align-items: flex-start; color: var(--text-2); }
-  .portal .title-md { margin-bottom: 8px; }
-
   .form-wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
   .form-intro { display: flex; flex-direction: column; gap: 18px; position: sticky; top: calc(var(--header-h) + 24px); }
   .app-card { padding: 20px; display: flex; gap: 16px; margin-top: 8px; }
@@ -365,6 +518,7 @@ const mock = {
   .cert-row .input { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; text-transform: uppercase; }
   .cert-row .btn { flex: none; }
   .cert-result { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 18px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.02); }
+  .cert-result[hidden] { display: none; }
   .cert-result.ok { border-color: color-mix(in srgb, var(--ok) 55%, transparent); background: color-mix(in srgb, var(--ok) 9%, transparent); }
   .cert-result.bad { border-color: color-mix(in srgb, var(--err) 55%, transparent); background: color-mix(in srgb, var(--err) 8%, transparent); }
   .cert-result :global(.mark) { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; font-weight: 800; color: #fff; }
@@ -376,11 +530,27 @@ const mock = {
   @media (max-width: 960px) { .cert { grid-template-columns: 1fr; } }
   @media (max-width: 480px) { .cert { padding: 22px 18px; } .cert-row { flex-direction: column; } .cert-row .btn { width: 100%; justify-content: center; } .cert-result :global(dl) { grid-template-columns: 1fr; gap: 0; } .cert-result :global(dt) { font-size: 12.5px; margin-top: 6px; } }
 
+  @media (max-width: 1100px) {
+    .listen-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) { .download { grid-template-columns: 1fr; padding: 22px 18px; } .download > .btn { grid-column: auto; grid-row: auto; justify-self: stretch; justify-content: center; } }
   @media (max-width: 960px) {
-    .hero, .form-wrap { grid-template-columns: 1fr; }
-    .device { width: 240px; transform: none; }
-    .portal { grid-template-columns: 1fr; }
+    .hero, .form-wrap, .listen, .saz, .teacher, .content { grid-template-columns: 1fr; }
+    .phones { width: 300px; height: 520px; }
+    .phone-back { width: 200px; } .phone-front { width: 220px; }
     .form-intro { position: static; }
+    .saz-art { margin-bottom: 40px; }
+    .phone-solo { display: none; }
+    .teacher-photo { max-width: 360px; }
+    .steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .groups, .listen-list { grid-template-columns: 1fr; }
+    .btn-big { width: 100%; justify-content: center; }
+    .cta { width: 100%; }
+    .cta .btn-ghost { width: 100%; justify-content: center; }
+    .phones { width: 270px; height: 470px; }
+    .phone-back { width: 180px; } .phone-front { width: 200px; }
   }
   @media (max-width: 480px) { .two { grid-template-columns: 1fr; } }
 </style>
