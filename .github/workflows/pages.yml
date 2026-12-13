@@ -5,6 +5,11 @@ name: Siteyi yayınla
 on:
   push:
     branches: [main]
+    # Yalnız site değişince (portal da site/public/portal altında). Masaüstü, API ya da oyun sesi
+    # değişikliği siteyi yeniden yayınlamaz; gerekirse Actions'tan elle çalıştırılır.
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
