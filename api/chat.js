@@ -19,6 +19,13 @@ const REDIS_TIMEOUT_MS = 1500;
 let redisUyarildi = false;
 
 const LANG_NAMES = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'Русский' };
+// Gemini cevap vermediğinde (güvenlik süzgeci ya da boş aday) öğrenciye giden kısa metin
+const CEVAPSIZ = {
+  tr: 'Bu soruya cevap veremiyorum, başka türlü sorar mısın?',
+  en: "I can't answer this question. Could you ask it another way?",
+  de: 'Auf diese Frage kann ich nicht antworten. Kannst du sie anders stellen?',
+  ru: 'На этот вопрос я не могу ответить. Можешь спросить по-другому?',
+};
 
 function corsHeaders(origin) {
   const allow = origin && (ALLOWED_ORIGINS.includes(origin) || LOCAL.test(origin)) ? origin : ALLOWED_ORIGINS[0];
@@ -109,7 +116,7 @@ export default async function handler(req) {
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return json({ reply: 'Sunucu ayarı eksik.' }, 500, headers);
+  if (!apiKey) return json({ error: 'Sunucu ayarı eksik.' }, 500, headers);
 
   let user = null;
   try { user = await verifyUser(req); } catch (_) { user = null; }
@@ -162,7 +169,12 @@ Müzik öğretmenisin, bağlama üstadısın.
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) return json({ error: 'BurakAI şu an cevap veremiyor, biraz sonra tekrar dene.' }, 502, headers);
-    const reply = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim() || '…';
+    // Gemini soruyu güvenlik süzgecine takarsa ya da boş aday dönerse "…" yerine öğrencinin dilinde nazik bir cevap
+    const aday = data?.candidates?.[0];
+    const reply = aday?.content?.parts?.map((p) => p.text || '').join('').trim() || '';
+    if (!reply || aday?.finishReason === 'SAFETY' || data?.promptFeedback?.blockReason) {
+      return json({ reply: CEVAPSIZ[lang] || CEVAPSIZ.tr }, 200, headers);
+    }
     return json({ reply }, 200, headers);
   } catch (_) {
     return json({ error: 'Sunucu hatası.' }, 500, headers);
