@@ -112,11 +112,14 @@ function guvenilir(adres) {
   return u.protocol === 'https:' && (u.hostname === 'whereby.com' || u.hostname.endsWith('.whereby.com'));
 }
 
-/** Firebase giriş penceresi (Google ile giriş vb.) uygulamanın içinde açılmalı ki sonucu portala dönebilsin */
+/** Firebase giriş penceresi (Google ile giriş vb.) uygulamanın içinde açılmalı ki sonucu portala dönebilsin.
+ *  Yalnız bizim projenin giriş alanı (firebaseConfig → authDomain) ve Google hesabı sayfası; başka bir
+ *  *.firebaseapp.com adresi uygulamanın içinde açılmaz, varsayılan tarayıcıya gider. */
+const GIRIS_ALANLARI = new Set(['baglamagram-portal.firebaseapp.com', 'accounts.google.com']);
 function girisPenceresiMi(adres) {
   const u = adresCoz(adres);
   if (!u || u.protocol !== 'https:') return false;
-  return u.hostname.endsWith('.firebaseapp.com') || u.hostname === 'accounts.google.com';
+  return GIRIS_ALANLARI.has(u.hostname);
 }
 
 /** Portal dışındaki her şey (Shopier, WhatsApp, YouTube, e-posta, sitenin diğer sayfaları) varsayılan tarayıcıda açılır */
