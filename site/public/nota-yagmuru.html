@@ -169,6 +169,7 @@
             font-size: 1.3rem;
             font-weight: 900;
             cursor: pointer;
+            touch-action: manipulation;
             transition: 0.2s;
             font-family: 'Comic Neue', cursive;
             text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
@@ -296,13 +297,13 @@
         </button>
 
         <div class="controls-bar">
-            <button class="note-btn" onmousedown="checkInput('Do', '#ff4757')" ontouchstart="checkInput('Do', '#ff4757')">DO</button>
-            <button class="note-btn" onmousedown="checkInput('Re', '#ffa502')" ontouchstart="checkInput('Re', '#ffa502')">RE</button>
-            <button class="note-btn" onmousedown="checkInput('Mi', '#ffe100')" ontouchstart="checkInput('Mi', '#ffe100')">Mİ</button>
-            <button class="note-btn" onmousedown="checkInput('Fa', '#2ed573')" ontouchstart="checkInput('Fa', '#2ed573')">FA</button>
-            <button class="note-btn" onmousedown="checkInput('Sol', '#1e90ff')" ontouchstart="checkInput('Sol', '#1e90ff')">SOL</button>
-            <button class="note-btn" onmousedown="checkInput('La', '#3742fa')" ontouchstart="checkInput('La', '#3742fa')">LA</button>
-            <button class="note-btn" onmousedown="checkInput('Si', '#a55eea')" ontouchstart="checkInput('Si', '#a55eea')">Sİ</button>
+            <button class="note-btn" onpointerdown="event.preventDefault(); checkInput('Do', '#ff4757')">DO</button>
+            <button class="note-btn" onpointerdown="event.preventDefault(); checkInput('Re', '#ffa502')">RE</button>
+            <button class="note-btn" onpointerdown="event.preventDefault(); checkInput('Mi', '#ffe100')">Mİ</button>
+            <button class="note-btn" onpointerdown="event.preventDefault(); checkInput('Fa', '#2ed573')">FA</button>
+            <button class="note-btn" onpointerdown="event.preventDefault(); checkInput('Sol', '#1e90ff')">SOL</button>
+            <button class="note-btn" onpointerdown="event.preventDefault(); checkInput('La', '#3742fa')">LA</button>
+            <button class="note-btn" onpointerdown="event.preventDefault(); checkInput('Si', '#a55eea')">Sİ</button>
             
         </div>
     </div>
