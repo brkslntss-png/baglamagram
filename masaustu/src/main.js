@@ -283,8 +283,12 @@ function pencereAc() {
 
   wc.on('render-process-gone', (_e, ayrinti) => {
     if (ayrinti.reason === 'clean-exit') return;
-    // Arka arkaya çöküyorsa döngüye girme
-    if (Date.now() - sonCokme < 15000) return;
+    // Arka arkaya çöküyorsa döngüye girme: ikinci çökmede pencere boş kalmasın, "Bir sorun oluştu" sayfası
+    // (çevrimdışı ekranının hata hâli) açılır; "Tekrar dene" son adresi yeniden yükler.
+    if (Date.now() - sonCokme < 15000) {
+      pencere?.loadFile(path.join(__dirname, 'cevrimdisi.html'), { query: { dil: dil(), tur: 'hata' } });
+      return;
+    }
     sonCokme = Date.now();
     pencere?.loadURL(sonAdres);
   });
