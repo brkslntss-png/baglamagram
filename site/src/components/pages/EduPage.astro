@@ -458,8 +458,12 @@ const mock = {
       const f = (await res.json()).fields || {};
       if (f.gecerli && f.gecerli.booleanValue === false) { bad(d.invalid || '', d.revoked || ''); return; }
       const program = (d as Record<string, string | undefined>)[`p-${f.program?.stringValue}`.replace(/-([a-z])/g, (_m, c) => c.toUpperCase())] || '';
+      // Tarih alanı yoksa ya da okunamıyorsa "Invalid Date" yazmasın: tarih satırı hiç gösterilmez
       let date = '';
-      try { date = new Date(f.tarih?.timestampValue).toLocaleDateString(d.locale || 'tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (_) { date = ''; }
+      const tarih = f.tarih?.timestampValue ? new Date(f.tarih.timestampValue) : null;
+      if (tarih && !isNaN(tarih.getTime())) {
+        try { date = tarih.toLocaleDateString(d.locale || 'tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (_) { date = ''; }
+      }
       show(true, `<span class="mark">✓</span><div><h3>${esc(d.valid || '')}</h3><dl>`
         + `<dt>${esc(d.holder || '')}</dt><dd>${esc(f.kisaltma?.stringValue || '')}</dd>`
         + (program ? `<dt>${esc(d.program || '')}</dt><dd>${esc(program)}</dd>` : '')

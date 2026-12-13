@@ -112,11 +112,14 @@ function guvenilir(adres) {
   return u.protocol === 'https:' && (u.hostname === 'whereby.com' || u.hostname.endsWith('.whereby.com'));
 }
 
-/** Firebase giriş penceresi (Google ile giriş vb.) uygulamanın içinde açılmalı ki sonucu portala dönebilsin */
+/** Firebase giriş penceresi (Google ile giriş vb.) uygulamanın içinde açılmalı ki sonucu portala dönebilsin.
+ *  Yalnız bizim projenin giriş alanı (firebaseConfig → authDomain) ve Google hesabı sayfası; başka bir
+ *  *.firebaseapp.com adresi uygulamanın içinde açılmaz, varsayılan tarayıcıya gider. */
+const GIRIS_ALANLARI = new Set(['baglamagram-portal.firebaseapp.com', 'accounts.google.com']);
 function girisPenceresiMi(adres) {
   const u = adresCoz(adres);
   if (!u || u.protocol !== 'https:') return false;
-  return u.hostname.endsWith('.firebaseapp.com') || u.hostname === 'accounts.google.com';
+  return GIRIS_ALANLARI.has(u.hostname);
 }
 
 /** Portal dışındaki her şey (Shopier, WhatsApp, YouTube, e-posta, sitenin diğer sayfaları) varsayılan tarayıcıda açılır */
@@ -283,8 +286,12 @@ function pencereAc() {
 
   wc.on('render-process-gone', (_e, ayrinti) => {
     if (ayrinti.reason === 'clean-exit') return;
-    // Arka arkaya çöküyorsa döngüye girme
-    if (Date.now() - sonCokme < 15000) return;
+    // Arka arkaya çöküyorsa döngüye girme: ikinci çökmede pencere boş kalmasın, "Bir sorun oluştu" sayfası
+    // (çevrimdışı ekranının hata hâli) açılır; "Tekrar dene" son adresi yeniden yükler.
+    if (Date.now() - sonCokme < 15000) {
+      pencere?.loadFile(path.join(__dirname, 'cevrimdisi.html'), { query: { dil: dil(), tur: 'hata' } });
+      return;
+    }
     sonCokme = Date.now();
     pencere?.loadURL(sonAdres);
   });
