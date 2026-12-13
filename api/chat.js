@@ -9,8 +9,14 @@ const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const FIREBASE_WEB_KEY = process.env.FIREBASE_WEB_API_KEY || 'AIzaSyBIx9TujKPX82NaWXGh2QTxyG6TEQ-abi8';
 const MAX_MESSAGE = 2000;
 const MAX_IMAGE = 4 * 1024 * 1024; // base64 metin uzunluğu
+// Hız sınırı: kullanıcı (uid) başına 10 dakikada 40 istek. Sayaç bütün Edge örneklerinin paylaştığı Upstash
+// Redis'te (REST API, paket yok). Vercel'deki Upstash entegrasyonu ya KV_REST_API_* ya da UPSTASH_REDIS_REST_* adlarını
+// kullanır; ikisi de okunur. Değişkenler yoksa ya da Redis'e ulaşılamazsa sınır uygulanmaz, BurakAI çalışmaya devam eder.
 const RATE = { windowMs: 10 * 60 * 1000, max: 40 };
-const hits = new Map(); // e-posta → zaman damgaları (aynı örnek içinde, en iyi çaba)
+const REDIS_URL = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '').replace(/\/+$/, '');
+const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
+const REDIS_TIMEOUT_MS = 1500;
+let redisUyarildi = false;
 
 const LANG_NAMES = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'Русский' };
 
@@ -46,13 +52,48 @@ async function verifyUser(req) {
   return { uid: user.localId, email: String(user.email || '').toLowerCase() };
 }
 
-function limited(key) {
+// Kayan pencere yaklaşımı: bu 10 dakikalık dilimin sayacı + bir önceki dilimin sayacı, geçen sürenin oranında.
+// Tek istekte üç komut (INCR, EXPIRE, GET) Upstash'in pipeline uç noktasıyla gider.
+async function limited(uid) {
+  if (!REDIS_URL || !REDIS_TOKEN) {
+    if (!redisUyarildi) {
+      redisUyarildi = true;
+      console.warn('[chat] UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN tanımlı değil: hız sınırı kapalı.');
+    }
+    return false;
+  }
   const now = Date.now();
-  const list = (hits.get(key) || []).filter((t) => now - t < RATE.windowMs);
-  list.push(now);
-  hits.set(key, list);
-  if (hits.size > 5000) hits.clear();
-  return list.length > RATE.max;
+  const dilim = Math.floor(now / RATE.windowMs);
+  const gecen = (now % RATE.windowMs) / RATE.windowMs;
+  const anahtar = `burakai:hiz:${uid}:${dilim}`;
+  const onceki = `burakai:hiz:${uid}:${dilim - 1}`;
+  const iptal = new AbortController();
+  const zamanlayici = setTimeout(() => iptal.abort(), REDIS_TIMEOUT_MS);
+  try {
+    const res = await fetch(`${REDIS_URL}/pipeline`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${REDIS_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify([
+        ['INCR', anahtar],
+        ['EXPIRE', anahtar, String(Math.ceil((2 * RATE.windowMs) / 1000))],
+        ['GET', onceki],
+      ]),
+      signal: iptal.signal,
+    });
+    if (!res.ok) {
+      console.warn(`[chat] Hız sınırı sayacı okunamadı (${res.status}); istek geçirildi.`);
+      return false;
+    }
+    const sonuc = await res.json();
+    const simdiki = Number(sonuc?.[0]?.result) || 0;
+    const eski = Number(sonuc?.[2]?.result) || 0;
+    return simdiki + eski * (1 - gecen) > RATE.max;
+  } catch (e) {
+    console.warn('[chat] Hız sınırı sayacına ulaşılamadı; istek geçirildi.', e?.name || e);
+    return false;
+  } finally {
+    clearTimeout(zamanlayici);
+  }
 }
 
 export default async function handler(req) {
@@ -73,7 +114,7 @@ export default async function handler(req) {
   let user = null;
   try { user = await verifyUser(req); } catch (_) { user = null; }
   if (!user) return json({ error: 'Giriş yapman gerekiyor.' }, 401, headers);
-  if (limited(user.uid)) return json({ error: 'Çok sık soru sordun, birkaç dakika sonra tekrar dene.' }, 429, headers);
+  if (await limited(user.uid)) return json({ error: 'Çok sık soru sordun, birkaç dakika sonra tekrar dene.' }, 429, headers);
 
   let body;
   try { body = await req.json(); } catch (_) { return json({ error: 'Geçersiz istek.' }, 400, headers); }
