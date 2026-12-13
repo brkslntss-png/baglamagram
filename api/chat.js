@@ -18,13 +18,14 @@ const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_
 const REDIS_TIMEOUT_MS = 1500;
 let redisUyarildi = false;
 
-const LANG_NAMES = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'Русский' };
+const LANG_NAMES = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'Русский', ja: '日本語' };
 // Gemini cevap vermediğinde (güvenlik süzgeci ya da boş aday) öğrenciye giden kısa metin
 const CEVAPSIZ = {
   tr: 'Bu soruya cevap veremiyorum, başka türlü sorar mısın?',
   en: "I can't answer this question. Could you ask it another way?",
   de: 'Auf diese Frage kann ich nicht antworten. Kannst du sie anders stellen?',
   ru: 'На этот вопрос я не могу ответить. Можешь спросить по-другому?',
+  ja: 'この質問にはお答えできません。別の聞き方で聞いてもらえますか？',
 };
 
 function corsHeaders(origin) {
