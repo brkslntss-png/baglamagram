@@ -18,7 +18,7 @@ const perks = [
 const listens = ['edu.l.i1', 'edu.l.i2', 'edu.l.i3', 'edu.l.i4'] as const;
 // Uygulamada neler var: dört grup, kısa maddeler (sayı verilmez)
 const groups = [
-  { icon: 'mic', key: 'edu.c.g1', n: 5 },
+  { icon: 'mic', key: 'edu.c.g1', n: 6 },
   { icon: 'book-open', key: 'edu.c.g2', n: 5 },
   { icon: 'gamepad-2', key: 'edu.c.g3', n: 4 },
   { icon: 'graduation-cap', key: 'edu.c.g4', n: 5 },
@@ -54,6 +54,7 @@ const masaustu = [
               <a href={MASAUSTU.mac} rel="noopener" data-mas="mac"><Icon name="apple" size={18} /><span>Mac</span></a>
             </div>
           </details>
+          <a class="btn btn-ghost discover" href="#neden"><Icon name="compass" size={18} />{t(lang, 'edu.h.discover')}</a>
         </div>
         <ul class="badges">
           <li><Icon name="check" size={16} class="gold" />{t(lang, 'edu.h.b1')}</li>
@@ -68,7 +69,7 @@ const masaustu = [
     </div>
   </section>
 
-  <section class="section">
+  <section id="neden" class="section">
     <div class="container">
       <div class="section-head center reveal">
         <span class="eyebrow center">{t(lang, 'edu.why.eyebrow')}</span>
@@ -84,9 +85,10 @@ const masaustu = [
         ))}
       </div>
     </div>
+    <div class="next-wrap"><a class="next" href="#dinler"><span>{t(lang, 'edu.n.dinler')}</span><Icon name="chevrons-down" size={20} class="next-ic" /></a></div>
   </section>
 
-  <section class="section-tight">
+  <section id="dinler" class="section-tight">
     <div class="container listen reveal">
       <div class="listen-head">
         <span class="eyebrow">{t(lang, 'edu.l.eyebrow')}</span>
@@ -106,11 +108,19 @@ const masaustu = [
         {listens.map((k) => (
           <li><h3>{t(lang, `${k}.t` as any)}</h3><p>{t(lang, `${k}.d` as any)}</p></li>
         ))}
+        <li class="finder">
+          <span class="icon-tile"><Icon name="search" size={22} /></span>
+          <div>
+            <h3>{t(lang, 'edu.l.i5.t')} <span class="tag">{t(lang, 'edu.l.beta')}</span></h3>
+            <p>{t(lang, 'edu.l.i5.d')}</p>
+          </div>
+        </li>
       </ul>
     </div>
+    <div class="next-wrap"><a class="next" href="#sazim"><span>{t(lang, 'edu.n.sazim')}</span><Icon name="chevrons-down" size={20} class="next-ic" /></a></div>
   </section>
 
-  <section class="section">
+  <section id="sazim" class="section">
     <div class="container saz reveal">
       <div class="saz-text">
         <span class="eyebrow">{t(lang, 'edu.s.eyebrow')}</span>
@@ -123,9 +133,10 @@ const masaustu = [
         <div class="saz-bar">{sazlar.map((n) => <i style={`--i:${n - 1}`}></i>)}</div>
       </div>
     </div>
+    <div class="next-wrap"><a class="next" href="#icerik"><span>{t(lang, 'edu.n.icerik')}</span><Icon name="chevrons-down" size={20} class="next-ic" /></a></div>
   </section>
 
-  <section class="section-tight">
+  <section id="icerik" class="section-tight">
     <div class="container">
       <div class="section-head center reveal">
         <span class="eyebrow center">{t(lang, 'edu.c.eyebrow')}</span>
@@ -146,9 +157,10 @@ const masaustu = [
         </div>
       </div>
     </div>
+    <div class="next-wrap"><a class="next" href="#hocan"><span>{t(lang, 'edu.n.hocan')}</span><Icon name="chevrons-down" size={20} class="next-ic" /></a></div>
   </section>
 
-  <section class="section">
+  <section id="hocan" class="section">
     <div class="container teacher reveal">
       <picture class="teacher-photo">
         <source srcset="/img/portre-480.webp 480w, /img/portre-960.webp 960w" sizes="(max-width: 960px) 80vw, 420px" type="image/webp" />
@@ -167,9 +179,10 @@ const masaustu = [
         <a class="btn btn-ghost" href={href(lang, 'hakkinda.html')}><Icon name="user" size={18} />{t(lang, 'edu.t.more')}</a>
       </div>
     </div>
+    <div class="next-wrap"><a class="next" href="#basla"><span>{t(lang, 'edu.n.basla')}</span><Icon name="chevrons-down" size={20} class="next-ic" /></a></div>
   </section>
 
-  <section class="section-tight">
+  <section id="basla" class="section-tight">
     <div class="container">
       <div class="section-head center reveal">
         <span class="eyebrow center">{t(lang, 'edu.st.eyebrow')}</span>
@@ -356,6 +369,18 @@ const masaustu = [
   .hero-text .title-xl { font-size: clamp(38px, 5vw, 68px); }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn-big { height: auto; min-height: 56px; padding: 12px 28px; font-size: 17px; white-space: normal; text-align: center; }
+  /* Bölümden bölüme geçiş: sonraki bölümün adı ve zıplayan ok */
+  .next-wrap { display: flex; justify-content: center; margin-top: clamp(36px, 5vw, 56px); }
+  .next { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; color: var(--gold-2); font-size: 15px; font-weight: 600; text-decoration: none; transition: color 0.2s, background 0.2s; }
+  .next:hover { color: var(--gold); background: rgba(210, 172, 99, 0.08); }
+  .next :global(.next-ic) { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold-line); animation: next-bob 1.8s ease-in-out infinite; }
+  @keyframes next-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .next :global(.next-ic) { animation: none; } }
+  section[id] { scroll-margin-top: 8px; }
+  /* Keşfet düğmesinin oku da hafifçe kımıldasın */
+  .discover :global(.icon) { transition: transform 0.4s; }
+  .discover:hover :global(.icon) { transform: rotate(45deg); }
+
   /* İndirme menüsü karşılamanın altına taşabilsin; yandaki ışık yine kesilsin */
   .edu-hero { overflow-x: clip; overflow-y: visible; z-index: 2; }
   /* Tek indirme düğmesi: dokununca seçenekler açılır */
@@ -396,6 +421,10 @@ const masaustu = [
   .listen-list li { padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); }
   .listen-list h3 { font-size: 16px; margin: 0 0 6px; color: var(--gold-2); }
   .listen-list p { font-size: 14.5px; color: var(--text-2); margin: 0; }
+  .listen-list .finder { grid-column: 1 / -1; display: flex; gap: 16px; align-items: center; border-color: var(--gold-line); background: radial-gradient(120% 160% at 0% 50%, rgba(210, 172, 99, 0.12), transparent 60%); }
+  .finder .icon-tile { flex: none; }
+  .finder h3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 17px; }
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-2); padding: 3px 8px; border-radius: 999px; border: 1px solid var(--gold-line); }
 
   /* Sazım: aşamalar sırayla belirir */
   .saz { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
