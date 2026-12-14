@@ -55,18 +55,18 @@ export const SHOPIER = 'https://www.shopier.com/baglamagram';
 // Destek (Burak): WhatsApp 0533 506 0921
 export const WHATSAPP = 'https://wa.me/905335060921';
 
-// Satılan paketler (uygulamada features/access/plans.js ve functions/index.js → PAKETLER ile aynı).
-// 1 Kasım 2026 (Burak): fiyatlar vergiler dahil; havale ders başı 1.100 ₺, kartla 1.300 ₺; Silver 200 / 249 ₺.
-// Havale/EFT ders başı 900 ₺, Silver 200 ₺; kartla Shopier fiyatı. Satın alma portalda: kayıt → ödeme.
-// Ders paketleri sayfası ve üyelik (Burak, 4 Kasım 2026): yasal prosedürler tamamlanana kadar kapalı; sayfa
-// "Sayfa bulunamadı" gösterir. Açmak için true yap (uygulamada da features/access/membership.js → KAYIT_ACIK).
-export const PAKETLER_ACIK = false;
+// Satılan üyelikler (uygulamada features/access/plans.js ve functions/index.js → PAKETLER ile aynı).
+// 14 Aralık 2026 (Burak): tek fiyat, vergiler dahil, yalnız havale/EFT (kartla ödeme, Shopier kaldırıldı); Silver ve
+// Gold aylık (Google Play'deki abonelik fiyatıyla aynı), Premium ders paketleri yalnız sitede (Play'de yok), ders başı
+// 1.100 ₺. Satın alma portalda: kayıt → ödeme. Sayfa açılınca güncel fiyatlar Firestore'dan okunur (scripts/fiyatlar.ts).
+export const PAKETLER_ACIK = true;
 
 export const PAKETLER = [
-  { id: 'gold4', key: 'packages.gold4', uyelik: 'gold', ders: 4, havale: 4400, kart: 5200 },
-  { id: 'gold8', key: 'packages.gold8', uyelik: 'gold', ders: 8, havale: 8800, kart: 10400 },
-  { id: 'gold12', key: 'packages.gold12', uyelik: 'gold', ders: 12, havale: 13200, kart: 15600 },
-  { id: 'silver', key: 'packages.silver', uyelik: 'silver', ay: 1, havale: 200, kart: 249 },
+  { id: 'silver_ay', key: 'packages.silver', uyelik: 'silver', ay: 1, fiyat: 59.99 },
+  { id: 'gold_ay', key: 'packages.gold', uyelik: 'gold', ay: 1, fiyat: 119.99 },
+  { id: 'gold4', key: 'packages.premium', uyelik: 'premium', ders: 4, fiyat: 4400 },
+  { id: 'gold8', key: 'packages.premium', uyelik: 'premium', ders: 8, fiyat: 8800 },
+  { id: 'gold12', key: 'packages.premium', uyelik: 'premium', ders: 12, fiyat: 13200 },
 ] as const;
 
 // Yasal sayfalar (metinler src/data/legal.ts): alt bilgide ve paketler sayfasında bağlantı

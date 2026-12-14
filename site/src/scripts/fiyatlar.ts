@@ -26,33 +26,24 @@ export async function guncelFiyatlariYaz() {
   } catch {
     return;
   }
-  const ders_havale = sayi(d.ders_havale);
-  const ders_kart = sayi(d.ders_kart);
-  const silver_havale = sayi(d.silver_havale);
-  const silver_kart = sayi(d.silver_kart);
-  const plan: Record<string, { havale: number; kart: number; ders: number }> = {};
+  // Tek fiyat (14 Aralık 2026): ders_ucret (Premium ders başı; eski ders_havale de okunur), uye_gold, uye_silver
+  const ders = sayi(d.ders_ucret) || sayi(d.ders_havale);
+  const plan: Record<string, { fiyat: number; ders: number }> = {};
   for (const p of PAKETLER) {
-    const ders = (p as any).ders || 1;
-    plan[p.id] = p.uyelik === 'gold'
-      ? { ders, havale: ders_havale ? ders * ders_havale : p.havale, kart: ders_kart ? ders * ders_kart : p.kart }
-      : { ders, havale: silver_havale || p.havale, kart: silver_kart || p.kart };
+    const n = (p as any).ders || 1;
+    const f = p.uyelik === 'premium' ? (ders ? n * ders : p.fiyat) : (sayi(d[`uye_${p.uyelik}`]) || p.fiyat);
+    plan[p.id] = { fiyat: f, ders: n };
   }
-  const oran = (p: { havale: number; kart: number }) => Math.round(((p.kart - p.havale) / p.kart) * 100);
-  const oranlar = Object.values(plan).map(oran);
   const fill = (tpl: string, v: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
 
   document.querySelectorAll<HTMLElement>('[data-f]').forEach((el) => {
     const f = el.dataset.f!;
     const p = plan[el.dataset.p || ''];
+    if (!p) return;
     const tpl = el.dataset.tpl;
     let text: string | null = null;
-    if (f === 'indirim') text = tpl ? fill(tpl, { a: String(Math.min(...oranlar)), b: String(Math.max(...oranlar)) }) : null;
-    else if (!p) return;
-    else if (f === 'havale') text = tpl ? fill(tpl, { p: fiyat(p.havale) }) : fiyat(p.havale);
-    else if (f === 'perHavale') text = fill(tpl || '{p}', { p: fiyat(p.havale / p.ders) });
-    else if (f === 'oran') text = fill(tpl || '{n}', { n: String(oran(p)) });
-    else if (f === 'fark') text = fill(tpl || '{p}', { p: fiyat(p.kart - p.havale) });
-    else if (f === 'kart') text = fill(tpl || '{p}', { p: fiyat(p.kart), q: fiyat(p.kart / p.ders) });
+    if (f === 'fiyat') text = fill(tpl || '{p}', { p: fiyat(p.fiyat) });
+    else if (f === 'dersBasi') text = fill(tpl || '{p}', { p: fiyat(p.fiyat / p.ders) });
     if (text != null) el.textContent = text;
   });
 }
