@@ -75,4 +75,5 @@ export const YASAL = [
   { doc: 'kvkk', page: 'kvkk.html', key: 'legal.kvkk' },
   { doc: 'onbilgi', page: 'on-bilgilendirme-formu.html', key: 'legal.preinfo' },
   { doc: 'mesafeli', page: 'mesafeli-satis-sozlesmesi.html', key: 'legal.distance' },
+  { doc: 'silme', page: 'hesap-silme.html', key: 'legal.deletion' },
 ] as const;

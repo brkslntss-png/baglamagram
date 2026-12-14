@@ -251,10 +251,36 @@ Kişisel veriler, işleme amacının gerektirdiği süre boyunca ve ilgili mevzu
 7. Haklarınız
 KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, KVKK'nın 7. maddesindeki şartlar çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı yazılı olarak ${adres()} adresine ya da Platformda kayıtlı e-posta adresinizden ${SATICI.eposta} adresine iletebilirsiniz; başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.`;
 
+// Hesap silme (Google Play'in istediği, uygulama silinmiş olsa da açılabilen sayfa; uygulamada Profil → Hesabımı sil)
+export const HESAP_SILME = `HESAP SİLME
+Bağlamagram hesabını ve hesabına bağlı verileri istediğin zaman sildirebilirsin. Bu sayfa, Bağlamagram uygulaması (Google Play sürümü ve internet sitesindeki Android uygulaması) ile baglamagram.com.tr/portal web uygulamasındaki hesaplar için geçerlidir.
+
+1. Uygulamadan silmek
+Uygulamada Profil → Hesabımı sil'e dokun, onay için e-posta adresini yaz ve "Hesabımı kalıcı olarak sil"e bas. Hesabın ve verilerin hemen silinir, oturumun kapanır. Ödemesi beklenen yeni bir kayıtsan aynı seçenek "Ödemeniz bekleniyor" ekranının altında da bulunur.
+
+2. Uygulama olmadan silmek
+Uygulamaya erişemiyorsan, Platformda kayıtlı e-posta adresinden ${SATICI.eposta} adresine "Hesabımı silin" konulu bir e-posta gönder. Kimliğini doğrulamak için yalnız kayıtlı adresten gelen istekler işleme alınır. İstek en geç 30 gün içinde yerine getirilir ve sana e-postayla bilgi verilir.
+
+3. Silinen veriler
+Giriş hesabın; profil bilgilerin ve profil fotoğrafın; ders, ödev ve pratik kayıtların; ödevlere gönderdiğin ses kayıtları ve videolar; mesajların ve mesajlarda gönderdiğin fotoğraflar; oyun ve alıştırma ilerlemen, notların, aylık raporların; atanan ders kayıtları; ödeme bildirimlerin; iki adımlı doğrulama bilgilerin; varsa veli hesabıyla bağın.
+
+4. Saklanan veriler ve süreleri
+Mevzuat gereği saklanması gereken ödeme ve sözleşme kayıtları, vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır; ödeme kuruluşlarının (Google Play, banka, Shopier) kendi kayıtları onların koşullarına tabidir. Sana verilmiş bir sertifika varsa, doğrulanabilmesi için sertifika kaydı saklanır; doğrulama sayfasında yalnız adının kısaltması görünür. Kişiyle ilişkilendirilmeyen istatistikler (ör. günlük kayıt sayıları) silinmez.
+
+5. Google Play aboneliği
+Hesabını silmek Google Play'deki Silver aboneliğini kendiliğinden bitirmez. Yeniden ücret alınmaması için aboneliği önce Google Play → Ödemeler ve abonelikler → Abonelikler'den iptal et.
+
+6. Paketler
+Gold paketinde kalan dersler hesapla birlikte silinir. Cayma ve iade hakların Kullanım Şartları'nda ve Mesafeli Satış Sözleşmesi'nde anlatıldığı gibidir; silmeden önce hocanla görüşmeni öneririz.
+
+7. İletişim
+Soruların için: ${SATICI.eposta}`;
+
 /** Belge listesi: anahtar → { baslik, metin(siparis) } */
 export const BELGELER = {
   kullanim: { baslik: 'Kullanım Şartları', metin: () => KULLANIM_SARTLARI },
   onbilgi: { baslik: 'Ön Bilgilendirme Formu', metin: (s?: Siparis) => onBilgilendirme(s) },
   mesafeli: { baslik: 'Mesafeli Satış Sözleşmesi', metin: (s?: Siparis) => mesafeliSatis(s) },
   kvkk: { baslik: 'KVKK Aydınlatma Metni', metin: () => KVKK_AYDINLATMA },
+  silme: { baslik: 'Hesap silme', metin: () => HESAP_SILME },
 };
