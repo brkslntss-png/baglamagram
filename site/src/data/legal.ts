@@ -1,6 +1,6 @@
 // Yasal metinler: uygulamadaki features/legal/texts.js'in kopyası (mobil depo). Birini değiştirince ötekini de güncelle
 // ve SURUM'u artır. Sitede sipariş alanları "Sipariş sırasında belirtilir" olarak görünür.
-export const SURUM = '2026-12-14.3';
+export const SURUM = '2026-12-14.5';
 
 export const SATICI = {
   unvan: 'Mahmut Burak Aslantaş (Bağlamagram)',
@@ -33,7 +33,7 @@ Kullanıcı, hesap açarken veya Platformu kullanmaya başladığında bu Şartl
 Kullanıcı, kayıt sırasında doğru, güncel ve eksiksiz bilgi vermekle yükümlüdür. Hesap kişiseldir; başkasına devredilemez, kiralanamaz, satılamaz ve birden fazla kişi tarafından kullanılamaz. E-posta, şifre ve diğer erişim bilgilerinin korunmasından ve hesap üzerinden yapılan işlemlerden hesap sahibi sorumludur. Hesabın birden fazla kişi tarafından kullanıldığının veya paylaşıldığının tespiti hâlinde Bağlamagram hesabı askıya alabilir. 18 yaşından küçük Kullanıcılar Platformu yalnız veli veya vasilerinin bilgisi ve onayıyla kullanır; bu durumda satın alma işlemini veli veya vasi yapmış sayılır ve sözleşmenin tarafı odur. Yaş sınırı belirtilen içerikler (ör. 16+) bu yaşın altındaki kullanıcılar için uygun değildir.
 
 4. Hizmetin Kapsamı
-Platformda üç üyelik vardır. Premium Üyelik; satın alınan paketteki ders sayısı kadar hocayla birebir canlı online ders, derslerin kayıtlarına erişim, ödevlere geri bildirim ve Platformun tüm içeriklerini kapsar. Gold Üyelik; hocayla canlı ders ve ödevler dışında Platformun tüm içeriklerini (oyunlar, ders içerikleri ve notları, Armoni Atölyesi, Batı müziği teorisi, etütler ve solfejler, araçlar, yapay zekâ yardımcısı BurakAI Hoca, teori testleri ve yetenek sınavı hazırlığı) kapsar. Silver Üyelik; Gold Üyeliğin içeriklerini şu sınırlarla kapsar: Dizi Bulucu aracı kapalıdır; Armoni Atölyesi'nde Modern ve Klasik armoninin ilk altışar, Kontrpuanın ilk dört dersi açıktır; Batı müziği teorisinin Üniversite düzeyi kapalıdır; bağlama parmak etütlerinde yalnız kolay düzey açıktır; BurakAI Hoca'ya dakikada en çok bir soru sorulabilir. Gold ve Silver Üyelik hocayla ders içermez. Bağlamagram, yapay zekâ maliyetleri ve kötüye kullanımı önlemek için BurakAI Hoca'nın kullanımını bütün üyeliklerde makul ölçüde sınırlayabilir. Üyelik satın alınmadan yalnız metronom ve akort cihazı kullanılabilir. Ücretsiz deneme dersi kişi başına bir kez verilir; Bağlamagram deneme dersi başvurusunu kabul etmeme hakkını saklı tutar. Platformdaki içerikler ve araçlar eğitim amacıyla "olduğu gibi" sunulur; Bağlamagram, içeriklerin her zaman eksiksiz ve hatasız olacağını, Platformun kesintisiz çalışacağını veya herhangi bir sınavda (yetenek sınavları dahil) belirli bir başarının elde edileceğini taahhüt etmez. Öğrencinin gelişimi, düzenli çalışmasına ve derslere katılımına bağlıdır.
+Platformda üç üyelik vardır. Premium Üyelik; satın alınan paketteki ders sayısı kadar hocayla birebir canlı online ders, derslerin kayıtlarına erişim, ödevlere geri bildirim ve Platformun tüm içeriklerini kapsar. Gold Üyelik; hocayla canlı ders ve ödevler dışında Platformun tüm içeriklerini (oyunlar, ders içerikleri ve notları, Armoni Atölyesi, Batı müziği teorisi, etütler ve solfejler, araçlar, yapay zekâ yardımcısı BurakAI Hoca, teori testleri ve yetenek sınavı hazırlığı) kapsar. Silver Üyelik; Gold Üyeliğin içeriklerini şu sınırlarla kapsar: Dizi Bulucu aracı kapalıdır; Armoni Atölyesi'nde Modern ve Klasik armoninin ilk altışar, Kontrpuanın ilk dört dersi açıktır; Batı müziği teorisinin Üniversite düzeyi kapalıdır; bağlama parmak etütlerinde yalnız kolay düzey açıktır; BurakAI Hoca'ya dakikada en çok bir soru sorulabilir. Gold ve Silver Üyelik hocayla ders içermez. Bağlamagram, yapay zekâ maliyetleri ve kötüye kullanımı önlemek için BurakAI Hoca'nın kullanımını bütün üyeliklerde makul ölçüde sınırlayabilir. BurakAI Hoca, kullandığı yapay zekâ hizmetinin koşulları gereği yalnız 18 yaşını doldurmuş Kullanıcılara açıktır; bunun için doğum tarihi bir kez istenir ve velisi bağlı öğrencilere kapalıdır. Üyelik satın alınmadan yalnız metronom ve akort cihazı kullanılabilir. Ücretsiz deneme dersi kişi başına bir kez verilir; Bağlamagram deneme dersi başvurusunu kabul etmeme hakkını saklı tutar. Platformdaki içerikler ve araçlar eğitim amacıyla "olduğu gibi" sunulur; Bağlamagram, içeriklerin her zaman eksiksiz ve hatasız olacağını, Platformun kesintisiz çalışacağını veya herhangi bir sınavda (yetenek sınavları dahil) belirli bir başarının elde edileceğini taahhüt etmez. Öğrencinin gelişimi, düzenli çalışmasına ve derslere katılımına bağlıdır.
 
 5. Ücretler ve Ödeme
 Güncel ücretler, satın alma ekranında ve internet sitesinde vergiler dahil olarak gösterilir. Her paket ve üyelik için tek fiyat uygulanır. Ödeme internet sitesinde ve sitedeki uygulamada banka havalesi/EFT ile yapılır; Gold ve Silver Üyelik ayrıca uygulamanın Google Play sürümünden Google Play aboneliğiyle aynı fiyata alınabilir. Kredi veya banka kartıyla doğrudan ödeme alınmaz. Havale/EFT ile ödemede Kullanıcı, alıcı adını ve IBAN'ı kontrol etmekle yükümlüdür; yanlış hesaba yapılan ödemelerden Bağlamagram sorumlu değildir. "Ödeme yaptım" bildirimi yalnız bilgilendirmedir; paket veya üyelik, ödeme Bağlamagram'ın hesabına geçip doğrulandıktan sonra açılır. Bağlamagram ücretleri ileriye dönük olarak değiştirebilir; değişiklik, ödemesi yapılmış paketleri etkilemez. Havale/EFT ile alınan Gold ve Silver Üyelik bir aylıktır ve kendiliğinden yenilenmez; süresi bitince Kullanıcı dilerse yeniden satın alır. Uygulamanın Google Play sürümünde Gold ve Silver Üyelik yalnız Google Play aboneliğiyle satın alınır; Premium Üyelik Google Play sürümünde sunulmaz, yalnız internet sitesinden alınır. Google Play aboneliğinde ödeme Kullanıcının Google Play hesabından alınır, abonelik iptal edilmedikçe her ay kendiliğinden yenilenir ve Kullanıcı aboneliğini dilediği zaman Google Play'deki Abonelikler bölümünden iptal edebilir; iptal edilen abonelikte üyelik, ödemesi yapılmış dönemin sonuna kadar açık kalır. Google Play'de ücretsiz deneme sunulursa, deneme başlarken ödeme yöntemi kaydedilir ve deneme süresi bitmeden iptal edilmezse ilk ücret deneme sonunda alınır ve abonelik kendiliğinden başlar. Google Play ile yapılan ödemelerde Google Play'in ödeme koşulları da geçerlidir.
@@ -217,7 +217,7 @@ E-posta: ${SATICI.eposta} · Telefon: ${SATICI.telefon}
 Kimlik ve iletişim: ad, soyad, e-posta, telefon, profil fotoğrafı. Deneme dersi başvurusunda formda yazılan ad, telefon ve not.
 Eğitim: ders, paket ve devam bilgileri; ders saati tercihleri; ödevler, ödev ses ve video kayıtları; alıştırma ödevlerinin sonuçları ve cevapların ayrıntısı (ör. söylenen notaların sapması, yazılan dikte); canlı ders kayıtlarının bağlantıları; pratik, oyun ve test sonuçları; saz ilerlemesi; hocanın notları, geri bildirimleri ve gönderdiği notalar; aylık gelişim raporları; sertifika sınavlarının sonuçları ve hocanın puanlaması; verilen sertifikalar (ad, program, tarih, sertifika numarası).
 Mesajlaşma: mesaj içerikleri ve mesajlarda gönderilen fotoğraflar, kiminle ve ne zaman yazışıldığı, okundu ve yazıyor bilgisi, arkadaşlık istekleri, engelleme kayıtları ve bildirilen (şikâyet edilen) sohbetler.
-Yapay zekâ hoca: BurakAI Hoca'ya yazılan sorular ve gönderilen görseller.
+Yapay zekâ hoca: BurakAI Hoca'ya yazılan sorular ve gönderilen görseller; BurakAI yalnız 18 yaş ve üstüne açık olduğundan bunu açmak isteyenin doğum tarihi.
 Ödeme: ödeme bildirimleri, tutar, ödeme yöntemi, sipariş numaraları ve sözleşme onay kayıtları. Kart bilgileri Bağlamagram tarafından işlenmez; Google Play aboneliğinde ödeme Google Play'de yapılır. Daha önce Shopier ile yapılmış kartlı ödemelerin kayıtları yasal süre boyunca saklanır.
 Veli bilgileri: 18 yaşından küçük öğrencilerde velinin adı ve e-postası.
 Hesap güvenliği: iki adımlı doğrulama yöntemi, doğrulama kodları ve doğrulayıcı uygulama anahtarı, doğrulanmış oturumların giriş zamanları, uygulamanın son açıldığı zaman.
@@ -235,7 +235,7 @@ Kişisel veriler, KVKK'nın 5. maddesinin 2. fıkrası uyarınca; sözleşmenin 
 Kişisel veriler; mobil uygulama, web portalı, internet sitesindeki formlar, canlı ders, ödev ve alıştırma araçları, mesajlaşma, yapay zekâ hoca ve ödeme altyapısı üzerinden, otomatik ya da kısmen otomatik yollarla elektronik ortamda toplanır.
 
 5. Kimler görebilir ve aktarım
-Öğrencinin eğitim, ödev, devam, ödeme ve son açılış bilgilerini hocası ve Bağlamagram görür; 18 yaşından küçük öğrencilerde velisi ders, devam, ödev, ödeme ve rapor bilgilerini görür. Sertifika sınavlarının sonuçlarını yalnız hoca ve Bağlamagram görür. Mesajlar yalnız yazışmanın taraflarına açıktır; bir sohbet bildirildiğinde son 30 mesajı yalnız güvenlik amacıyla Bağlamagram tarafından incelenir. Profil fotoğrafının küçük bir kopyası, kişinin hocası ve yazıştığı kişilerce görülür. Oyun sıralamalarında öteki kullanıcılar adın ve soyadın yalnız ilk harflerini (ör. "Mah… As…") ve puanı görür; e-posta görünmez. Sertifika numarasıyla yapılan doğrulamada sitede yalnız adın ve soyadın ilk iki harfi, program ve tarih görünür.
+Öğrencinin eğitim, ödev, devam, ödeme ve son açılış bilgilerini hocası ve Bağlamagram görür; 18 yaşından küçük öğrencilerde velisi ders, devam, ödev, ödeme ve rapor bilgilerini, ayrıca öğrencinin mesajlaşma yazışmalarını (salt okunur) görür. Sertifika sınavlarının sonuçlarını yalnız hoca ve Bağlamagram görür. Mesajlar yazışmanın taraflarına ve 18 yaşından küçük tarafın velisine açıktır; bir sohbet bildirildiğinde son 30 mesajı yalnız güvenlik amacıyla Bağlamagram tarafından incelenir. Profil fotoğrafının küçük bir kopyası, kişinin hocası ve yazıştığı kişilerce görülür. Oyun sıralamalarında öteki kullanıcılar adın ve soyadın yalnız ilk harflerini (ör. "Mah… As…") ve puanı görür; e-posta görünmez. Sertifika numarasıyla yapılan doğrulamada sitede yalnız adın ve soyadın ilk iki harfi, program ve tarih görünür.
 
 Kişisel veriler, hizmetin sunulması için aşağıdaki hizmet sağlayıcılarla ve yetkili kamu kurum ve kuruluşlarıyla, KVKK'nın 8. ve 9. maddelerine uygun olarak paylaşılabilir:
 - Google LLC (ABD) ve bağlı şirketleri: barındırma, veritabanı, dosya saklama, kimlik doğrulama, bildirimler ve sunucu işlevleri (Firebase, Google Cloud); doğrulama kodu e-postaları (Gmail); canlı ders kayıtlarının saklandığı Google Drive; uygulama ve cihaz bütünlüğünün doğrulanması (Play Integrity, reCAPTCHA); yapay zekâ hocanın cevapları (Gemini).
@@ -283,53 +283,94 @@ Soruların için: ${SATICI.eposta}`;
 export const GIZLILIK = `GİZLİLİK POLİTİKASI
 Sürüm: ${SURUM}
 
-Bu politika, Bağlamagram mobil uygulamasını (Google Play ve internet sitesinden indirilen Android uygulaması), web portalını ve baglamagram.com.tr internet sitesini ("Platform") kullanırken hangi bilgilerinin toplandığını, nasıl kullanıldığını, kimlerle paylaşıldığını ve bu bilgiler üzerindeki haklarını anlatır. Kişisel verilerin işlenmesine ilişkin yasal ayrıntılar KVKK Aydınlatma Metni'ndedir.
+Bu politika; Bağlamagram Android uygulamasını (Google Play'deki com.baglamagram.app ve internet sitemizden indirilen APK), web portalını (baglamagram.com.tr/portal) ve baglamagram.com.tr internet sitesini ("Platform") kullanırken hangi bilgilerinin toplandığını, ne için kullanıldığını, kimlerle paylaşıldığını, ne kadar saklandığını ve bu bilgiler üzerindeki haklarını anlatır. Kişisel verilerinin 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki işleme şartları ve hukuki sebepleri KVKK Aydınlatma Metni'ndedir: ${SATICI.web}/kvkk.html
 
-Platformu sunan: ${SATICI.unvan}
+Veri sorumlusu: ${SATICI.unvan}
 Adres: ${adres()}
 E-posta: ${SATICI.eposta} · Telefon: ${SATICI.telefon}
 
 1. Topladığımız bilgiler
-Hesap bilgileri: ad, soyad, e-posta, telefon, şifre (şifre bizim tarafımızdan görülemez; Google Firebase Authentication tarafından şifrelenmiş olarak saklanır) ve isteğe bağlı profil fotoğrafı.
-Eğitim bilgileri: dersler ve devam, ödevler ve yüklediğin ses/video kayıtları, alıştırma ve test sonuçları, oyun ilerlemesi, hocanın notları ve geri bildirimleri, sertifikalar.
-Mesajlar: hocanla, Bağlamagram'la ve kabul ettiğin arkadaşlarınla yazıştığın mesajlar ve gönderdiğin fotoğraflar.
-Yapay zekâ hoca: BurakAI Hoca'ya yazdığın sorular ve gönderdiğin görseller (cevap üretmek için iletilir, bizim tarafımızdan saklanmaz).
-Ödeme bilgileri: üyelik ve paket bilgisi, ödeme bildirimleri ve tutarları. Kart bilgilerin bize ulaşmaz; Google Play aboneliğinde ödemeyi Google Play alır.
-Cihaz bilgileri: cihaz modeli, işletim sistemi, uygulama sürümü, bildirim anahtarı, uygulamanın son açıldığı zaman, hata kayıtları ve uygulamanın gerçek olduğunu doğrulayan Google sonucu (Play Integrity, reCAPTCHA).
+Platformu sunabilmek için yalnız aşağıdaki bilgileri topluyoruz:
+• Hesap bilgileri: ad, soyad, e-posta, telefon, şifre ve isteğe bağlı profil fotoğrafı. Şifren Google Firebase Authentication tarafından şifrelenmiş olarak saklanır; biz göremeyiz. Hesap açarken doğum tarihin sorulmaz; yalnız BurakAI'yi açmak istersen doğum tarihini bir kez girersin (BurakAI 18 yaş ve üstü içindir), bu yalnız yaşını anlamak için kullanılır.
+• Deneme dersi başvurusu: başvuru formunu doldurursan ad soyad, telefon, yaş, meslek, müzik seviyen ve yazdığın mesaj.
+• Veli bilgileri: 18 yaşından küçük öğrencilerde hoca, velinin e-posta adresini ekler ve veliye ayrı bir giriş hesabı açılır; velinin adı ve e-posta adresi tutulur.
+• Eğitim bilgileri: dersler ve devam, ödevler, yüklediğin ses ve video kayıtları, alıştırma ve test sonuçları, oyun ilerlemesi ve sıralama puanı, saz ilerlemesi, hocanın notları ve geri bildirimleri, gönderilen notalar, aylık raporlar, sertifika sınavları ve sertifikalar.
+• Canlı ders kayıtları: canlı dersler Whereby üzerinden görüntülü yapılır. Hoca bazı dersleri kaydedebilir; kayıt başlamadan önce derste kayıt yapıldığını söyler. Kayıtlar Google Drive'da saklanır ve uygulamada yalnız sana, hocana ve Bağlamagram'a açıktır.
+• Mesajlar: hocanla, Bağlamagram'la ve kabul ettiğin arkadaşlarınla yazışmaların ve mesajlarda gönderdiğin fotoğraflar. Arkadaş eklemek için onun e-posta adresini yazıp istek gönderirsin; istek kabul edilince yazışma başlar.
+• Yapay zekâ hoca (BurakAI): yalnız 18 yaşını doldurmuş kullanıcılara açıktır (velisi bağlı öğrencilere kapalıdır). Yazdığın sorular ve isteğe bağlı gönderdiğin görseller, cevap üretilmesi için Vercel'deki sunucumuz üzerinden Google'ın Gemini API hizmetine iletilir. Bağlamagram bunları saklamaz. Gemini API'nin ücretsiz katmanını kullandığımız için Google, Gemini API koşulları gereği bu içerikleri kendi ürünlerini geliştirmek amacıyla kullanabilir ve inceleme ekipleri okuyabilir. Bu yüzden BurakAI'ye adını, kimlik numaranı, şifreni, kart bilgini ya da başka kişisel bilgini yazma. Kötüye kullanımı önlemek için kaç soru sorduğun, hesap kimliğinle en çok 10 dakika sayılır (Upstash); sorunun kendisi oraya gitmez.
+• Ödeme bilgileri: üyeliğin ve paketin, havale/EFT ile yaptığın ödemede uygulamadan gönderdiğin "Ödeme yaptım" bildirimi (paket, tutar, tarih). Dekont istemiyoruz. Google Play aboneliğinde ödemeyi Google alır; bize yalnız aboneliğin türü, durumu, bitiş tarihi ve aboneliği hesabına bağlayan satın alma kodu gelir, kart bilgin hiçbir zaman ulaşmaz. 14 Aralık 2026'dan önce Shopier ile kartla yapılmış ödemelerin kayıtları yalnız yasal süre boyunca tutulur.
+• Cihaz ve güvenlik bilgileri: cihaz modeli, işletim sistemi, uygulama sürümü, dil ve görünüm tercihin, bildirim anahtarı, uygulamanın son açıldığı zaman, otomatik hata kayıtları, iki adımlı doğrulama bilgileri (doğrulayıcı uygulama anahtarı, e-posta kodları) ve uygulamanın gerçek olduğunu doğrulayan Google Play Integrity / reCAPTCHA sonucu.
+• İnternet sitesi ve web portalı: çerez kullanmıyoruz, reklam ya da kullanıcı izleme yapmıyoruz. Oturumunu ve tercihlerini korumak için yalnız tarayıcının yerel depolama alanı (localStorage) kullanılır. Site GitHub Pages'te barınır; GitHub teknik işletim ve güvenlik için erişim kayıtları (IP adresi, zaman gibi) tutabilir.
 
-Reklam kimliği toplamıyoruz, konumunu almıyoruz, rehberine erişmiyoruz ve verilerini reklam ya da pazarlama amacıyla kimseye satmıyoruz.
+Reklam kimliği toplamıyoruz, konumunu almıyoruz, rehberine erişmiyoruz ve bilgilerini reklam ya da pazarlama amacıyla kimseye satmıyoruz.
 
-2. İzinler
-Mikrofon: akort cihazı, solfej, entonasyon, ses tekrarı, deşifre çalma, Dizi Bulucu ve ödev kaydı için. Araçlarda ses yalnız cihazında, anında işlenir; kaydedilmez ve sunucuya gönderilmez. Sunucuya yalnız kendi gönderdiğin ödev kayıtları gider.
-Kamera: ödev videosu çekmek, profil ve mesaj fotoğrafı için ve canlı derste.
-Bildirimler: ders, ödev, mesaj ve ödeme bildirimleri için.
-İzinleri cihazının ayarlarından istediğin zaman kapatabilirsin; o izni isteyen özellik çalışmaz, öteki özellikler etkilenmez.
+2. Uygulama izinleri
+Uygulama izinleri yalnız ilgili özelliği kullandığında ister:
+• Mikrofon: akort cihazı, solfej, entonasyon, ses tekrarı, deşifre çalma, Dizi Bulucu gibi araçlar, ödev ses kaydı ve canlı ders için. Araçlarda ses yalnız cihazında, anında işlenir; kaydedilmez ve sunucuya gönderilmez. Sunucuya yalnız kendi gönderdiğin ödev kayıtları gider.
+• Kamera: ödev videosu, profil ve mesaj fotoğrafı çekmek ve canlı ders için.
+• Fotoğraflar / galeri: profil fotoğrafı ve mesaj fotoğrafı seçmek, galeriden ödev videosu ya da hocanın nota dosyasını yüklemek için. Yalnız seçtiğin dosya okunur.
+• Bildirimler: ders, ödev, mesaj ve ödeme bildirimleri için.
+İzinleri cihazının ayarlarından istediğin zaman kapatabilirsin; yalnız o izni isteyen özellik çalışmaz, öteki özellikler etkilenmez.
 
-3. Bilgileri ne için kullanıyoruz
-Hesabını açmak ve yönetmek; dersleri planlamak ve vermek; ödevlerini ve alıştırmalarını hocana iletmek; ilerlemeni ve aylık raporunu göstermek; mesajlaşmayı sağlamak; yapay zekâ hocanın sorularına cevap vermek; üyeliğini ve ödemelerini doğrulamak; sana bildirim göndermek; hesabını korumak (iki adımlı doğrulama, sahte isteklerin engellenmesi); hataları gidermek ve Platformu geliştirmek; yasal yükümlülükleri yerine getirmek.
+3. Bilgilerini ne için kullanıyoruz
+• Hesabını açmak, yönetmek ve girişini doğrulamak;
+• Derslerini planlamak, canlı dersleri ve ders kayıtlarını sunmak;
+• Ödevlerini, kayıtlarını ve alıştırma sonuçlarını hocana iletmek; ilerlemeni, aylık raporunu ve sertifikalarını göstermek;
+• Mesajlaşmayı sağlamak ve bildirilen sohbetleri güvenlik için incelemek;
+• BurakAI ile müzik sorularına cevap üretmek;
+• Üyeliğini, aboneliğini ve ödemelerini doğrulamak;
+• Sana ders, ödev, mesaj ve ödeme bildirimleri göndermek;
+• Hesabını korumak (iki adımlı doğrulama, sahte ve otomatik isteklerin engellenmesi);
+• Hataları gidermek ve Platformu geliştirmek;
+• Vergi, ticaret ve kişisel verilerin korunması mevzuatından doğan yükümlülükleri yerine getirmek.
+Bilgilerini reklam için kullanmıyoruz ve senin hakkında yalnız otomatik sistemlerle hukuki sonuç doğuran bir karar vermiyoruz.
 
 4. Bilgilerini kimler görebilir
-Hocan ve Bağlamagram eğitim, ödev, ödeme ve son açılış bilgilerini görür. 18 yaşından küçüksen velin ders, devam, ödev, ödeme ve rapor bilgilerini görür. Mesajlarını yalnız yazıştığın kişi görür; bir sohbet bildirilirse son 30 mesajı yalnız güvenlik amacıyla incelenir. Oyun sıralamasında öteki kullanıcılar adının ve soyadının yalnız ilk harflerini görür; e-postan kimseye görünmez.
+• Hocan ve Bağlamagram eğitim, devam, ödev, ödeme ve son açılış bilgilerini görür.
+• 18 yaşından küçüksen hesabına bağlanan velin ders, devam, ödev, ödeme, saz ilerlemesi ve rapor bilgilerini görür; ayrıca hocanla ve arkadaşlarınla yazışmalarını (fotoğraflar dahil) yalnız okuyabilir. Sohbet ekranında bu yazar.
+• Mesajlarını yazıştığın kişi görür; 18 yaşından küçük bir öğrenciyle yazışıyorsan o öğrencinin velisi de bu sohbeti okuyabilir. Bir sohbet bildirilirse yalnız son 30 mesajı güvenlik incelemesi için Bağlamagram'ın kurucusu görür.
+• Kabul ettiğin arkadaşların adını ve küçük profil fotoğrafını görür.
+• Oyun sıralamasında öteki kullanıcılar adının ve soyadının yalnız ilk harflerini görür; e-postan kimseye görünmez.
+• Sertifika doğrulama sayfasında sertifika numarasını bilen kişi adının ve soyadının yalnız ilk iki harfini, programı ve tarihi görür.
 
-Platformu çalıştırmak için şu hizmet sağlayıcıları kullanıyoruz: Google (Firebase, Google Cloud, Google Drive, Gmail, Gemini, Google Play), Vercel (yapay zekâ hoca sunucusu), Expo (uygulama bildirimleri), Whereby (canlı ders görüşmesi), GitHub (internet sitesi ve web portalı). Bu sağlayıcılar bilgilerini yalnız bizim adımıza ve hizmeti sunmak için işler; sunucuları yurt dışında bulunabilir. Bilgilerin bunların dışında yalnız yasal bir zorunluluk olduğunda yetkili kamu kurumlarıyla paylaşılır.
+Platformu çalıştırmak için şu hizmet sağlayıcıları kullanıyoruz:
+• Google: Firebase (hesap, veritabanı, dosyalar, sunucu işlevleri, bildirimler), Google Cloud, Google Drive (ders kayıtları), Gmail (doğrulama kodu e-postaları), Gemini API (BurakAI), Google Play (abonelik, Play Integrity), reCAPTCHA. ABD.
+• Vercel (BurakAI sunucusu) ve Upstash (BurakAI kullanım sınırı). ABD.
+• Expo / 650 Industries (uygulama bildirimleri). ABD.
+• Formspree (deneme dersi başvuru formunun e-postayla iletilmesi). ABD.
+• Whereby (canlı ders görüşmesi). Norveç.
+• GitHub (internet sitesi ve web portalı). ABD.
+• Shopier (yalnız 14 Aralık 2026 öncesi kartlı ödeme kayıtları). Türkiye.
+Bu sağlayıcılar bilgilerini yalnız bizim adımıza ve ilgili hizmeti sunmak için işler. Yurt dışındaki sağlayıcılara aktarım KVKK'nın 9. maddesinde öngörülen yollarla (uygun güvenceler, standart sözleşmeler ya da kanundaki istisnai hâller) yapılır; ayrıntılar KVKK Aydınlatma Metni'ndedir. Bilgilerin bunların dışında yalnız kanunen zorunlu olduğunda ve usulüne uygun talep üzerine yetkili kamu kurumlarıyla paylaşılır.
 
 5. Güvenlik
-Platformla cihazın arasındaki bütün bağlantılar şifrelidir (HTTPS/TLS). Veritabanına erişim kurallarla sınırlıdır: her kullanıcı yalnız kendi bilgilerini, hoca yalnız kendi öğrencilerinin bilgilerini görebilir. Hesaplarda iki adımlı doğrulama varsayılan olarak açıktır. Hiçbir sistem kusursuz değildir; bir güvenlik sorunu fark edersen lütfen bize hemen yaz.
+Platformla cihazın arasındaki bütün bağlantılar şifrelidir (HTTPS/TLS). Veritabanına erişim kurallarla sınırlıdır: her kullanıcı yalnız kendi bilgilerini, hoca yalnız kendi öğrencilerinin, veli yalnız bağlı olduğu öğrencinin bilgilerini görebilir. Hesaplarda iki adımlı doğrulama varsayılan olarak açıktır; Play Integrity ve reCAPTCHA sahte istekleri ayırmaya yardım eder. Hiçbir sistem kusursuz değildir; bir güvenlik sorunu ya da hesabında şüpheli bir durum fark edersen hemen ${SATICI.eposta} adresine yaz.
 
 6. Saklama süreleri
-Ödev kayıtları ve videoları yüklendikten 7 gün sonra kendiliğinden silinir (puan ve yazılı geri bildirim kalır). Mesajlar 3 ay, mesajlardaki fotoğraflar 1 gün, kabul edilmeyen arkadaşlık istekleri 30 gün sonra silinir. Hesap bilgilerin hesabın açık kaldığı sürece saklanır. Sertifika kayıtları doğrulanabilmesi için süresiz, ödeme kayıtları vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır.
+• Ödev ses ve video kayıtları: yüklendikten 7 gün sonra kendiliğinden silinir (puan ve yazılı geri bildirim kalır).
+• Mesajlar 3 ay, mesajlardaki fotoğraflar 1 gün, kabul edilmeyen arkadaşlık istekleri 30 gün, bildirilen sohbet kayıtları 3 ay sonra silinir.
+• E-postayla gelen doğrulama kodu 10 dakika geçerlidir.
+• BurakAI soruları ve görselleri Bağlamagram tarafından saklanmaz.
+• Canlı ders kayıtları: hoca ya da Bağlamagram kaldırana kadar uygulamada izlenebilir. Hesabın silinince uygulamadaki ders kaydı bağlantıları hemen, Google Drive'daki dosyalar en geç 30 gün içinde silinir.
+• Otomatik hata kayıtları ve kullanıcıların gönderdiği hata bildirimleri 1 yıl sonra silinir.
+• Deneme dersi başvuruları en geç 1 yıl saklanır.
+• Hesap ve eğitim bilgileri: hesabın açık kaldığı sürece saklanır; uzun süre girmesen de hesabın kendiliğinden silinmez, dilediğin zaman sen silebilirsin.
+• Ödeme kayıtları: vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır.
+• Sertifikalar: sertifikanın sahte olmadığı sonradan da doğrulanabilsin diye sertifika numarası, adının ve soyadının ilk iki harfi, program ve tarih hesabın silinse de saklanır. Bunların da silinmesini istersen ${SATICI.eposta} adresine yaz; o zaman sertifika artık doğrulanamaz.
 
 7. Hesabını ve bilgilerini silmek
-Hesabını uygulamadan istediğin zaman silebilirsin: Profil → Hesabımı sil. Uygulamaya erişemiyorsan kayıtlı e-posta adresinden ${SATICI.eposta} adresine "hesabımı silin" diye yazman yeterli. Ayrıntılar: ${SATICI.web}/hesap-silme.html. Hesap silinince hesabına bağlı eğitim, mesaj, profil fotoğrafı ve ödeme bildirimi kayıtları silinir; yalnız mevzuat gereği saklanması gerekenler yasal süre boyunca saklanır. Google Play aboneliğin hesabı silince kendiliğinden bitmez; Google Play'den iptal etmelisin.
+Hesabını uygulamadan istediğin zaman silebilirsin: Profil → Hesabımı sil. Silme anında yapılır. Uygulamaya giremiyorsan kayıtlı e-posta adresinden ${SATICI.eposta} adresine "hesabımı silin" diye yazman yeterli; hesabın en geç 30 gün içinde silinir ve sana haber verilir. Ayrıntılar: ${SATICI.web}/hesap-silme.html
+Hesap silinince giriş hesabın, profilin, eğitim kayıtların, mesajların, profil fotoğrafın, oyun sıralaman ve ödeme bildirimlerin silinir; yalnız mevzuat gereği saklanması gereken kayıtlar ve 6. maddedeki sertifika doğrulama bilgileri saklanır. Google Play aboneliğin hesabını silince kendiliğinden bitmez; yeniden ücret alınmaması için Google Play'den iptal etmelisin.
 
-8. Çocuklar
-Platform her yaştan öğrenciye açıktır. 18 yaşından küçük öğrencilerin hesabı velisinin bilgisiyle açılır; velisi hesaba bağlanarak öğrencinin eğitim bilgilerini görebilir. 13 yaşından küçük çocuklardan, velisinin onayı olmadan bilerek bilgi toplamayız; böyle bir durumu fark edersen bize yaz, bilgileri sileriz.
+8. Çocukların gizliliği
+Bağlamagram'da 6 yaşından itibaren çocuklara yönelik müzik içerikleri vardır. 18 yaşından küçük öğrencinin hesabı velisinin bilgisi ve onayıyla açılmalıdır; 13 yaşından küçük çocuklar Platformu yalnız velisinin ya da hocasının gözetiminde kullanır ve kendi başına hesap açmamalıdır. KVKK'ya göre 18 yaşından küçük herkes çocuktur; Google Play'in kuralları ise 13 yaşından küçükler için ek koruma ister, bu metin ikisine de uyacak biçimde yazılmıştır. Velisinin bilgisi olmadan bir çocuğa ait bilgi topladığımızı fark edersen ${SATICI.eposta} adresine yaz; bu bilgileri gecikmeden sileriz.
 
-9. Hakların
-Bilgilerine erişme, düzeltilmesini ya da silinmesini isteme, işlenmesine itiraz etme ve KVKK'nın 11. maddesindeki öteki haklarını kullanmak için ${SATICI.eposta} adresine yazabilirsin. Başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.
+9. Hakların ve başvuru
+KVKK'nın 11. maddesine göre bilgilerinin işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde ya da yurt dışında aktarıldığı kişileri bilme, eksik ya da yanlışsa düzeltilmesini, şartları varsa silinmesini ya da yok edilmesini isteme, bu işlemlerin aktarıldığı kişilere bildirilmesini isteme, yalnız otomatik sistemlerle analiz edilmesi sonucu aleyhine bir sonuca itiraz etme ve kanuna aykırı işleme yüzünden zarara uğrarsan zararının giderilmesini isteme hakların vardır.
+Başvurunu Platformda kayıtlı e-posta adresinden ${SATICI.eposta} adresine ya da yukarıdaki adrese yazılı olarak yapabilirsin; kimliğini doğrulayabilmemiz için kayıtlı e-postandan yazman yeterlidir. Başvurun en geç 30 gün içinde ücretsiz sonuçlandırılır; işlem ayrıca bir maliyet gerektirirse Kişisel Verileri Koruma Kurulu'nun belirlediği tarifedeki ücret alınabilir. Cevabımızdan memnun kalmazsan Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsin.
 
 10. Değişiklikler
-Bu politikayı güncelleyebiliriz. Önemli bir değişiklik olursa uygulamada ya da e-postayla haber veririz. Güncel sürüm her zaman uygulamada (Profil → Gizlilik Politikası) ve ${SATICI.web}/gizlilik-politikasi.html adresindedir.`;
+Hizmetlerimiz ya da mevzuat değiştikçe bu politikayı güncelleyebiliriz. Önemli bir değişikliği uygulama içinden duyururuz. Güncel sürüm her zaman uygulamada (Profil → Gizlilik Politikası) ve ${SATICI.web}/gizlilik-politikasi.html adresindedir; üstteki sürüm tarihi son güncellemenin tarihidir.`;
 
 export const BELGELER = {
   kullanim: { baslik: 'Kullanım Şartları', metin: () => KULLANIM_SARTLARI },

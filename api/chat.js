@@ -21,28 +21,61 @@ let redisUyarildi = false;
 // Silver üyelikte dakikada 1 soru (Burak, 14 Aralık 2026; AI maliyeti). Üyelik kullanıcının kendi kaydından okunur
 // (Firestore REST, kullanıcının belirteciyle: kişi kendi kaydını okuyabilir). Okunamazsa sınır uygulanmaz.
 const SILVER_ARALIK_SN = 60;
-const FIRESTORE_DOC = 'https://firestore.googleapis.com/v1/projects/baglamagram-portal/databases/(default)/documents/kullanicilar/';
+const FIRESTORE_ROOT = 'https://firestore.googleapis.com/v1/projects/baglamagram-portal/databases/(default)/documents/';
 
-async function silverMi(token, email) {
-  if (!token || !email) return false;
-  const alanlar = ['dijital_paket', 'dijital_bitis', 'gold', 'erisim_acik'].map((f) => `mask.fieldPaths=${f}`).join('&');
+// Kişinin kendi kaydı (Firestore REST, kullanıcının belirteciyle: kişi kendi kaydını okuyabilir).
+// Döner: { fields } (kayıt var), { yok: true } (kayıt yok), null (okunamadı).
+async function kayitOku(token, yol, alanlar) {
+  if (!token) return null;
+  const maske = alanlar.map((f) => `mask.fieldPaths=${f}`).join('&');
   const iptal = new AbortController();
-  const zamanlayici = setTimeout(() => iptal.abort(), 2000);
+  const zamanlayici = setTimeout(() => iptal.abort(), 2500);
   try {
-    const r = await fetch(`${FIRESTORE_DOC}${encodeURIComponent(email)}?${alanlar}`, {
+    const r = await fetch(`${FIRESTORE_ROOT}${yol}?${maske}`, {
       headers: { Authorization: `Bearer ${token}` }, signal: iptal.signal,
     });
-    if (!r.ok) return false;
-    const f = (await r.json())?.fields || {};
-    // Ders paketi (Premium) ya da hocanın verdiği erişim varsa sınır yok
-    if (f.gold?.booleanValue === true || f.erisim_acik?.booleanValue === true) return false;
-    const bitis = Date.parse(f.dijital_bitis?.timestampValue || '') || 0;
-    return f.dijital_paket?.stringValue === 'silver' && bitis > Date.now();
+    if (r.status === 404) return { yok: true };
+    if (!r.ok) return null;
+    return { fields: (await r.json())?.fields || {} };
   } catch (_) {
-    return false;
+    return null;
   } finally {
     clearTimeout(zamanlayici);
   }
+}
+
+function silverMi(f) {
+  // Ders paketi (Premium) ya da hocanın verdiği erişim varsa sınır yok
+  if (f.gold?.booleanValue === true || f.erisim_acik?.booleanValue === true) return false;
+  const bitis = Date.parse(f.dijital_bitis?.timestampValue || '') || 0;
+  return f.dijital_paket?.stringValue === 'silver' && bitis > Date.now();
+}
+
+// BurakAI yalnız 18 yaş ve üstüne (Burak, 14 Aralık 2026; Gemini API koşulları 18 yaş altının kullandığı
+// uygulamada kullanımı yasaklıyor). Uygulamadaki features/access/age.js ile aynı hesap: velisi bağlı öğrenci
+// 18 yaş altı; doğum tarihi (kullanicilar.dogum_tarihi, 'YYYY-AA-GG') yoksa ya da 18'den küçükse kapalı.
+// Hocalar ve kurucu açık. Döner: 'ok' | 'kucuk' | 'bilinmiyor' | 'okunamadi'.
+const KURUCU = 'brkslntss@gmail.com';
+function yasOf(s, now = new Date()) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) return null;
+  let yas = now.getUTCFullYear() - Number(m[1]);
+  const ay = now.getUTCMonth() + 1;
+  if (ay < Number(m[2]) || (ay === Number(m[2]) && now.getUTCDate() < Number(m[3]))) yas -= 1;
+  return yas;
+}
+async function yasDurumu(token, email, kayit) {
+  if (email === KURUCU) return 'ok';
+  if (!kayit) return 'okunamadi';
+  const f = kayit.fields || {};
+  const veli = f.veliler?.arrayValue?.values || [];
+  if (veli.length) return 'kucuk';
+  const yas = yasOf(f.dogum_tarihi?.stringValue);
+  if (yas != null) return yas >= 18 ? 'ok' : 'kucuk';
+  // Doğum tarihi yok: hoca mı?
+  const hoca = await kayitOku(token, `ogretmenler/${encodeURIComponent(email)}`, ['aktif']);
+  if (hoca?.fields && hoca.fields.aktif?.booleanValue !== false) return 'ok';
+  return 'bilinmiyor';
 }
 
 // Silver: son sorudan beri 60 sn geçmediyse kalan saniye, yoksa 0 (ve sayaç yeniden kurulur)
@@ -175,8 +208,14 @@ export default async function handler(req) {
   if (!user) return json({ error: 'Giriş yapman gerekiyor.' }, 401, headers);
   if (await limited(user.uid)) return json({ error: 'Çok sık soru sordun, birkaç dakika sonra tekrar dene.' }, 429, headers);
   {
-    const yetki = req.headers.get('authorization') || '';
-    if (await silverMi(yetki.slice(7).trim(), user.email)) {
+    const token = (req.headers.get('authorization') || '').slice(7).trim();
+    const kayit = await kayitOku(token, `kullanicilar/${encodeURIComponent(user.email)}`,
+        ['dijital_paket', 'dijital_bitis', 'gold', 'erisim_acik', 'dogum_tarihi', 'veliler']);
+    const yas = await yasDurumu(token, user.email, kayit);
+    if (yas === 'kucuk') return json({ error: 'BurakAI 18 yaş ve üstü içindir.', yas: 'kucuk' }, 403, headers);
+    if (yas === 'bilinmiyor') return json({ error: 'BurakAI için önce doğum tarihini girmelisin.', yas: 'bilinmiyor' }, 403, headers);
+    if (yas === 'okunamadi') return json({ error: 'Şu an doğrulanamadı, biraz sonra yeniden dene.' }, 503, headers);
+    if (kayit?.fields && silverMi(kayit.fields)) {
       const bekle = await silverBekle(user.uid);
       if (bekle) return json({ error: `Silver üyelikte dakikada bir soru sorabilirsin. ${bekle} saniye sonra tekrar sor.`, bekle, silver: true }, 429, headers);
     }
