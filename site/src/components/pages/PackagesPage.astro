@@ -16,16 +16,13 @@ const fiyat = (n: number) => {
   return `${String(tam).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}${kurus ? `,${String(kurus).padStart(2, '0')}` : ''} ₺`;
 };
 const kayit = (uyelik: string, id: string) => `/portal/?kayit=1&uyelik=${uyelik}&paket=${id}`;
-const paketler = PAKETLER.map((p) => ({
-  ...p,
-  oran: Math.round(((p.kart - p.havale) / p.kart) * 100),
-  link: kayit(p.uyelik, p.id),
-}));
-const oranlar = paketler.map((p) => p.oran);
-const indirim = { a: Math.min(...oranlar), b: Math.max(...oranlar) };
-const gold4 = paketler.find((p) => p.id === 'gold4')!;
-const silver = paketler.find((p) => p.id === 'silver')!;
-const dersBasi = gold4.havale / gold4.ders;
+// Tek fiyat (14 Aralık 2026): Silver, Gold aylık; Premium 4 / 8 / 12 ders (ders başı aynı ücret)
+const paketler = PAKETLER.map((p) => ({ ...p, link: kayit(p.uyelik, p.id) }));
+const silver = paketler.find((p) => p.id === 'silver_ay')!;
+const gold = paketler.find((p) => p.id === 'gold_ay')!;
+const premium = paketler.filter((p) => p.uyelik === 'premium');
+const gold4 = premium[0];
+const dersBasi = gold4.fiyat / (gold4 as any).ders;
 const deneme = href(lang, 'online-egitim.html') + '#basvuru';
 // Fiyatlar Yönetim → Ders fiyatları'ndan da değişebilir (Firestore ayarlar/fiyatlar; uygulama features/access/plans.js).
 // Sayfa yayındaki varsayılanlarla çizilir, açılınca güncel fiyatlar okunup data-f alanlarına yazılır (aşağıdaki betik).
@@ -39,19 +36,22 @@ const adimlar = [
   ['video', 'pk.s4'],
 ] as const;
 
-// Karşılaştırma: [özellik, ücretsiz, silver, gold]; true var, false yok, metin kısmen
+// Karşılaştırma: [özellik, silver, gold, premium]; true var, false yok, metin kısmen (uygulamada membership.js)
 const Y = true;
 const N = false;
 const tablo: [string, boolean | string, boolean | string, boolean | string][] = [
+  [t(lang, 'pk.cmp.r8'), Y, Y, Y],
+  [t(lang, 'pk.cmp.r6'), Y, Y, Y],
+  [t(lang, 'pk.cmp.r9'), Y, Y, Y],
+  [t(lang, 'pk.s.l3'), Y, Y, Y],
+  [t(lang, 'pk.cmp.r7'), t(lang, 'pk.cmp.bati1'), Y, Y],
+  [t(lang, 'pk.cmp.r10'), t(lang, 'pk.cmp.first'), Y, Y],
+  [t(lang, 'pk.cmp.r11'), t(lang, 'pk.cmp.easy'), Y, Y],
+  [t(lang, 'pk.cmp.r12'), N, Y, Y],
+  [t(lang, 'pk.cmp.r5'), t(lang, 'pk.cmp.ai1'), Y, Y],
   [t(lang, 'pk.cmp.r1'), N, N, Y],
   [t(lang, 'pk.cmp.r2'), N, N, Y],
-  [t(lang, 'pk.g.l2'), N, N, Y],
   [t(lang, 'pk.cmp.r4'), N, N, Y],
-  [t(lang, 'pk.cmp.r5'), N, N, Y],
-  [t(lang, 'pk.cmp.r6'), t(lang, 'pk.cmp.trial'), Y, Y],
-  [t(lang, 'pk.cmp.r7'), t(lang, 'pk.cmp.first'), Y, Y],
-  [t(lang, 'pk.cmp.r8'), Y, Y, Y],
-  [t(lang, 'pk.s.l3'), N, Y, Y],
 ];
 const sorular = [1, 2, 3, 4, 5, 6, 7] as const;
 const guvence = [
@@ -76,7 +76,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
         </div>
         <ul class="chips">
           <li><Icon name="video" size={15} />{t(lang, 'pk.chip.live')}</li>
-          <li><Icon name="gift" size={15} /><span data-f="indirim" data-tpl={tpl('pk.chip.off', { a: '{a}', b: '{b}' })}>{t(lang, 'pk.chip.off', indirim)}</span></li>
+          <li><Icon name="calendar" size={15} />{t(lang, 'pk.chip.off')}</li>
           <li><Icon name="shield-check" size={15} />{t(lang, 'pk.chip.safe')}</li>
         </ul>
       </div>
@@ -294,33 +294,50 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
         <p class="lead">{t(lang, 'pk.price.lead')}</p>
       </div>
       <div class="prices reveal">
-        {paketler.map((p) => (
-          <article class={`card pkg is-${p.uyelik}${p.id === 'gold8' ? ' featured' : ''}`}>
+        {[silver, gold].map((p) => (
+          <article class={`card pkg is-${p.uyelik}${p.uyelik === 'gold' ? ' featured' : ''}`}>
             <div class="pkg-top">
-              <span class={`tag ${p.uyelik}`}>{p.uyelik === 'gold' ? 'GOLD' : 'SILVER'}</span>
-              <span class="badge">{t(lang, `pk.badge.${p.id}` as any)}</span>
+              <span class={`tag ${p.uyelik}`}>{p.uyelik.toUpperCase()}</span>
+              <span class="badge">{t(lang, `pk.badge.${p.uyelik}` as any)}</span>
             </div>
             <h3 class="serif">{t(lang, p.key)}</h3>
             <div class="price">
               <span class="muted small-label">{t(lang, 'packages.transfer')}</span>
-              <strong><span data-f="havale" data-p={p.id}>{fiyat(p.havale)}</span>{p.uyelik === 'silver' ? <small> {t(lang, 'packages.month')}</small> : null}</strong>
-              {p.uyelik === 'gold' ? <span class="per" data-f="perHavale" data-p={p.id} data-tpl={tpl('pk.perLesson', { p: '{p}' })}>{t(lang, 'pk.perLesson', { p: fiyat(p.havale / (p as any).ders) })}</span> : null}
-              <span class="save-row"><span class="save" data-f="oran" data-p={p.id} data-tpl={tpl('packages.off', { n: '{n}' })}>{t(lang, 'packages.off', { n: p.oran })}</span><span class="gain" data-f="fark" data-p={p.id} data-tpl={tpl('pk.save', { p: '{p}' })}>{t(lang, 'pk.save', { p: fiyat(p.kart - p.havale) })}</span></span>
-              <span class="muted card-price" data-f="kart" data-p={p.id} data-tpl={p.uyelik === 'gold' ? tpl('pk.cardPer', { p: '{p}', q: '{q}' }) : tpl('packages.card', { p: '{p}' })}>
-                {p.uyelik === 'gold'
-                  ? t(lang, 'pk.cardPer', { p: fiyat(p.kart), q: fiyat(p.kart / (p as any).ders) })
-                  : t(lang, 'packages.card', { p: fiyat(p.kart) })}
-              </span>
+              <strong><span data-f="fiyat" data-p={p.id}>{fiyat(p.fiyat)}</span><small> {t(lang, 'packages.month')}</small></strong>
             </div>
             <ul class="pkg-list">
               {(p.uyelik === 'gold'
-                ? [t(lang, 'pk.g.l1', { n: (p as any).ders, w: Math.round((p as any).ders / 4) }), t(lang, 'pk.g.l2'), t(lang, 'pk.g.l3'), t(lang, 'pk.g.l4')]
+                ? [t(lang, 'pk.gl.l1'), t(lang, 'pk.gl.l2'), t(lang, 'pk.gl.l3'), t(lang, 'pk.gl.l4'), t(lang, 'pk.gl.l5')]
                 : [t(lang, 'pk.s.l1'), t(lang, 'pk.s.l2'), t(lang, 'pk.s.l3'), t(lang, 'pk.s.l4')]
               ).map((x) => <li><Icon name="check" size={16} class="gold" />{x}</li>)}
             </ul>
             <a class={`btn ${p.uyelik === 'gold' ? 'btn-gold' : 'btn-ghost'}`} href={p.link} data-kayit><Icon name="user-plus" size={17} />{t(lang, 'pk.choose')}</a>
           </article>
         ))}
+        <article class="card pkg is-premium">
+          <div class="pkg-top">
+            <span class="tag premium">PREMIUM</span>
+            <span class="badge">{t(lang, 'pk.badge.premium')}</span>
+          </div>
+          <h3 class="serif">{t(lang, 'packages.premium')}</h3>
+          <div class="price">
+            <span class="muted small-label">{t(lang, 'packages.transfer')}</span>
+            <strong class="per-lesson"><span data-f="dersBasi" data-p="gold4" data-tpl={tpl('pk.perLesson', { p: '{p}' })}>{t(lang, 'pk.perLesson', { p: fiyat(dersBasi) })}</span></strong>
+          </div>
+          <ul class="pkg-list">
+            {[t(lang, 'pk.g.l2'), t(lang, 'pk.g.l3'), t(lang, 'pk.g.l4')].map((x) => <li><Icon name="check" size={16} class="gold" />{x}</li>)}
+          </ul>
+          <span class="muted small-label">{t(lang, 'pk.prem.pick')}</span>
+          <div class="prem-rows">
+            {premium.map((p) => (
+              <a class="prem-row" href={p.link} data-kayit>
+                <span>{t(lang, 'pk.prem.row', { n: (p as any).ders, w: Math.round((p as any).ders / 4) })}</span>
+                <b data-f="fiyat" data-p={p.id}>{fiyat(p.fiyat)}</b>
+                <Icon name="arrow-right" size={16} />
+              </a>
+            ))}
+          </div>
+        </article>
       </div>
       <article class="card trial reveal">
         <span class="icon-tile"><Icon name="gift" size={22} /></span>
@@ -345,9 +362,9 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
           <thead>
             <tr>
               <th scope="col"><span class="sr-only">{t(lang, 'pk.cmp.feature')}</span></th>
-              <th scope="col">{t(lang, 'pk.cmp.free')}</th>
               <th scope="col" class="c-silver" lang="en">Silver</th>
               <th scope="col" class="c-gold" lang="en">Gold</th>
+              <th scope="col" class="c-premium" lang="en">Premium</th>
             </tr>
           </thead>
           <tbody>
@@ -355,7 +372,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
               <tr>
                 <th scope="row">{ad}</th>
                 {v.map((x, j) => (
-                  <td class={j === 2 ? 'c-gold' : ''}>
+                  <td class={j === 1 ? 'c-gold' : ''}>
                     {x === true ? <span class="yes"><Icon name="check" size={18} stroke={2.4} /><span class="sr-only">{t(lang, 'pk.cmp.yes')}</span></span>
                       : x === false ? <span class="no"><Icon name="x" size={16} /><span class="sr-only">{t(lang, 'pk.cmp.no')}</span></span>
                       : <span class="part">{x}</span>}
@@ -365,15 +382,15 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
             ))}
             <tr class="price-row">
               <th scope="row">{t(lang, 'pk.cmp.price')}</th>
-              <td>{t(lang, 'pk.cmp.free')}</td>
-              <td data-f="havale" data-p="silver" data-tpl={tpl('pk.cmp.perMonth', { p: '{p}' })}>{t(lang, 'pk.cmp.perMonth', { p: fiyat(silver.havale) })}</td>
-              <td class="c-gold" data-f="perHavale" data-p="gold4" data-tpl={tpl('pk.perLesson', { p: '{p}' })}>{t(lang, 'pk.perLesson', { p: fiyat(dersBasi) })}</td>
+              <td data-f="fiyat" data-p="silver_ay" data-tpl={tpl('pk.cmp.perMonth', { p: '{p}' })}>{t(lang, 'pk.cmp.perMonth', { p: fiyat(silver.fiyat) })}</td>
+              <td class="c-gold" data-f="fiyat" data-p="gold_ay" data-tpl={tpl('pk.cmp.perMonth', { p: '{p}' })}>{t(lang, 'pk.cmp.perMonth', { p: fiyat(gold.fiyat) })}</td>
+              <td data-f="dersBasi" data-p="gold4" data-tpl={tpl('pk.perLesson', { p: '{p}' })}>{t(lang, 'pk.perLesson', { p: fiyat(dersBasi) })}</td>
             </tr>
             <tr class="cta-row">
               <td></td>
-              <td><a class="mini" href="/portal/">{t(lang, 'nav.login')}</a></td>
               <td><a class="mini" href={silver.link} data-kayit>Silver</a></td>
-              <td class="c-gold"><a class="mini gold-btn" href={gold4.link} data-kayit>Gold</a></td>
+              <td class="c-gold"><a class="mini gold-btn" href={gold.link} data-kayit>Gold</a></td>
+              <td><a class="mini" href={gold4.link} data-kayit>Premium</a></td>
             </tr>
           </tbody>
         </table>
@@ -411,7 +428,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
           <article class="card trust">
             <span class="icon-tile"><Icon name={icon} size={20} /></span>
             <h3>{t(lang, `${k}.t` as any)}</h3>
-            <p data-f={k === 'pk.tr2' ? 'indirim' : undefined} data-tpl={k === 'pk.tr2' ? tpl(`${k}.d`, { a: '{a}', b: '{b}' }) : undefined}>{t(lang, `${k}.d` as any, indirim)}</p>
+            <p>{t(lang, `${k}.d` as any)}</p>
           </article>
         ))}
       </div>
@@ -443,7 +460,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
         <p class="lead">{t(lang, 'pk.cta.lead')}</p>
       </div>
       <div class="final-btns">
-        <a class="btn btn-gold" href={gold4.link} data-kayit><Icon name="user-plus" size={18} />{t(lang, 'pk.cta.signup')}</a>
+        <a class="btn btn-gold" href={gold.link} data-kayit><Icon name="user-plus" size={18} />{t(lang, 'pk.cta.signup')}</a>
         <a class="btn btn-ghost" href={deneme}><Icon name="gift" size={18} />{t(lang, 'pk.cta.trial')}</a>
       </div>
       <p class="final-note">
@@ -497,7 +514,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
   .feat p { font-size: 15px; color: var(--text-2); }
 
   /* Fiyatlar */
-  .prices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 20px); align-items: stretch; }
+  .prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 20px); align-items: stretch; }
   .pkg { padding: 22px; display: flex; flex-direction: column; gap: 14px; position: relative; }
   .pkg.is-gold { border-color: var(--gold-line); }
   .pkg.featured { background: radial-gradient(120% 80% at 50% 0%, rgba(210, 172, 99, 0.16), transparent 70%), linear-gradient(180deg, var(--surface), var(--bg-2)); box-shadow: 0 30px 70px -40px rgba(210, 172, 99, 0.7); border-color: var(--gold); }
@@ -514,10 +531,16 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
   .price small { font-size: 15px; font-weight: 500; color: var(--text-2); }
   .small-label { font-size: 13px; }
   .per { font-size: 14px; color: var(--text-2); font-weight: 600; }
-  .save-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .save { font-size: 12.5px; font-weight: 800; color: #fff; background: #2f9e55; padding: 3px 8px; border-radius: 8px; }
-  .gain { font-size: 13px; font-weight: 700; color: var(--ok); }
-  .card-price { font-size: 13.5px; }
+  .per-lesson { font-size: 26px !important; }
+  .tag.premium { background: #7B4BC9; }
+  .pkg.is-premium { border-color: rgba(123, 75, 201, 0.55); }
+  .is-premium .badge { color: #c7a6f5; }
+  .prem-rows { display: grid; gap: 8px; margin-top: -6px; }
+  .prem-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 14.5px; transition: border-color .2s, background .2s; }
+  .prem-row span { flex: 1; color: var(--text-2); }
+  .prem-row b { font-size: 16px; }
+  .prem-row:hover { border-color: #7B4BC9; background: rgba(123, 75, 201, 0.08); }
+  .cmp thead th.c-premium { color: #c7a6f5; }
   .pkg-list { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 9px; flex: 1; align-content: start; }
   .pkg-list li { display: flex; gap: 8px; font-size: 14.5px; color: var(--text-2); line-height: 1.45; }
   .pkg-list li :global(.icon) { margin-top: 2px; }
@@ -577,7 +600,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
   .final-note a { color: var(--gold-2); }
 
   @media (max-width: 1060px) {
-    .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .prices { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
     .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 900px) {
