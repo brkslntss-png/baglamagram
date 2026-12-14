@@ -73,6 +73,7 @@ export const PAKETLER = [
 export const YASAL = [
   { doc: 'kullanim', page: 'kullanim-sartlari.html', key: 'legal.terms' },
   { doc: 'kvkk', page: 'kvkk.html', key: 'legal.kvkk' },
+  { doc: 'gizlilik', page: 'gizlilik-politikasi.html', key: 'legal.privacy' },
   { doc: 'onbilgi', page: 'on-bilgilendirme-formu.html', key: 'legal.preinfo' },
   { doc: 'mesafeli', page: 'mesafeli-satis-sozlesmesi.html', key: 'legal.distance' },
   { doc: 'silme', page: 'hesap-silme.html', key: 'legal.deletion' },

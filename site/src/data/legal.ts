@@ -279,10 +279,63 @@ Premium paketinde kalan dersler hesapla birlikte silinir. Cayma ve iade hakları
 Soruların için: ${SATICI.eposta}`;
 
 /** Belge listesi: anahtar → { baslik, metin(siparis) } */
+// Gizlilik Politikası (Burak, 14 Aralık 2026; Google Play mağaza kaydı için: uygulamada Profil → Yasal, sitede gizlilik-politikasi.html)
+export const GIZLILIK = `GİZLİLİK POLİTİKASI
+Sürüm: ${SURUM}
+
+Bu politika, Bağlamagram mobil uygulamasını (Google Play ve internet sitesinden indirilen Android uygulaması), web portalını ve baglamagram.com.tr internet sitesini ("Platform") kullanırken hangi bilgilerinin toplandığını, nasıl kullanıldığını, kimlerle paylaşıldığını ve bu bilgiler üzerindeki haklarını anlatır. Kişisel verilerin işlenmesine ilişkin yasal ayrıntılar KVKK Aydınlatma Metni'ndedir.
+
+Platformu sunan: ${SATICI.unvan}
+Adres: ${adres()}
+E-posta: ${SATICI.eposta} · Telefon: ${SATICI.telefon}
+
+1. Topladığımız bilgiler
+Hesap bilgileri: ad, soyad, e-posta, telefon, şifre (şifre bizim tarafımızdan görülemez; Google Firebase Authentication tarafından şifrelenmiş olarak saklanır) ve isteğe bağlı profil fotoğrafı.
+Eğitim bilgileri: dersler ve devam, ödevler ve yüklediğin ses/video kayıtları, alıştırma ve test sonuçları, oyun ilerlemesi, hocanın notları ve geri bildirimleri, sertifikalar.
+Mesajlar: hocanla, Bağlamagram'la ve kabul ettiğin arkadaşlarınla yazıştığın mesajlar ve gönderdiğin fotoğraflar.
+Yapay zekâ hoca: BurakAI Hoca'ya yazdığın sorular ve gönderdiğin görseller (cevap üretmek için iletilir, bizim tarafımızdan saklanmaz).
+Ödeme bilgileri: üyelik ve paket bilgisi, ödeme bildirimleri ve tutarları. Kart bilgilerin bize ulaşmaz; Google Play aboneliğinde ödemeyi Google Play alır.
+Cihaz bilgileri: cihaz modeli, işletim sistemi, uygulama sürümü, bildirim anahtarı, uygulamanın son açıldığı zaman, hata kayıtları ve uygulamanın gerçek olduğunu doğrulayan Google sonucu (Play Integrity, reCAPTCHA).
+
+Reklam kimliği toplamıyoruz, konumunu almıyoruz, rehberine erişmiyoruz ve verilerini reklam ya da pazarlama amacıyla kimseye satmıyoruz.
+
+2. İzinler
+Mikrofon: akort cihazı, solfej, entonasyon, ses tekrarı, deşifre çalma, Dizi Bulucu ve ödev kaydı için. Araçlarda ses yalnız cihazında, anında işlenir; kaydedilmez ve sunucuya gönderilmez. Sunucuya yalnız kendi gönderdiğin ödev kayıtları gider.
+Kamera: ödev videosu çekmek, profil ve mesaj fotoğrafı için ve canlı derste.
+Bildirimler: ders, ödev, mesaj ve ödeme bildirimleri için.
+İzinleri cihazının ayarlarından istediğin zaman kapatabilirsin; o izni isteyen özellik çalışmaz, öteki özellikler etkilenmez.
+
+3. Bilgileri ne için kullanıyoruz
+Hesabını açmak ve yönetmek; dersleri planlamak ve vermek; ödevlerini ve alıştırmalarını hocana iletmek; ilerlemeni ve aylık raporunu göstermek; mesajlaşmayı sağlamak; yapay zekâ hocanın sorularına cevap vermek; üyeliğini ve ödemelerini doğrulamak; sana bildirim göndermek; hesabını korumak (iki adımlı doğrulama, sahte isteklerin engellenmesi); hataları gidermek ve Platformu geliştirmek; yasal yükümlülükleri yerine getirmek.
+
+4. Bilgilerini kimler görebilir
+Hocan ve Bağlamagram eğitim, ödev, ödeme ve son açılış bilgilerini görür. 18 yaşından küçüksen velin ders, devam, ödev, ödeme ve rapor bilgilerini görür. Mesajlarını yalnız yazıştığın kişi görür; bir sohbet bildirilirse son 30 mesajı yalnız güvenlik amacıyla incelenir. Oyun sıralamasında öteki kullanıcılar adının ve soyadının yalnız ilk harflerini görür; e-postan kimseye görünmez.
+
+Platformu çalıştırmak için şu hizmet sağlayıcıları kullanıyoruz: Google (Firebase, Google Cloud, Google Drive, Gmail, Gemini, Google Play), Vercel (yapay zekâ hoca sunucusu), Expo (uygulama bildirimleri), Whereby (canlı ders görüşmesi), GitHub (internet sitesi ve web portalı). Bu sağlayıcılar bilgilerini yalnız bizim adımıza ve hizmeti sunmak için işler; sunucuları yurt dışında bulunabilir. Bilgilerin bunların dışında yalnız yasal bir zorunluluk olduğunda yetkili kamu kurumlarıyla paylaşılır.
+
+5. Güvenlik
+Platformla cihazın arasındaki bütün bağlantılar şifrelidir (HTTPS/TLS). Veritabanına erişim kurallarla sınırlıdır: her kullanıcı yalnız kendi bilgilerini, hoca yalnız kendi öğrencilerinin bilgilerini görebilir. Hesaplarda iki adımlı doğrulama varsayılan olarak açıktır. Hiçbir sistem kusursuz değildir; bir güvenlik sorunu fark edersen lütfen bize hemen yaz.
+
+6. Saklama süreleri
+Ödev kayıtları ve videoları yüklendikten 7 gün sonra kendiliğinden silinir (puan ve yazılı geri bildirim kalır). Mesajlar 3 ay, mesajlardaki fotoğraflar 1 gün, kabul edilmeyen arkadaşlık istekleri 30 gün sonra silinir. Hesap bilgilerin hesabın açık kaldığı sürece saklanır. Sertifika kayıtları doğrulanabilmesi için süresiz, ödeme kayıtları vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır.
+
+7. Hesabını ve bilgilerini silmek
+Hesabını uygulamadan istediğin zaman silebilirsin: Profil → Hesabımı sil. Uygulamaya erişemiyorsan kayıtlı e-posta adresinden ${SATICI.eposta} adresine "hesabımı silin" diye yazman yeterli. Ayrıntılar: ${SATICI.web}/hesap-silme.html. Hesap silinince hesabına bağlı eğitim, mesaj, profil fotoğrafı ve ödeme bildirimi kayıtları silinir; yalnız mevzuat gereği saklanması gerekenler yasal süre boyunca saklanır. Google Play aboneliğin hesabı silince kendiliğinden bitmez; Google Play'den iptal etmelisin.
+
+8. Çocuklar
+Platform her yaştan öğrenciye açıktır. 18 yaşından küçük öğrencilerin hesabı velisinin bilgisiyle açılır; velisi hesaba bağlanarak öğrencinin eğitim bilgilerini görebilir. 13 yaşından küçük çocuklardan, velisinin onayı olmadan bilerek bilgi toplamayız; böyle bir durumu fark edersen bize yaz, bilgileri sileriz.
+
+9. Hakların
+Bilgilerine erişme, düzeltilmesini ya da silinmesini isteme, işlenmesine itiraz etme ve KVKK'nın 11. maddesindeki öteki haklarını kullanmak için ${SATICI.eposta} adresine yazabilirsin. Başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.
+
+10. Değişiklikler
+Bu politikayı güncelleyebiliriz. Önemli bir değişiklik olursa uygulamada ya da e-postayla haber veririz. Güncel sürüm her zaman uygulamada (Profil → Gizlilik Politikası) ve ${SATICI.web}/gizlilik-politikasi.html adresindedir.`;
+
 export const BELGELER = {
   kullanim: { baslik: 'Kullanım Şartları', metin: () => KULLANIM_SARTLARI },
   onbilgi: { baslik: 'Ön Bilgilendirme Formu', metin: (s?: Siparis) => onBilgilendirme(s) },
   mesafeli: { baslik: 'Mesafeli Satış Sözleşmesi', metin: (s?: Siparis) => mesafeliSatis(s) },
   kvkk: { baslik: 'KVKK Aydınlatma Metni', metin: () => KVKK_AYDINLATMA },
+  gizlilik: { baslik: 'Gizlilik Politikası', metin: () => GIZLILIK },
   silme: { baslik: 'Hesap silme', metin: () => HESAP_SILME },
 };
