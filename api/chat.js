@@ -18,6 +18,57 @@ const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_
 const REDIS_TIMEOUT_MS = 1500;
 let redisUyarildi = false;
 
+// Silver üyelikte dakikada 1 soru (Burak, 14 Aralık 2026; AI maliyeti). Üyelik kullanıcının kendi kaydından okunur
+// (Firestore REST, kullanıcının belirteciyle: kişi kendi kaydını okuyabilir). Okunamazsa sınır uygulanmaz.
+const SILVER_ARALIK_SN = 60;
+const FIRESTORE_DOC = 'https://firestore.googleapis.com/v1/projects/baglamagram-portal/databases/(default)/documents/kullanicilar/';
+
+async function silverMi(token, email) {
+  if (!token || !email) return false;
+  const alanlar = ['dijital_paket', 'dijital_bitis', 'gold', 'erisim_acik'].map((f) => `mask.fieldPaths=${f}`).join('&');
+  const iptal = new AbortController();
+  const zamanlayici = setTimeout(() => iptal.abort(), 2000);
+  try {
+    const r = await fetch(`${FIRESTORE_DOC}${encodeURIComponent(email)}?${alanlar}`, {
+      headers: { Authorization: `Bearer ${token}` }, signal: iptal.signal,
+    });
+    if (!r.ok) return false;
+    const f = (await r.json())?.fields || {};
+    // Ders paketi (Premium) ya da hocanın verdiği erişim varsa sınır yok
+    if (f.gold?.booleanValue === true || f.erisim_acik?.booleanValue === true) return false;
+    const bitis = Date.parse(f.dijital_bitis?.timestampValue || '') || 0;
+    return f.dijital_paket?.stringValue === 'silver' && bitis > Date.now();
+  } catch (_) {
+    return false;
+  } finally {
+    clearTimeout(zamanlayici);
+  }
+}
+
+// Silver: son sorudan beri 60 sn geçmediyse kalan saniye, yoksa 0 (ve sayaç yeniden kurulur)
+async function silverBekle(uid) {
+  if (!REDIS_URL || !REDIS_TOKEN) return 0;
+  const anahtar = `burakai:silver:${uid}`;
+  const iptal = new AbortController();
+  const zamanlayici = setTimeout(() => iptal.abort(), REDIS_TIMEOUT_MS);
+  try {
+    const res = await fetch(`${REDIS_URL}/pipeline`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${REDIS_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify([['SET', anahtar, '1', 'NX', 'EX', String(SILVER_ARALIK_SN)], ['TTL', anahtar]]),
+      signal: iptal.signal,
+    });
+    if (!res.ok) return 0;
+    const sonuc = await res.json();
+    if (sonuc?.[0]?.result === 'OK') return 0; // yeni sayaç: bu soru geçer
+    return Math.max(1, Number(sonuc?.[1]?.result) || SILVER_ARALIK_SN);
+  } catch (_) {
+    return 0;
+  } finally {
+    clearTimeout(zamanlayici);
+  }
+}
+
 const LANG_NAMES = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'Русский', ja: '日本語' };
 // Gemini cevap vermediğinde (güvenlik süzgeci ya da boş aday) öğrenciye giden kısa metin
 const CEVAPSIZ = {
@@ -123,6 +174,13 @@ export default async function handler(req) {
   try { user = await verifyUser(req); } catch (_) { user = null; }
   if (!user) return json({ error: 'Giriş yapman gerekiyor.' }, 401, headers);
   if (await limited(user.uid)) return json({ error: 'Çok sık soru sordun, birkaç dakika sonra tekrar dene.' }, 429, headers);
+  {
+    const yetki = req.headers.get('authorization') || '';
+    if (await silverMi(yetki.slice(7).trim(), user.email)) {
+      const bekle = await silverBekle(user.uid);
+      if (bekle) return json({ error: `Silver üyelikte dakikada bir soru sorabilirsin. ${bekle} saniye sonra tekrar sor.`, bekle, silver: true }, 429, headers);
+    }
+  }
 
   let body;
   try { body = await req.json(); } catch (_) { return json({ error: 'Geçersiz istek.' }, 400, headers); }
