@@ -285,6 +285,54 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
     </div>
   </section>
 
+  <!-- Karşılaştırma -->
+  <section class="section-tight">
+    <div class="container narrow">
+      <div class="section-head center reveal">
+        <h2 class="title-lg">{t(lang, 'pk.cmp.title')}</h2>
+        <p class="lead">{t(lang, 'pk.cmp.lead')}</p>
+      </div>
+      <div class="cmp-wrap reveal">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">{t(lang, 'pk.cmp.feature')}</span></th>
+              <th scope="col" class="c-silver" lang="en">Silver</th>
+              <th scope="col" class="c-gold" lang="en">Gold</th>
+              <th scope="col" class="c-premium" lang="en">Premium</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tablo.map(([ad, ...v]) => (
+              <tr>
+                <th scope="row">{ad}</th>
+                {v.map((x, j) => (
+                  <td class={j === 1 ? 'c-gold' : ''}>
+                    {x === true ? <span class="yes"><Icon name="check" size={18} stroke={2.4} /><span class="sr-only">{t(lang, 'pk.cmp.yes')}</span></span>
+                      : x === false ? <span class="no"><Icon name="x" size={16} /><span class="sr-only">{t(lang, 'pk.cmp.no')}</span></span>
+                      : <span class="part">{x}</span>}
+                  </td>
+                ))}
+              </tr>
+            ))}
+            <tr class="price-row">
+              <th scope="row">{t(lang, 'pk.cmp.price')}</th>
+              <td data-f="fiyat" data-p="silver_ay" data-tpl={tpl('pk.cmp.perMonth', { p: '{p}' })}>{t(lang, 'pk.cmp.perMonth', { p: fiyat(silver.fiyat) })}</td>
+              <td class="c-gold" data-f="fiyat" data-p="gold_ay" data-tpl={tpl('pk.cmp.perMonth', { p: '{p}' })}>{t(lang, 'pk.cmp.perMonth', { p: fiyat(gold.fiyat) })}</td>
+              <td data-f="dersBasi" data-p="gold4" data-tpl={tpl('pk.perLesson', { p: '{p}' })}>{t(lang, 'pk.perLesson', { p: fiyat(dersBasi) })}</td>
+            </tr>
+            <tr class="cta-row">
+              <td></td>
+              <td><a class="mini" href={silver.link} data-kayit>Silver</a></td>
+              <td class="c-gold"><a class="mini gold-btn" href={gold.link} data-kayit>Gold</a></td>
+              <td><a class="mini" href={gold4.link} data-kayit>Premium</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- Fiyatlar -->
   <section class="section-tight" id="paketler">
     <div class="container">
@@ -347,54 +395,6 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
         </div>
         <a class="btn btn-ghost" href={deneme}>{t(lang, 'packages.apply')}<Icon name="arrow-right" size={17} /></a>
       </article>
-    </div>
-  </section>
-
-  <!-- Karşılaştırma -->
-  <section class="section-tight">
-    <div class="container narrow">
-      <div class="section-head center reveal">
-        <h2 class="title-lg">{t(lang, 'pk.cmp.title')}</h2>
-        <p class="lead">{t(lang, 'pk.cmp.lead')}</p>
-      </div>
-      <div class="cmp-wrap reveal">
-        <table class="cmp">
-          <thead>
-            <tr>
-              <th scope="col"><span class="sr-only">{t(lang, 'pk.cmp.feature')}</span></th>
-              <th scope="col" class="c-silver" lang="en">Silver</th>
-              <th scope="col" class="c-gold" lang="en">Gold</th>
-              <th scope="col" class="c-premium" lang="en">Premium</th>
-            </tr>
-          </thead>
-          <tbody>
-            {tablo.map(([ad, ...v]) => (
-              <tr>
-                <th scope="row">{ad}</th>
-                {v.map((x, j) => (
-                  <td class={j === 1 ? 'c-gold' : ''}>
-                    {x === true ? <span class="yes"><Icon name="check" size={18} stroke={2.4} /><span class="sr-only">{t(lang, 'pk.cmp.yes')}</span></span>
-                      : x === false ? <span class="no"><Icon name="x" size={16} /><span class="sr-only">{t(lang, 'pk.cmp.no')}</span></span>
-                      : <span class="part">{x}</span>}
-                  </td>
-                ))}
-              </tr>
-            ))}
-            <tr class="price-row">
-              <th scope="row">{t(lang, 'pk.cmp.price')}</th>
-              <td data-f="fiyat" data-p="silver_ay" data-tpl={tpl('pk.cmp.perMonth', { p: '{p}' })}>{t(lang, 'pk.cmp.perMonth', { p: fiyat(silver.fiyat) })}</td>
-              <td class="c-gold" data-f="fiyat" data-p="gold_ay" data-tpl={tpl('pk.cmp.perMonth', { p: '{p}' })}>{t(lang, 'pk.cmp.perMonth', { p: fiyat(gold.fiyat) })}</td>
-              <td data-f="dersBasi" data-p="gold4" data-tpl={tpl('pk.perLesson', { p: '{p}' })}>{t(lang, 'pk.perLesson', { p: fiyat(dersBasi) })}</td>
-            </tr>
-            <tr class="cta-row">
-              <td></td>
-              <td><a class="mini" href={silver.link} data-kayit>Silver</a></td>
-              <td class="c-gold"><a class="mini gold-btn" href={gold.link} data-kayit>Gold</a></td>
-              <td><a class="mini" href={gold4.link} data-kayit>Premium</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
     </div>
   </section>
 
