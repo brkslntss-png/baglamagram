@@ -242,6 +242,9 @@ const tr = {
   'edu.cert.p.yetenek': 'Yetenek Sınavına Hazırlık',
   'edu.cert.p.baglama': 'Bağlama Eğitimi',
   'edu.cert.p.yetenek_baglama': 'Yetenek Sınavına Hazırlık ve Bağlama Eğitimi',
+  'edu.cert.sap.kisa': 'Kısa Sap',
+  'edu.cert.sap.uzun': 'Uzun Sap',
+  'edu.cert.basamak': '{n}. Basamak',
 
   // Notalar
   'notes.title': 'Notalar',
@@ -716,6 +719,9 @@ const en: Dict = {
   'edu.cert.p.yetenek': 'Conservatory Entrance Exam Preparation',
   'edu.cert.p.baglama': 'Bağlama Education',
   'edu.cert.p.yetenek_baglama': 'Conservatory Entrance Exam Preparation and Bağlama Education',
+  'edu.cert.sap.kisa': 'Short neck',
+  'edu.cert.sap.uzun': 'Long neck',
+  'edu.cert.basamak': 'Level {n}',
 
   'notes.title': 'Sheet Music',
   'notes.lead': 'Sheet music and lyrics of original compositions. Zoom in on the score or download it as a PDF.',
@@ -1180,6 +1186,9 @@ const de: Dict = {
   'edu.cert.p.yetenek': 'Vorbereitung auf die Eignungsprüfung',
   'edu.cert.p.baglama': 'Bağlama-Unterricht',
   'edu.cert.p.yetenek_baglama': 'Vorbereitung auf die Eignungsprüfung und Bağlama-Unterricht',
+  'edu.cert.sap.kisa': 'Kurzhals',
+  'edu.cert.sap.uzun': 'Langhals',
+  'edu.cert.basamak': 'Stufe {n}',
 
   'notes.title': 'Noten',
   'notes.lead': 'Noten und Liedtexte eigener Kompositionen. Vergrößere die Noten oder lade sie als PDF herunter.',
@@ -1644,6 +1653,9 @@ const ru: Dict = {
   'edu.cert.p.yetenek': 'Подготовка к вступительному экзамену',
   'edu.cert.p.baglama': 'Обучение игре на баглама',
   'edu.cert.p.yetenek_baglama': 'Подготовка к вступительному экзамену и обучение игре на баглама',
+  'edu.cert.sap.kisa': 'Короткий гриф',
+  'edu.cert.sap.uzun': 'Длинный гриф',
+  'edu.cert.basamak': 'Ступень {n}',
 
   'notes.title': 'Ноты',
   'notes.lead': 'Ноты и тексты авторских песен. Увеличьте ноты или скачайте их в PDF.',
@@ -2108,6 +2120,9 @@ const ja: Dict = {
   'edu.cert.p.yetenek': '音楽院入試準備',
   'edu.cert.p.baglama': 'バーラマ教育',
   'edu.cert.p.yetenek_baglama': '音楽院入試準備とバーラマ教育',
+  'edu.cert.sap.kisa': 'ショートネック',
+  'edu.cert.sap.uzun': 'ロングネック',
+  'edu.cert.basamak': 'ステップ{n}',
 
   'notes.title': '楽譜',
   'notes.lead': 'オリジナル作品の楽譜と歌詞。楽譜を拡大して見たり、PDFでダウンロードしたりできます。',
