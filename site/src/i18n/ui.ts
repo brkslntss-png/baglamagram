@@ -1,5 +1,18 @@
 // Arayüz metinleri (TR kaynak). Yeni metin eklerken dört dili birlikte ekle.
 const tr = {
+  'yorum.title': 'Yorumlar',
+  'yorum.none': 'Henüz yorum yok. İlk yorumu sen yaz.',
+  'yorum.loading': 'Yorumlar yükleniyor…',
+  'yorum.write': 'Yorum yaz',
+  'yorum.name': 'Adın',
+  'yorum.text': 'Yorumun',
+  'yorum.send': 'Gönder',
+  'yorum.sending': 'Gönderiliyor…',
+  'yorum.note': 'Yorumun onaylandıktan sonra adınla birlikte herkese açık görünür. E-posta istemiyoruz.',
+  'yorum.ok': 'Teşekkürler! Yorumun onaylandıktan sonra burada görünecek.',
+  'yorum.err': 'Yorum gönderilemedi. Biraz sonra yeniden dene.',
+  'yorum.short': 'Adını (en az 2 harf) ve yorumunu (en az 3 harf) yaz.',
+  'yorum.wait': 'Az önce yorum gönderdin; biraz bekleyip yeniden dene.',
   // Genel
   'site.name': 'Mahmut Burak ASLANTAŞ',
   'site.tagline': 'Bağlama sanatçısı ve müzik öğretmeni',
@@ -467,6 +480,19 @@ export type UIKey = keyof typeof tr;
 type Dict = Partial<Record<UIKey, string>>;
 
 const en: Dict = {
+  'yorum.title': 'Comments',
+  'yorum.none': 'No comments yet. Be the first to write one.',
+  'yorum.loading': 'Loading comments…',
+  'yorum.write': 'Write a comment',
+  'yorum.name': 'Your name',
+  'yorum.text': 'Your comment',
+  'yorum.send': 'Send',
+  'yorum.sending': 'Sending…',
+  'yorum.note': 'Your comment appears publicly with your name once it is approved. We don’t ask for your email.',
+  'yorum.ok': 'Thank you! Your comment will appear here once it is approved.',
+  'yorum.err': 'The comment couldn’t be sent. Please try again later.',
+  'yorum.short': 'Write your name (at least 2 letters) and your comment (at least 3 letters).',
+  'yorum.wait': 'You just sent a comment; please wait a little and try again.',
   'site.tagline': 'Bağlama artist and music teacher',
   'site.description': 'baglamagram is Mahmut Burak Aslantaş\'s online bağlama school: one-to-one live lessons, lesson recordings, sheet music and a student app. Poems, compositions and concerts.',
   'nav.home': 'Home',
@@ -918,6 +944,19 @@ const en: Dict = {
 };
 
 const de: Dict = {
+  'yorum.title': 'Kommentare',
+  'yorum.none': 'Noch keine Kommentare. Schreib den ersten.',
+  'yorum.loading': 'Kommentare werden geladen…',
+  'yorum.write': 'Kommentar schreiben',
+  'yorum.name': 'Dein Name',
+  'yorum.text': 'Dein Kommentar',
+  'yorum.send': 'Senden',
+  'yorum.sending': 'Wird gesendet…',
+  'yorum.note': 'Dein Kommentar erscheint nach der Freigabe öffentlich mit deinem Namen. Wir fragen nicht nach deiner E-Mail.',
+  'yorum.ok': 'Danke! Dein Kommentar erscheint hier, sobald er freigegeben ist.',
+  'yorum.err': 'Der Kommentar konnte nicht gesendet werden. Bitte versuche es später noch einmal.',
+  'yorum.short': 'Schreib deinen Namen (mindestens 2 Buchstaben) und deinen Kommentar (mindestens 3 Buchstaben).',
+  'yorum.wait': 'Du hast gerade einen Kommentar gesendet; warte kurz und versuche es dann erneut.',
   'site.tagline': 'Bağlama-Künstler und Musiklehrer',
   'site.description': 'baglamagram ist die Online-Bağlama-Schule von Mahmut Burak Aslantaş: Live-Einzelstunden, Aufzeichnungen, Noten und eine Schüler-App. Gedichte, Kompositionen und Konzerte.',
   'nav.home': 'Start',
@@ -1369,6 +1408,19 @@ const de: Dict = {
 };
 
 const ru: Dict = {
+  'yorum.title': 'Комментарии',
+  'yorum.none': 'Комментариев пока нет. Напиши первым.',
+  'yorum.loading': 'Загрузка комментариев…',
+  'yorum.write': 'Написать комментарий',
+  'yorum.name': 'Твоё имя',
+  'yorum.text': 'Твой комментарий',
+  'yorum.send': 'Отправить',
+  'yorum.sending': 'Отправка…',
+  'yorum.note': 'После одобрения комментарий будет виден всем вместе с твоим именем. Электронную почту мы не спрашиваем.',
+  'yorum.ok': 'Спасибо! Комментарий появится здесь после одобрения.',
+  'yorum.err': 'Не удалось отправить комментарий. Попробуй позже.',
+  'yorum.short': 'Напиши имя (не меньше 2 букв) и комментарий (не меньше 3 букв).',
+  'yorum.wait': 'Ты только что отправил комментарий; подожди немного и попробуй снова.',
   'site.tagline': 'Исполнитель на багламе и учитель музыки',
   'site.description': 'baglamagram — онлайн-школа игры на багламе Махмута Бурака Асланташа: индивидуальные живые уроки, записи, ноты и приложение для учеников. Стихи, композиции и концерты.',
   'nav.home': 'Главная',
@@ -1820,6 +1872,19 @@ const ru: Dict = {
 };
 
 const ja: Dict = {
+  'yorum.title': 'コメント',
+  'yorum.none': 'まだコメントはありません。最初のコメントを書いてみよう。',
+  'yorum.loading': 'コメントを読み込み中…',
+  'yorum.write': 'コメントを書く',
+  'yorum.name': 'お名前',
+  'yorum.text': 'コメント',
+  'yorum.send': '送信',
+  'yorum.sending': '送信中…',
+  'yorum.note': 'コメントは承認後、お名前と一緒に公開されます。メールアドレスは不要です。',
+  'yorum.ok': 'ありがとうございます！承認されるとここに表示されます。',
+  'yorum.err': 'コメントを送信できませんでした。しばらくしてからもう一度お試しください。',
+  'yorum.short': 'お名前（2文字以上）とコメント（3文字以上）を入力してください。',
+  'yorum.wait': '先ほどコメントを送信しました。少し待ってからもう一度お試しください。',
   'site.tagline': 'バーラマ奏者・音楽教師',
   'site.description': 'baglamagramは、マフムト・ブラク・アスランタシュのオンライン・バーラマ教室です。1対1のライブレッスン、レッスンの録画、楽譜、生徒専用アプリ。詩、作品、コンサートも。',
   'nav.home': 'ホーム',
