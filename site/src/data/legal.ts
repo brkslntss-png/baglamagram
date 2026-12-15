@@ -1,6 +1,6 @@
 // Yasal metinler: uygulamadaki features/legal/texts.js'in kopyası (mobil depo). Birini değiştirince ötekini de güncelle
 // ve SURUM'u artır. Sitede sipariş alanları "Sipariş sırasında belirtilir" olarak görünür.
-export const SURUM = '2026-12-14.5';
+export const SURUM = '2026-12-15';
 
 export const SATICI = {
   unvan: 'Mahmut Burak Aslantaş (Bağlamagram)',
@@ -248,7 +248,7 @@ Kişisel veriler, hizmetin sunulması için aşağıdaki hizmet sağlayıcılarl
 Bu sağlayıcıların sunucuları yurt dışında bulunabildiğinden, kişisel veriler KVKK'nın 9. maddesinde öngörülen usul ve şartlara uygun olarak yurt dışına aktarılabilir. BurakAI Hoca'ya ve mesajlara kimlik numarası, sağlık bilgisi gibi özel nitelikli veriler yazmamanızı rica ederiz.
 
 6. Saklama süresi
-Kişisel veriler, işleme amacının gerektirdiği süre boyunca ve ilgili mevzuatta öngörülen saklama süreleri kadar saklanır; süre sonunda silinir, yok edilir veya anonim hâle getirilir. Ödev kayıtları ve videoları yüklendikten 7 gün sonra kendiliğinden silinir; ödevin puanı ve yazılı geri bildirimi kalır. Mesajlar gönderildikten 3 ay, mesajlarda gönderilen fotoğraflar 1 gün, kabul edilmeyen arkadaşlık istekleri 30 gün ve incelenmek üzere ayrılan bildirilmiş sohbetler 3 ay sonra kendiliğinden silinir; taraflardan biri sohbeti silerse sohbet iki taraftan da silinir. Doğrulama kodları 10 dakika geçerlidir. BurakAI Hoca'ya sorulan sorular Bağlamagram tarafından saklanmaz. Sertifika kayıtları, sertifikanın doğrulanabilmesi için süresiz saklanır; iptal edilen sertifika doğrulamada geçersiz görünür. Ödeme ve sözleşme kayıtları vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır. Hesap silindiğinde hesaba bağlı eğitim, mesajlaşma, profil fotoğrafı ve ödeme bildirimi kayıtları silinir; mevzuat gereği saklanması gerekenler bu süre boyunca saklanır.
+Kişisel veriler, işleme amacının gerektirdiği süre boyunca ve ilgili mevzuatta öngörülen saklama süreleri kadar saklanır; süre sonunda silinir, yok edilir veya anonim hâle getirilir. Ödev kayıtları ve videoları yüklendikten 7 gün sonra kendiliğinden silinir; ödevin puanı ve yazılı geri bildirimi kalır. Mesajlar gönderildikten 3 ay, mesajlarda gönderilen fotoğraflar 1 gün, kabul edilmeyen arkadaşlık istekleri 30 gün ve incelenmek üzere ayrılan bildirilmiş sohbetler 3 ay sonra kendiliğinden silinir; taraflardan biri sohbeti silerse sohbet iki taraftan da silinir. Doğrulama kodları 10 dakika geçerlidir. BurakAI Hoca'ya sorulan sorular Bağlamagram tarafından saklanmaz. Sertifika kayıtları, sertifikanın doğrulanabilmesi için süresiz saklanır; iptal edilen sertifika doğrulamada geçersiz görünür. Ödeme ve sözleşme kayıtları vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır. Kayıt olup hiç üyelik başlatmayan (ödeme yapmayan) hesaplar kayıttan 30 gün sonra kendiliğinden silinir. Hesap silindiğinde hesaba bağlı eğitim, mesajlaşma, profil fotoğrafı ve ödeme bildirimi kayıtları silinir; mevzuat gereği saklanması gerekenler bu süre boyunca saklanır.
 
 7. Haklarınız
 KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, KVKK'nın 7. maddesindeki şartlar çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı yazılı olarak ${adres()} adresine ya da Platformda kayıtlı e-posta adresinizden ${SATICI.eposta} adresine iletebilirsiniz; başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.`;
@@ -344,7 +344,7 @@ Platformu çalıştırmak için şu hizmet sağlayıcıları kullanıyoruz:
 Bu sağlayıcılar bilgilerini yalnız bizim adımıza ve ilgili hizmeti sunmak için işler. Yurt dışındaki sağlayıcılara aktarım KVKK'nın 9. maddesinde öngörülen yollarla (uygun güvenceler, standart sözleşmeler ya da kanundaki istisnai hâller) yapılır; ayrıntılar KVKK Aydınlatma Metni'ndedir. Bilgilerin bunların dışında yalnız kanunen zorunlu olduğunda ve usulüne uygun talep üzerine yetkili kamu kurumlarıyla paylaşılır.
 
 5. Güvenlik
-Platformla cihazın arasındaki bütün bağlantılar şifrelidir (HTTPS/TLS). Veritabanına erişim kurallarla sınırlıdır: her kullanıcı yalnız kendi bilgilerini, hoca yalnız kendi öğrencilerinin, veli yalnız bağlı olduğu öğrencinin bilgilerini görebilir. Hesaplarda iki adımlı doğrulama varsayılan olarak açıktır; Play Integrity ve reCAPTCHA sahte istekleri ayırmaya yardım eder. Hiçbir sistem kusursuz değildir; bir güvenlik sorunu ya da hesabında şüpheli bir durum fark edersen hemen ${SATICI.eposta} adresine yaz.
+Platformla cihazın arasındaki bütün bağlantılar şifrelidir (HTTPS/TLS). Veritabanına erişim kurallarla sınırlıdır: her kullanıcı yalnız kendi bilgilerini, hoca yalnız kendi öğrencilerinin, veli yalnız bağlı olduğu öğrencinin bilgilerini görebilir. Hoca hesaplarında iki adımlı doğrulama varsayılan olarak açıktır; öğrenciler ve veliler dilerse Profil → İki adımlı doğrulama'dan açabilir; Play Integrity ve reCAPTCHA sahte istekleri ayırmaya yardım eder. Hiçbir sistem kusursuz değildir; bir güvenlik sorunu ya da hesabında şüpheli bir durum fark edersen hemen ${SATICI.eposta} adresine yaz.
 
 6. Saklama süreleri
 • Ödev ses ve video kayıtları: yüklendikten 7 gün sonra kendiliğinden silinir (puan ve yazılı geri bildirim kalır).
@@ -354,7 +354,7 @@ Platformla cihazın arasındaki bütün bağlantılar şifrelidir (HTTPS/TLS). V
 • Canlı ders kayıtları: hoca ya da Bağlamagram kaldırana kadar uygulamada izlenebilir. Hesabın silinince uygulamadaki ders kaydı bağlantıları hemen, Google Drive'daki dosyalar en geç 30 gün içinde silinir.
 • Otomatik hata kayıtları ve kullanıcıların gönderdiği hata bildirimleri 1 yıl sonra silinir.
 • Deneme dersi başvuruları en geç 1 yıl saklanır.
-• Hesap ve eğitim bilgileri: hesabın açık kaldığı sürece saklanır; uzun süre girmesen de hesabın kendiliğinden silinmez, dilediğin zaman sen silebilirsin.
+• Hesap ve eğitim bilgileri: hesabın açık kaldığı sürece saklanır; uzun süre girmesen de üyelik almış bir hesap kendiliğinden silinmez, dilediğin zaman sen silebilirsin. Kayıt olup hiç üyelik başlatmayan (ödeme yapmayan) hesaplar kayıttan 30 gün sonra kendiliğinden silinir; silinmeden 3 gün önce e-posta ve bildirimle haber verilir.
 • Ödeme kayıtları: vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır.
 • Sertifikalar: sertifikanın sahte olmadığı sonradan da doğrulanabilsin diye sertifika numarası, adının ve soyadının ilk iki harfi, program ve tarih hesabın silinse de saklanır. Bunların da silinmesini istersen ${SATICI.eposta} adresine yaz; o zaman sertifika artık doğrulanamaz.
 
