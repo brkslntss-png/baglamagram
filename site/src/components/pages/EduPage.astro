@@ -258,7 +258,8 @@ const masaustu = [
         data-holder={t(lang, 'edu.cert.holder')} data-program={t(lang, 'edu.cert.program')} data-date={t(lang, 'edu.cert.date')}
         data-error={t(lang, 'edu.cert.error')} data-locale={LOCALE[lang]}
         data-p-muzik={t(lang, 'edu.cert.p.muzik')} data-p-yetenek={t(lang, 'edu.cert.p.yetenek')}
-        data-p-baglama={t(lang, 'edu.cert.p.baglama')} data-p-yetenek_baglama={t(lang, 'edu.cert.p.yetenek_baglama')}>
+        data-p-baglama={t(lang, 'edu.cert.p.baglama')} data-p-yetenek_baglama={t(lang, 'edu.cert.p.yetenek_baglama')}
+        data-sap-kisa={t(lang, 'edu.cert.sap.kisa')} data-sap-uzun={t(lang, 'edu.cert.sap.uzun')} data-basamak={t(lang, 'edu.cert.basamak')}>
         <label for="c-no">{t(lang, 'edu.cert.label')}</label>
         <div class="cert-row">
           <input id="c-no" class="input" type="text" name="no" placeholder="BG-2026-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required />
@@ -654,7 +655,14 @@ const masaustu = [
       if (!res.ok) throw new Error(String(res.status));
       const f = (await res.json()).fields || {};
       if (f.gecerli && f.gecerli.booleanValue === false) { bad(d.invalid || '', d.revoked || ''); return; }
-      const program = (d as Record<string, string | undefined>)[`p-${f.program?.stringValue}`.replace(/-([a-z])/g, (_m, c) => c.toUpperCase())] || '';
+      let program = (d as Record<string, string | undefined>)[`p-${f.program?.stringValue}`.replace(/-([a-z])/g, (_m, c) => c.toUpperCase())] || '';
+      // Basamak sertifikası (15 Aralık 2026): basamak { sap, no } → "Bağlama Eğitimi · Kısa Sap · 3. Basamak"
+      const bas = f.basamak?.mapValue?.fields;
+      const sap = bas?.sap?.stringValue;
+      const bno = bas?.no?.integerValue;
+      if (program && (sap === 'kisa' || sap === 'uzun') && bno) {
+        program = [program, sap === 'kisa' ? d.sapKisa : d.sapUzun, (d.basamak || '').replace('{n}', String(bno))].filter(Boolean).join(' · ');
+      }
       // Tarih alanı yoksa ya da okunamıyorsa "Invalid Date" yazmasın: tarih satırı hiç gösterilmez
       let date = '';
       const tarih = f.tarih?.timestampValue ? new Date(f.tarih.timestampValue) : null;
