@@ -29,6 +29,8 @@ const ld = {
       {post.blocks.map((b) => {
         if (b.type === 'h2') return <h2>{b.text}</h2>;
         if (b.type === 'h3') return <h3>{b.text}</h3>;
+        if (b.type === 'ul') return <ul class="maddeler">{b.text.split('\n').map((m) => { const i = m.indexOf(': '); return i > 0 && i < 70 ? <li><strong>{m.slice(0, i + 1)}</strong> {m.slice(i + 2)}</li> : <li>{m}</li>; })}</ul>;
+        if (b.type === 'table') { const [bas, ...satirlar] = b.text.split('\n').map((r) => r.split(' | ')); return <div class="tablo"><table><thead><tr>{bas.map((h) => <th scope="col">{h}</th>)}</tr></thead><tbody>{satirlar.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>)}</tr>)}</tbody></table></div>; }
         if (b.type === 'note') return <aside class="note"><Icon name="lightbulb" size={20} class="gold" /><p>{b.text}</p></aside>;
         const l = lead(b.text);
         return l ? <p><strong>{l.head}</strong> {l.rest}</p> : <p>{b.text}</p>;
@@ -98,5 +100,14 @@ const ld = {
   .yorum-durum { font-size: 14px; min-height: 1em; }
   .yorum-durum.tamam { color: #7bd88f; }
   .yorum-durum.hata { color: #ff8a80; }
+  .maddeler { margin: 1.2em 0; padding-left: 1.2em; display: grid; gap: 0.8em; }
+  .maddeler li::marker { color: var(--gold); }
+  .maddeler strong { color: var(--text); }
+  .tablo { margin: 1.6em 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tablo table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+  .tablo th, .tablo td { text-align: left; vertical-align: top; padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); }
+  .tablo thead th { color: var(--text-2); font-weight: 500; }
+  .tablo tbody th { color: var(--text); font-weight: 600; width: 18%; }
+  .tablo td { color: var(--text-2); }
   .note { margin: 1.6em 0; display: flex; gap: 14px; padding: 20px 22px; border-radius: 18px; background: var(--gold-soft); border: 1px solid var(--gold-line); font-style: italic; color: var(--text); }
 </style>

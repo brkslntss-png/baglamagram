@@ -5,7 +5,8 @@ import en from './blog.en.json';
 import de from './blog.de.json';
 import ru from './blog.ru.json';
 
-type Block = { type: 'p' | 'h2' | 'h3' | 'note'; text: string };
+// ul: maddeler satır satır (\n), "Başlık: açıklama" ise başlık kalın; table: satırlar \n, hücreler " | ", ilk satır başlık.
+type Block = { type: 'p' | 'h2' | 'h3' | 'note' | 'ul' | 'table'; text: string };
 export type Post = { slug: string; page: string; date: string; cat: 'egitim' | 'teknik' | 'teknoloji'; image: string; title: string; blocks: Block[] };
 
 const TR = tr as { slug: string; page: string; date: string; cat: Post['cat']; image: string; title: string; blocks: [Block['type'], string][] }[];
@@ -29,7 +30,7 @@ export function posts(lang: Lang): Post[] {
 }
 
 export function readingMinutes(p: Post) {
-  const words = p.blocks.reduce((n, b) => n + b.text.split(/\s+/).length, 0);
+  const words = p.blocks.reduce((n, b) => n + b.text.replace(/ \| /g, ' ').split(/\s+/).length, 0);
   return Math.max(1, Math.round(words / 200));
 }
 
