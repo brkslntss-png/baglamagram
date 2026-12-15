@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { href, LANG_NAMES, LANGS, t, type Lang } from '../i18n';
+import { posts } from '../data/blog';
 interface Props { lang: Lang; page: string }
 const { lang, page } = Astro.props;
 const NAV = [
@@ -9,13 +10,14 @@ const NAV = [
   { key: 'nav.edu', page: 'online-egitim.html' },
   { key: 'nav.notes', page: 'notalar.html' },
   { key: 'nav.poems', page: 'siirler.html' },
-  { key: 'nav.concerts', page: 'konserler.html' },
+  { key: 'nav.blog', page: 'blog.html' },
   { key: 'nav.packages', page: 'magaza.html' },
 ] as const;
 const section = (p: string) => {
   if (p === '' || p === 'index.html') return '';
   if (p.startsWith('siir-')) return 'siirler.html';
   if (p.startsWith('nota-') || p.startsWith('Nota-')) return 'notalar.html';
+  if (posts('tr').some((y) => y.page === p)) return 'blog.html';
   return p;
 };
 const current = section(page);
