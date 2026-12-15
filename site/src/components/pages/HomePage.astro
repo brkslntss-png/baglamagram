@@ -2,9 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import YouTube from '../YouTube.astro';
-import { href, t, type Lang } from '../../i18n';
+import { formatDate, href, t, type Lang } from '../../i18n';
 import type { UIKey } from '../../i18n/ui';
-import { CREATIVE_VIDEOS, IMG, INSTAGRAM } from '../../data/site';
+import { CREATIVE_VIDEOS, IMG, INSTAGRAM, PAKETLER, PAKETLER_ACIK } from '../../data/site';
+import { CATS, excerptOf, posts, readingMinutes } from '../../data/blog';
 import { QUOTES, quoteIndexFor } from '../../data/quotes';
 import { LISTED_POEMS, excerpt, localize, poemUrl } from '../../data/poems';
 import { CONCERT_FEATURED } from '../../data/concerts';
@@ -13,6 +14,21 @@ const { lang } = Astro.props;
 const q = QUOTES[quoteIndexFor()];
 const poems = LISTED_POEMS.slice(0, 3).map((p) => localize(p, lang));
 const c = CONCERT_FEATURED;
+// Girişteki kayan bölüm (Burak, 15 Aralık 2026: "6 saniyede bir sola kaysın: önce fotoğrafım ve adım, sonra fiyatlar ve
+// online eğitime yönelten kampanya, sonra son blog yazısı, sonra yine ilk hâli; çerçeve kullanma, şu anki gibi olsun").
+// Fiyatlar derlemedeki varsayılanlarla çizilir, sayfa açılınca Yönetim → Ders fiyatları'ndan (Firestore) güncellenir.
+const fiyat = (n: number) => {
+  const tam = Math.floor(n);
+  const kurus = Math.round((n - tam) * 100);
+  return `${String(tam).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}${kurus ? `,${String(kurus).padStart(2, '0')}` : ''} ₺`;
+};
+const pk = (id: string) => PAKETLER.find((x) => x.id === id)!;
+const FIYATLAR = [
+  { p: 'gold4', f: 'dersBasi', v: pk('gold4').fiyat / 4, key: 'home.hs.p.premium' },
+  { p: 'gold_ay', f: 'fiyat', v: pk('gold_ay').fiyat, key: 'home.hs.p.gold' },
+  { p: 'silver_ay', f: 'fiyat', v: pk('silver_ay').fiyat, key: 'home.hs.p.silver' },
+] as const;
+const sonYazi = posts(lang)[0];
 // Online dersin artıları (sayaç şeridinin sağı)
 const WHY = [['house', 1], ['globe', 2], ['calendar-clock', 3]] as const;
 const jsonLd = {
@@ -31,9 +47,10 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
 ---
 <Base jsonLd={jsonLd}>
   <!-- Giriş -->
-  <section class="hero">
+  <section class="hero" data-hero>
     <div class="glow" aria-hidden="true"></div>
-    <div class="container hero-grid">
+    <div class="hero-slides">
+    <div class="container hero-grid hero-slide is-on" data-slide>
       <div class="hero-text">
         <h1 class="title-xl">Mahmut Burak <span class="gold-grad">Aslantaş</span></h1>
         <blockquote class="hero-quote">
@@ -49,6 +66,49 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
         <div class="photo-glow" aria-hidden="true"></div>
         <img class="portrait" src={IMG.portrait.src} srcset={IMG.portrait.srcset} sizes="(max-width: 960px) 80vw, 440px" width={IMG.portrait.w} height={IMG.portrait.h} alt="Mahmut Burak Aslantaş" fetchpriority="high" decoding="async" />
       </div>
+    </div>
+
+    {PAKETLER_ACIK ? (
+      <div class="container hero-grid hero-slide" data-slide aria-hidden="true" inert>
+        <div class="hero-text">
+          <span class="eyebrow">{t(lang, 'home.hs.edu.eyebrow')}</span>
+          <h2 class="title-lg">{t(lang, 'home.hs.edu.title')}</h2>
+          <p class="lead hs-lead">{t(lang, 'home.hs.edu.text')}</p>
+          <ul class="hs-prices">
+            {FIYATLAR.map((x) => (
+              <li><strong data-f={x.f} data-p={x.p} data-tpl="{p}">{fiyat(x.v)}</strong><span>{t(lang, x.key)}</span></li>
+            ))}
+          </ul>
+          <div class="cta">
+            <a class="btn btn-gold" href={href(lang, 'magaza.html')} tabindex="-1">{t(lang, 'nav.packages')}<Icon name="arrow-right" size={17} /></a>
+            <span class="chip"><Icon name="gift" size={14} />{t(lang, 'home.edu.trial')}</span>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <div class="photo-glow" aria-hidden="true"></div>
+          <img class="portrait square" src={IMG.baglama.src} srcset={IMG.baglama.srcset} sizes="(max-width: 960px) 80vw, 440px" width={IMG.baglama.w} height={IMG.baglama.h} alt="" fetchpriority="low" decoding="async" />
+        </div>
+      </div>
+    ) : null}
+
+    {sonYazi ? (
+      <div class="container hero-grid hero-slide" data-slide aria-hidden="true" inert>
+        <div class="hero-text">
+          <span class="eyebrow">{t(lang, 'home.hs.blog.eyebrow')}</span>
+          <h2 class="title-lg serif">{sonYazi.title}</h2>
+          <span class="hs-meta">{CATS[sonYazi.cat][lang]} · {formatDate(lang, sonYazi.date)} · {t(lang, 'blog.minutes', { n: readingMinutes(sonYazi) })}</span>
+          <p class="lead hs-lead">{excerptOf(sonYazi, 220)}</p>
+          <div class="cta">
+            <a class="btn btn-gold" href={href(lang, sonYazi.page)} tabindex="-1">{t(lang, 'common.readMore')}<Icon name="arrow-right" size={17} /></a>
+            <a class="btn btn-ghost" href={href(lang, 'blog.html')} tabindex="-1">{t(lang, 'nav.blog')}</a>
+          </div>
+        </div>
+        <div class="hero-photo wide">
+          <div class="photo-glow" aria-hidden="true"></div>
+          <img class="portrait landscape" src={sonYazi.image} alt="" fetchpriority="low" decoding="async" />
+        </div>
+      </div>
+    ) : null}
     </div>
   </section>
 
@@ -187,6 +247,30 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
     -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 44%, #000 46%, rgba(0, 0, 0, 0.8) 58%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.22) 82%, rgba(0, 0, 0, 0.06) 92%, transparent 100%);
     mask-image: radial-gradient(ellipse 50% 50% at 50% 44%, #000 46%, rgba(0, 0, 0, 0.8) 58%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.22) 82%, rgba(0, 0, 0, 0.06) 92%, transparent 100%); }
 
+  /* Kayan giriş: bölümler üst üste aynı yerde durur (yükseklik en uzununa göre, sayfa zıplamaz); her 6 sn'de
+     görünen sola kayıp çıkar, sıradaki sağdan gelir. Kesilme yok: taşan kısmı bölümün kendisi (.hero) gizler. */
+  .hero-slides { position: relative; display: grid; }
+  .hero-slide { grid-area: 1 / 1; transform: translateX(110vw); transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+  .hero-slide.is-on { transform: none; }
+  .hero-slide.is-out { transform: translateX(-110vw); }
+  .hero-slide.no-anim { transition: none; }
+  .hs-lead { max-width: 520px; }
+  .hs-meta { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+  .hs-prices { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 1px solid var(--gold-line); display: flex; flex-wrap: wrap; gap: 14px 32px; }
+  .hs-prices li { display: flex; flex-direction: column; gap: 2px; }
+  .hs-prices strong { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; color: var(--gold-2); line-height: 1.1; }
+  .hs-prices span { font-size: 13px; color: var(--text-2); }
+  @media (max-width: 480px) { .hs-prices { gap: 12px 18px; padding-left: 14px; } .hs-prices strong { font-size: 21px; } .hs-prices span { font-size: 12px; } }
+  .portrait.square { aspect-ratio: 1; object-fit: cover; }
+  .hero-photo.wide { width: min(100%, 520px); }
+  .portrait.landscape { aspect-ratio: 2 / 1; object-fit: cover;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, rgba(0, 0, 0, 0.75) 66%, rgba(0, 0, 0, 0.35) 80%, rgba(0, 0, 0, 0.08) 92%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, rgba(0, 0, 0, 0.75) 66%, rgba(0, 0, 0, 0.35) 80%, rgba(0, 0, 0, 0.08) 92%, transparent 100%); }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide, .hero-slide.is-out { transform: none; opacity: 0; transition: opacity 0.6s; }
+    .hero-slide.is-on { opacity: 1; }
+  }
+
   .stats { width: calc(100% - 2 * var(--gutter)); padding: 0 clamp(20px, 3vw, 40px); display: grid; grid-template-columns: auto 1fr; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--surface), var(--bg-2)); }
   .stat { padding: clamp(20px, 3vw, 32px) clamp(24px, 3.4vw, 44px) clamp(20px, 3vw, 32px) 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; border-right: 1px solid var(--line); align-self: stretch; justify-content: center; }
   .stat strong { font-family: var(--serif); font-size: clamp(36px, 4.4vw, 54px); font-weight: 600; color: var(--gold-2); line-height: 1.05; }
@@ -246,6 +330,47 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
 </style>
 
 <script>
+  import { guncelFiyatlariYaz } from '../../scripts/fiyatlar';
+  // Kayan giriş: 6 sn'de bir sıradaki bölüm sağdan gelir, görünen sola çıkar; sonuncudan sonra ilk bölüme döner.
+  // Fare üstündeyken ya da klavyeyle içindeyken ve sekme arkadayken bekler. Görünmeyen bölüm okunmaz, seçilemez (inert).
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const slides = hero ? Array.from(hero.querySelectorAll<HTMLElement>('[data-slide]')) : [];
+  if (hero && slides.length > 1) {
+    let cur = 0;
+    let timer = 0;
+    let paused = false;
+    const show = (el: HTMLElement, on: boolean) => {
+      el.toggleAttribute('inert', !on);
+      el.setAttribute('aria-hidden', on ? 'false' : 'true');
+      el.querySelectorAll<HTMLElement>('a').forEach((a) => (on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')));
+    };
+    const next = () => {
+      const a = slides[cur];
+      cur = (cur + 1) % slides.length;
+      const b = slides[cur];
+      // Gelecek bölüm sağa konur (geçişsiz), sonra kayarak gelir
+      b.classList.add('no-anim');
+      b.classList.remove('is-out', 'is-on');
+      void b.offsetWidth;
+      b.classList.remove('no-anim');
+      a.classList.remove('is-on');
+      a.classList.add('is-out');
+      b.classList.add('is-on');
+      show(a, false);
+      show(b, true);
+    };
+    const start = () => { clearInterval(timer); if (!paused && !document.hidden) timer = window.setInterval(next, 6000); };
+    const pause = () => { paused = true; clearInterval(timer); };
+    const resume = () => { paused = false; start(); };
+    hero.addEventListener('mouseenter', pause);
+    hero.addEventListener('mouseleave', resume);
+    hero.addEventListener('focusin', pause);
+    hero.addEventListener('focusout', resume);
+    document.addEventListener('visibilitychange', start);
+    start();
+  }
+  guncelFiyatlariYaz();
+
   // Günün sözünü ziyaretçinin bugününe göre seç (derleme günü değil)
   const list = document.querySelector('[data-qd-list]');
   if (list) {
