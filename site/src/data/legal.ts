@@ -1,10 +1,10 @@
 // Yasal metinler: uygulamadaki features/legal/texts.js'in kopyası (mobil depo). Birini değiştirince ötekini de güncelle
 // ve SURUM'u artır. Sitede sipariş alanları "Sipariş sırasında belirtilir" olarak görünür.
-export const SURUM = '2026-12-15';
+export const SURUM = '2026-12-15.2';
 
 export const SATICI = {
   unvan: 'Mahmut Burak Aslantaş (Bağlamagram)',
-  adres: 'Meydan Mahallesi, Edebali Caddesi, Helin Apartmanı No: 9',
+  adres: 'Meydan Mahallesi, Edebali Caddesi, Helin Apartmanı No: 9, Birecik / Şanlıurfa',
   telefon: '0533 506 0921',
   eposta: 'baglamagram@gmail.com',
   web: 'https://baglamagram.com.tr',
@@ -214,7 +214,7 @@ Adres: ${adres()}
 E-posta: ${SATICI.eposta} · Telefon: ${SATICI.telefon}
 
 1. İşlenen kişisel veriler
-Kimlik ve iletişim: ad, soyad, e-posta, telefon, profil fotoğrafı. Deneme dersi başvurusunda formda yazılan ad, telefon ve not.
+Kimlik ve iletişim: ad, soyad, e-posta, telefon, profil fotoğrafı. Deneme dersi başvurusunda formda yazılan ad, telefon ve not. Sitedeki blog yazılarına yorum yazarsan yorumda yazdığın ad ve yorum (onaylandıktan sonra herkese açık yayımlanır).
 Eğitim: ders, paket ve devam bilgileri; ders saati tercihleri; ödevler, ödev ses ve video kayıtları; alıştırma ödevlerinin sonuçları ve cevapların ayrıntısı (ör. söylenen notaların sapması, yazılan dikte); canlı ders kayıtlarının bağlantıları; pratik, oyun ve test sonuçları; saz ilerlemesi; hocanın notları, geri bildirimleri ve gönderdiği notalar; aylık gelişim raporları; sertifika sınavlarının sonuçları ve hocanın puanlaması; verilen sertifikalar (ad, program, tarih, sertifika numarası).
 Mesajlaşma: mesaj içerikleri ve mesajlarda gönderilen fotoğraflar, kiminle ve ne zaman yazışıldığı, okundu ve yazıyor bilgisi, arkadaşlık istekleri, engelleme kayıtları ve bildirilen (şikâyet edilen) sohbetler.
 Yapay zekâ hoca: BurakAI Hoca'ya yazılan sorular ve gönderilen görseller; BurakAI yalnız 18 yaş ve üstüne açık olduğundan bunu açmak isteyenin doğum tarihi.
@@ -293,6 +293,7 @@ E-posta: ${SATICI.eposta} · Telefon: ${SATICI.telefon}
 Platformu sunabilmek için yalnız aşağıdaki bilgileri topluyoruz:
 • Hesap bilgileri: ad, soyad, e-posta, telefon, şifre ve isteğe bağlı profil fotoğrafı. Şifren Google Firebase Authentication tarafından şifrelenmiş olarak saklanır; biz göremeyiz. Hesap açarken doğum tarihin sorulmaz; yalnız BurakAI'yi açmak istersen doğum tarihini bir kez girersin (BurakAI 18 yaş ve üstü içindir), bu yalnız yaşını anlamak için kullanılır.
 • Deneme dersi başvurusu: başvuru formunu doldurursan ad soyad, telefon, yaş, meslek, müzik seviyen ve yazdığın mesaj.
+• Blog yorumları: sitedeki bir yazıya yorum yazarsan yorumda kullandığın ad ve yorumun. Yorumlar Bağlamagram onayladıktan sonra yazının altında herkese açık görünür; e-posta istenmez. Yorumunun kaldırılmasını istersen e-postayla yazman yeterli.
 • Veli bilgileri: 18 yaşından küçük öğrencilerde hoca, velinin e-posta adresini ekler ve veliye ayrı bir giriş hesabı açılır; velinin adı ve e-posta adresi tutulur.
 • Eğitim bilgileri: dersler ve devam, ödevler, yüklediğin ses ve video kayıtları, alıştırma ve test sonuçları, oyun ilerlemesi ve sıralama puanı, saz ilerlemesi, hocanın notları ve geri bildirimleri, gönderilen notalar, aylık raporlar, sertifika sınavları ve sertifikalar.
 • Canlı ders kayıtları: canlı dersler Whereby üzerinden görüntülü yapılır. Hoca bazı dersleri kaydedebilir; kayıt başlamadan önce derste kayıt yapıldığını söyler. Kayıtlar Google Drive'da saklanır ve uygulamada yalnız sana, hocana ve Bağlamagram'a açıktır.
@@ -354,6 +355,7 @@ Platformla cihazın arasındaki bütün bağlantılar şifrelidir (HTTPS/TLS). V
 • Canlı ders kayıtları: hoca ya da Bağlamagram kaldırana kadar uygulamada izlenebilir. Hesabın silinince uygulamadaki ders kaydı bağlantıları hemen, Google Drive'daki dosyalar en geç 30 gün içinde silinir.
 • Otomatik hata kayıtları ve kullanıcıların gönderdiği hata bildirimleri 1 yıl sonra silinir.
 • Deneme dersi başvuruları en geç 1 yıl saklanır.
+• Onaylanmayan blog yorumları 30 gün içinde silinir; onaylanan yorumlar yazı yayında kaldıkça ya da silinmesi istenene kadar durur.
 • Hesap ve eğitim bilgileri: hesabın açık kaldığı sürece saklanır; uzun süre girmesen de üyelik almış bir hesap kendiliğinden silinmez, dilediğin zaman sen silebilirsin. Kayıt olup hiç üyelik başlatmayan (ödeme yapmayan) hesaplar kayıttan 30 gün sonra kendiliğinden silinir; silinmeden 3 gün önce e-posta ve bildirimle haber verilir.
 • Ödeme kayıtları: vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır.
 • Sertifikalar: sertifikanın sahte olmadığı sonradan da doğrulanabilsin diye sertifika numarası, adının ve soyadının ilk iki harfi, program ve tarih hesabın silinse de saklanır. Bunların da silinmesini istersen ${SATICI.eposta} adresine yaz; o zaman sertifika artık doğrulanamaz.
