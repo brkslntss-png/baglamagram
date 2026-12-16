@@ -102,7 +102,7 @@ async function silverBekle(uid) {
   }
 }
 
-const LANG_NAMES = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'Русский', ja: '日本語' };
+const LANG_NAMES = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'Русский', ja: '日本語', fa: 'فارسی (Persian)' };
 // Gemini cevap vermediğinde (güvenlik süzgeci ya da boş aday) öğrenciye giden kısa metin
 const CEVAPSIZ = {
   tr: 'Bu soruya cevap veremiyorum, başka türlü sorar mısın?',
@@ -110,6 +110,7 @@ const CEVAPSIZ = {
   de: 'Auf diese Frage kann ich nicht antworten. Kannst du sie anders stellen?',
   ru: 'На этот вопрос я не могу ответить. Можешь спросить по-другому?',
   ja: 'この質問にはお答えできません。別の聞き方で聞いてもらえますか？',
+  fa: 'نمی‌توانم به این پرسش پاسخ بدهم. می‌شود آن را جور دیگری بپرسید؟',
 };
 
 function corsHeaders(origin) {

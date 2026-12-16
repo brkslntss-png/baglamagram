@@ -13,7 +13,7 @@ const { closeLabel } = Astro.props;
   .lightbox::backdrop { background: rgba(0, 0, 0, 0.92); backdrop-filter: blur(6px); }
   .lightbox[open] { display: grid; place-items: center; overflow: auto; }
   .lightbox img { max-width: min(96vw, 1400px); max-height: none; width: auto; background: #fff; border-radius: 8px; cursor: zoom-out; }
-  .lb-close { position: fixed; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(20, 20, 22, 0.9); color: var(--text); cursor: pointer; display: grid; place-items: center; z-index: 2; }
+  .lb-close { position: fixed; top: 16px; inset-inline-end: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(20, 20, 22, 0.9); color: var(--text); cursor: pointer; display: grid; place-items: center; z-index: 2; }
 </style>
 <script>
   const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox]');

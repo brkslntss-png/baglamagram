@@ -390,8 +390,8 @@ const masaustu = [
   .dl summary::-webkit-details-marker { display: none; }
   .dl :global(.dl-chev) { transition: transform 0.2s; }
   .dl[open] :global(.dl-chev) { transform: rotate(180deg); }
-  .dl-menu { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; min-width: 220px; padding: 6px; display: grid; gap: 2px; border: 1px solid var(--line-2); border-radius: 18px; background: var(--surface); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8); }
-  .dl-menu a, .dl-menu button { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+  .dl-menu { position: absolute; z-index: 20; top: calc(100% + 8px); inset-inline-start: 0; min-width: 220px; padding: 6px; display: grid; gap: 2px; border: 1px solid var(--line-2); border-radius: 18px; background: var(--surface); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8); }
+  .dl-menu a, .dl-menu button { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: start; cursor: pointer; }
   .dl-menu a:hover, .dl-menu button:hover { background: rgba(210, 172, 99, 0.12); color: var(--gold-2); }
   /* Telefonda bilgisayar uygulamaları gizli (exe/dmg telefonda işe yaramaz) */
   @media (max-width: 640px) and (pointer: coarse) { .dl-menu [data-mas] { display: none; } }
@@ -450,8 +450,8 @@ const masaustu = [
   .group h3 { display: flex; align-items: center; gap: 12px; font-size: 18px; margin: 0 0 14px; }
   .icon-tile.sm { width: 36px; height: 36px; border-radius: 11px; }
   .group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .group li { position: relative; padding-left: 18px; color: var(--text-2); font-size: 15px; line-height: 1.45; }
-  .group li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .group li { position: relative; padding-inline-start: 18px; color: var(--text-2); font-size: 15px; line-height: 1.45; }
+  .group li::before { content: ''; position: absolute; inset-inline-start: 2px; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 
   /* Hocan */
   .teacher { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
@@ -484,7 +484,7 @@ const masaustu = [
   .apk-safe li { display: flex; gap: 9px; font-size: 14.5px; color: var(--text-2); line-height: 1.5; }
   .apk-safe li :global(.icon) { color: var(--ok); margin-top: 3px; }
   .apk-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 22px 22px; }
-  .apk-link { display: inline-flex; gap: 8px; align-items: center; font: inherit; font-size: 14px; font-weight: 600; color: var(--gold-2); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  .apk-link { display: inline-flex; gap: 8px; align-items: center; font: inherit; font-size: 14px; font-weight: 600; color: var(--gold-2); background: none; border: 0; padding: 0; cursor: pointer; text-align: start; }
   .apk-ok { align-self: stretch; justify-content: center; margin-top: 6px; }
   @media (max-width: 560px) { .apk-steps { padding: 14px 16px 2px; } .apk-safe { margin: 14px 14px 0; } .apk-foot { padding: 14px 16px 18px; } }
 
@@ -526,7 +526,7 @@ const masaustu = [
   .app-card p { font-size: 14px; }
   .form { padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 16px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; }
   .note { font-size: 13px; color: var(--text-3); text-align: center; }
   .status { min-height: 1.2em; text-align: center; font-weight: 600; }
   .status.ok { color: var(--ok); } .status.err { color: var(--err); }
@@ -570,7 +570,7 @@ const masaustu = [
     .btn-big { width: 100%; justify-content: center; }
     .cta { width: 100%; }
     .cta .btn-ghost, .cta .dl { width: 100%; justify-content: center; }
-    .dl-menu { left: 0; right: 0; }
+    .dl-menu { inset-inline: 0; }
     .phones { width: 270px; height: 470px; }
     .phone-back { width: 180px; } .phone-front { width: 200px; }
   }

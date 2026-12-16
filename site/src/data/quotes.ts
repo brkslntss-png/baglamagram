@@ -13,8 +13,8 @@ type Q = {
   author?: Record<Lang, string>;
 };
 type QIn = {
-  text: Omit<Record<Lang, string>, 'ja'>;
-  author?: Omit<Record<Lang, string>, 'ja'>;
+  text: Omit<Record<Lang, string>, 'ja' | 'fa'>;
+  author?: Omit<Record<Lang, string>, 'ja' | 'fa'>;
 };
 
 // Rusça seçiliyken yazar adları Kiril alfabesiyle gösterilir.
@@ -442,9 +442,81 @@ const AUTHOR_JA: Record<string, string> = {
   'Fyodor Dostoevsky': 'フョードル・ドストエフスキー',
 };
 
+// Farsça: sözler Türkçesine göre; çevirisi yoksa İngilizcesi.
+const FA: Record<string, string> = {
+  "Sabırla bekleyen taş üstünde gül açtırır.": "کسی که صبورانه انتظار بکشد، بر سنگ هم گل می‌رویاند.",
+  "Hüzün de bir misafirdir; gelir, geçer, izi kalır.": "اندوه هم مهمانی است؛ می‌آید، می‌گذرد و ردّش می‌ماند.",
+  "Gölgen boyunu aşsa da güneş batınca hükmü biter.": "سایه‌ات اگر از قامتت هم بلندتر شود، با غروب آفتاب فرمانروایی‌اش به پایان می‌رسد.",
+  "Müziğin olduğu yerde kötülük barınmaz.": "جایی که موسیقی هست، بدی نمی‌ماند.",
+  "Gönül kimi severse, aşk onda güzeldir.": "دل هر که را دوست بدارد، عشق در او زیباست.",
+  "Sanat görüneni tekrarlamak değil, görünür kılmaktır.": "هنر تکرار آنچه دیده می‌شود نیست، بلکه دیدنی‌کردن است.",
+  "Her şeyden önce kendine karşı dürüst ol.": "پیش از هر چیز با خودت صادق باش.",
+  "Bildiğim tek şey, hiçbir şey bilmediğimdir.": "تنها چیزی که می‌دانم این است که هیچ نمی‌دانم.",
+  "Nereye gidersen git, bütün kalbinle git.": "هر جا که می‌روی، با تمام دلت برو.",
+  "Yaşamak için bir nedeni olan kişi, hemen her nasıla katlanabilir.": "کسی که چرایی برای زیستن دارد، تقریباً با هر چگونه‌ای کنار می‌آید.",
+  "Hayatımız, düşüncelerimizin rengini alır.": "زندگی ما رنگ اندیشه‌هایمان را به خود می‌گیرد.",
+  "Binlerce kilometrelik yolculuk tek bir adımla başlar.": "سفری هزار فرسنگی با یک گام آغاز می‌شود.",
+  "Dün akıllıydım, dünyayı değiştirmek istedim. Bugün bilgeyim, kendimi değiştiriyorum.": "دیروز زیرک بودم و می‌خواستم جهان را دگرگون کنم. امروز خردمندم و خودم را دگرگون می‌کنم.",
+  "Sevelim, sevilelim; dünya kimseye kalmaz.": "دوست بداریم و دوستمان بدارند؛ دنیا برای هیچ‌کس نمی‌ماند.",
+  "Hayatta en hakiki mürşit ilimdir.": "راستین‌ترین راهنما در زندگی، دانش است.",
+  "Müzik, söylenemeyeni ve susulması imkânsız olanı ifade eder.": "موسیقی آنچه را بیان می‌کند که نمی‌توان گفت و نمی‌توان درباره‌اش خاموش ماند.",
+  "Bilmek yetmez, uygulamalıyız. İstemek yetmez, yapmalıyız.": "دانستن کافی نیست، باید به کار بست. خواستن کافی نیست، باید انجام داد.",
+  "Kendin ol; diğer herkes zaten alınmış.": "خودت باش؛ بقیه آدم‌ها را پیش‌تر دیگران برداشته‌اند.",
+  "Hayal gücü bilgiden daha önemlidir.": "تخیل از دانش مهم‌تر است.",
+  "Öğrenmek zihni asla tüketmez.": "آموختن هرگز ذهن را فرسوده نمی‌کند.",
+  "Mükemmellik bir eylem değil, bir alışkanlıktır.": "برتری یک کار نیست، یک عادت است.",
+  "Bizi rahatsız eden şeyler olaylar değil, olaylara ilişkin düşüncelerimizdir.": "آنچه ما را آشفته می‌کند خود رویدادها نیستند، بلکه اندیشه‌های ما درباره آن‌هاست.",
+  "Vakit bulamıyoruz değil; vaktimizin çoğunu boşa harcıyoruz.": "این نیست که وقت نداریم؛ بخش بزرگی از آن را هدر می‌دهیم.",
+  "Yatmaya erken, kalkmaya erken; insanı sağlıklı, varlıklı ve bilge yapar.": "زود خوابیدن و زود برخاستن، آدمی را تندرست، توانگر و خردمند می‌کند.",
+  "Neredeyse bütün insanlar zorluklara dayanabilir; karakterlerini sınamak istiyorsanız onlara güç verin.": "تقریباً همه آدم‌ها می‌توانند سختی را تاب بیاورند؛ اگر می‌خواهید منش کسی را بیازمایید، به او قدرت بدهید.",
+  "Karanlık karanlığı kovamaz; bunu ancak ışık yapabilir. Nefret nefreti kovamaz; bunu ancak sevgi yapabilir.": "تاریکی نمی‌تواند تاریکی را براند؛ تنها نور از پس آن برمی‌آید. نفرت نمی‌تواند نفرت را براند؛ تنها عشق از پس آن برمی‌آید.",
+  "Dünyadaki en güzel şeyler görülemez, hatta dokunulamaz; kalple hissedilir.": "زیباترین چیزهای جهان را نه می‌توان دید و نه لمس کرد؛ باید با دل حسشان کرد.",
+  "Kendine güven.": "به خودت اعتماد کن.",
+  "İnsanların çoğu sessiz bir çaresizlik içinde yaşar.": "بیشتر آدم‌ها در نومیدی‌ای خاموش زندگی می‌کنند.",
+  "İnsan ancak yüreğiyle baktığında doğruyu görebilir; asıl önemli olan gözle görülmez.": "فقط با چشم دل می‌توان خوب دید؛ اصل چیزها از چشم پنهان است.",
+  "Çalışmak, sevginin görünür hâle gelmesidir.": "کار، عشقی است که دیدنی شده است.",
+  "Bulutlar hayatıma artık fırtına getirmek için değil, gün batımıma renk katmak için giriyor.": "ابرها دیگر نه برای آوردن توفان، که برای رنگ‌بخشیدن به آسمان غروبم به زندگی‌ام می‌آیند.",
+  "Güzellik dünyayı kurtaracak.": "زیبایی جهان را نجات خواهد داد.",
+};
+
+const AUTHOR_FA: Record<string, string> = {
+  "Mahmut Burak Aslantaş": "محمود بوراک اصلان‌تاش",
+  "Cervantes": "سروانتس",
+  "Miguel de Cervantes": "میگل د سروانتس",
+  "Neşet Ertaş": "نشأت ارتاش",
+  "Paul Klee": "پل کله",
+  "William Shakespeare": "ویلیام شکسپیر",
+  "Sokrates": "سقراط",
+  "Konfüçyüs": "کنفوسیوس",
+  "Friedrich Nietzsche": "فریدریش نیچه",
+  "Marcus Aurelius": "مارکوس اورلیوس",
+  "Lao Tzu": "لائوتسه",
+  "Mevlânâ Celâleddîn-i Rûmî": "مولانا جلال‌الدین محمد بلخی (رومی)",
+  "Yunus Emre": "یونس امره",
+  "Mustafa Kemal Atatürk": "مصطفی کمال آتاتورک",
+  "Victor Hugo": "ویکتور هوگو",
+  "Johann Wolfgang von Goethe": "یوهان ولفگانگ فون گوته",
+  "Oscar Wilde": "اسکار وایلد",
+  "Albert Einstein": "آلبرت اینشتین",
+  "Leonardo da Vinci": "لئوناردو دا وینچی",
+  "Aristoteles": "ارسطو",
+  "Epiktetos": "اپیکتتوس",
+  "Seneca": "سنکا",
+  "Benjamin Franklin": "بنجامین فرانکلین",
+  "Abraham Lincoln": "آبراهام لینکلن",
+  "Martin Luther King Jr.": "مارتین لوتر کینگ",
+  "Helen Keller": "هلن کلر",
+  "Ralph Waldo Emerson": "رالف والدو امرسون",
+  "Henry David Thoreau": "هنری دیوید ثورو",
+  "Antoine de Saint-Exupéry": "آنتوان دو سنت‌اگزوپری",
+  "Khalil Gibran": "جبران خلیل جبران",
+  "Rabindranath Tagore": "رابیندرانات تاگور",
+  "Fyodor Dostoevsky": "فیودور داستایفسکی",
+};
+
 export const QUOTES: Q[] = RAW.map((q) => ({
-  text: { ...q.text, ja: JA[q.text.tr] ?? q.text.en },
-  author: q.author ? { ...q.author, ja: AUTHOR_JA[q.author.tr] ?? q.author.en } : undefined,
+  text: { ...q.text, ja: JA[q.text.tr] ?? q.text.en, fa: FA[q.text.tr] ?? q.text.en },
+  author: q.author ? { ...q.author, ja: AUTHOR_JA[q.author.tr] ?? q.author.en, fa: AUTHOR_FA[q.author.tr] ?? q.author.en } : undefined,
 }));
 
 /** Yılın gününe göre söz. Dört dilde aynı indeks kullanılır. */
