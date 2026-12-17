@@ -34,6 +34,11 @@ jobs:
       - name: Paketleri kur
         run: npm ci
         working-directory: site
+      - name: YouTube kapaklarını siteye kopyala
+        # Ziyaretçinin tarayıcısı sayfa açılınca i.ytimg.com'a istek atmasın (KVKK); indirilemezse düz kapak çizilir
+        run: node scripts/yt-kapaklar.mjs
+        working-directory: site
+        continue-on-error: true
       - name: Derle
         run: npm run build
         working-directory: site

@@ -48,6 +48,8 @@ const ld = {
       data-err={t(lang, 'yorum.err')}
       data-short={t(lang, 'yorum.short')}
       data-wait={t(lang, 'yorum.wait')}
+      data-report={t(lang, 'yorum.report')}
+      data-title={post.title}
     >
       <h2 class="yorum-baslik"><Icon name="message-circle" size={22} class="gold" />{t(lang, 'yorum.title')} <span class="yorum-sayi" data-sayi></span></h2>
       <div class="yorum-liste" data-liste><p class="yorum-bos">{t(lang, 'yorum.loading')}</p></div>
@@ -86,6 +88,8 @@ const ld = {
   :global(.yorum-bas) { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
   :global(.yorum-bas strong) { color: var(--text); }
   :global(.yorum-bas time) { color: var(--text-2); font-size: 13px; }
+  :global(.yorum-bildir) { margin-left: auto; color: var(--text-2); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; opacity: 0.75; }
+  :global(.yorum-bildir:hover) { opacity: 1; color: var(--gold-2); }
   :global(.yorum-harf) { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-2); font-weight: 700; }
   :global(.yorum p) { color: #ddd6ca; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
   :global(.yorum-bos) { color: var(--text-2); }

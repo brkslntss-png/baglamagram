@@ -5,7 +5,9 @@
 const ROOT = 'https://firestore.googleapis.com/v1/projects/baglamagram-portal/databases/(default)';
 const SON_KEY = 'bg_blog_yorum_son';
 
-type Yorum = { ad: string; metin: string; tarih: number };
+type Yorum = { id: string; ad: string; metin: string; tarih: number };
+// Hukuka aykırı ya da hak ihlali içeren yorumu bildirme adresi (Kullanım Şartları: telif ve içerik bildirimi)
+const BILDIRIM = 'baglamagram@gmail.com';
 
 const str = (f: any) => (typeof f?.stringValue === 'string' ? f.stringValue : '');
 
@@ -32,7 +34,7 @@ async function yukle(slug: string): Promise<Yorum[]> {
     .filter((x) => x.document)
     .map((x) => {
       const f = x.document.fields || {};
-      return { ad: str(f.ad), metin: str(f.metin), tarih: Date.parse(f.tarih?.timestampValue || '') || 0 };
+      return { id: String(x.document.name || '').split('/').pop() || '', ad: str(f.ad), metin: str(f.metin), tarih: Date.parse(f.tarih?.timestampValue || '') || 0 };
     })
     .sort((a, b) => a.tarih - b.tarih);
 }
@@ -98,6 +100,15 @@ export function yorumlariBaslat() {
       bas.append(harf, ad, t);
       const m = document.createElement('p');
       m.textContent = y.metin; // düz metin: HTML yorumlanmaz
+      // Bildir: e-posta taslağı açılır (yazı, yorum kimliği ve yorumcunun adı hazır yazılı)
+      const bildir = document.createElement('a');
+      bildir.className = 'yorum-bildir';
+      bildir.textContent = tx('report');
+      const konu = `Yorum bildirimi · ${tx('title') || slug}`;
+      const govde = `Yazı: ${location.href.split('#')[0]}\nYorum: ${y.id}\nYorumu yazan: ${y.ad}\n\nNeden bildiriyorsunuz?\n`;
+      bildir.href = `mailto:${BILDIRIM}?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(govde)}`;
+      bildir.rel = 'nofollow';
+      bas.append(bildir);
       el.append(bas, m);
       liste.append(el);
     }
