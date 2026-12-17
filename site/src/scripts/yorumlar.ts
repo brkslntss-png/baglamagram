@@ -39,7 +39,23 @@ async function yukle(slug: string): Promise<Yorum[]> {
     .sort((a, b) => a.tarih - b.tarih);
 }
 
+// Faz 2 B2 (18 Aralık 2026): önce sunucu işlevi (formGonder: IP başına günlük sınır); işleve ulaşılamazsa eski yol.
+const FORM_FN = 'https://us-central1-baglamagram-portal.cloudfunctions.net/formGonder';
 async function gonder(slug: string, ad: string, metin: string, dil: string) {
+  try {
+    const r = await fetch(FORM_FN, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: { tur: 'yorum', yazi: slug, ad, metin, dil } }),
+    });
+    if (r.ok) return;
+    if (r.status === 429 || r.status === 400) throw new Error(String(r.status));
+  } catch (e) {
+    if (/^(429|400)$/.test((e as Error).message)) throw e;
+  }
+  return gonderEski(slug, ad, metin, dil);
+}
+
+async function gonderEski(slug: string, ad: string, metin: string, dil: string) {
   const id = Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, '0')).join('');
   const name = `projects/baglamagram-portal/databases/(default)/documents/blog_yorumlari/${id}`;
   const body = {
