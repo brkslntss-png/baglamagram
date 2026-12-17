@@ -9,10 +9,13 @@ const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const FIREBASE_WEB_KEY = process.env.FIREBASE_WEB_API_KEY || 'AIzaSyBIx9TujKPX82NaWXGh2QTxyG6TEQ-abi8';
 const MAX_MESSAGE = 2000;
 const MAX_IMAGE = 4 * 1024 * 1024; // base64 metin uzunluğu
-// Hız sınırı: kullanıcı (uid) başına 10 dakikada 40 istek. Sayaç bütün Edge örneklerinin paylaştığı Upstash
-// Redis'te (REST API, paket yok). Vercel'deki Upstash entegrasyonu ya KV_REST_API_* ya da UPSTASH_REDIS_REST_* adlarını
-// kullanır; ikisi de okunur. Değişkenler yoksa ya da Redis'e ulaşılamazsa sınır uygulanmaz, BurakAI çalışmaya devam eder.
+// Hız sınırı: kullanıcı (uid) başına 10 dakikada 40 istek ve günde GUNLUK_KOTA istek. Sayaç bütün Edge örneklerinin
+// paylaştığı Upstash Redis'te (REST API, paket yok). Vercel'deki Upstash entegrasyonu ya KV_REST_API_* ya da
+// UPSTASH_REDIS_REST_* adlarını kullanır; ikisi de okunur.
+// Güvenlik Faz 2 A3 (17 Aralık 2026): sınır artık kapalı kalmaz. Değişkenler yoksa her Edge örneğinin kendi
+// belleğinde aynı sınırlar uygulanır (zayıf ama sıfırdan iyi; günlükte uyarı); Redis'e ulaşılamazsa istek reddedilir.
 const RATE = { windowMs: 10 * 60 * 1000, max: 40 };
+const GUNLUK_KOTA = 150;
 const REDIS_URL = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '').replace(/\/+$/, '');
 const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
 const REDIS_TIMEOUT_MS = 1500;
@@ -22,6 +25,21 @@ let redisUyarildi = false;
 // (Firestore REST, kullanıcının belirteciyle: kişi kendi kaydını okuyabilir). Okunamazsa sınır uygulanmaz.
 const SILVER_ARALIK_SN = 60;
 const FIRESTORE_ROOT = 'https://firestore.googleapis.com/v1/projects/baglamagram-portal/databases/(default)/documents/';
+
+// Bellek içi yedek sayaç (yalnız Redis değişkenleri tanımlı değilse)
+const BELLEK = new Map();
+function bellekSay(anahtar, ttlMs) {
+  const simdi = Date.now();
+  const k = BELLEK.get(anahtar);
+  if (!k || k.bitis < simdi) {
+    BELLEK.set(anahtar, { n: 1, bitis: simdi + ttlMs });
+    if (BELLEK.size > 5000) for (const [a, v] of BELLEK) if (v.bitis < simdi) BELLEK.delete(a);
+    return 1;
+  }
+  k.n += 1;
+  return k.n;
+}
+const gunAnahtari = () => new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10); // Türkiye günü
 
 // Kişinin kendi kaydı (Firestore REST, kullanıcının belirteciyle: kişi kendi kaydını okuyabilir).
 // Döner: { fields } (kayıt var), { yok: true } (kayıt yok), null (okunamadı).
@@ -76,6 +94,22 @@ async function yasDurumu(token, email, kayit) {
   const hoca = await kayitOku(token, `ogretmenler/${encodeURIComponent(email)}`, ['aktif']);
   if (hoca?.fields && hoca.fields.aktif?.booleanValue !== false) return 'ok';
   return 'bilinmiyor';
+}
+
+// Üyelik: kurucu, etkin hoca ya da üyeliği başlamış (ders paketi, hocanın verdiği erişim ya da süresi geçmemiş
+// aylık üyelik), ödemesi beklenmeyen ve dondurulmamış öğrenci. Döner: 'ok' | 'yok' | 'okunamadi'
+async function uyelikDurumu(token, email, kayit) {
+  if (email === KURUCU) return 'ok';
+  if (!kayit) return 'okunamadi';
+  const f = kayit.fields || {};
+  if (!kayit.yok && f.aktif?.booleanValue === false) return 'yok';
+  if (!kayit.yok && f.kayit_durumu?.stringValue !== 'bekliyor') {
+    const bitis = Date.parse(f.dijital_bitis?.timestampValue || '') || 0;
+    if (f.gold?.booleanValue === true || f.erisim_acik?.booleanValue === true || bitis > Date.now()) return 'ok';
+  }
+  const hoca = await kayitOku(token, `ogretmenler/${encodeURIComponent(email)}`, ['aktif']);
+  if (!hoca) return 'okunamadi';
+  return hoca.fields && hoca.fields.aktif?.booleanValue !== false ? 'ok' : 'yok';
 }
 
 // Silver: son sorudan beri 60 sn geçmediyse kalan saniye, yoksa 0 (ve sayaç yeniden kurulur)
@@ -146,14 +180,16 @@ async function verifyUser(req) {
 }
 
 // Kayan pencere yaklaşımı: bu 10 dakikalık dilimin sayacı + bir önceki dilimin sayacı, geçen sürenin oranında.
-// Tek istekte üç komut (INCR, EXPIRE, GET) Upstash'in pipeline uç noktasıyla gider.
+// Günlük kota ayrı sayaç. Tek istekte beş komut Upstash'in pipeline uç noktasıyla gider.
+// Döner: false (geçer) | 'hiz' | 'gun' | 'hata' (sayaca ulaşılamadı: istek reddedilir)
 async function limited(uid) {
   if (!REDIS_URL || !REDIS_TOKEN) {
     if (!redisUyarildi) {
       redisUyarildi = true;
-      console.warn('[chat] UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN tanımlı değil: hız sınırı kapalı.');
+      console.warn('[chat] UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN tanımlı değil: bellek içi sınır kullanılıyor.');
     }
-    return false;
+    if (bellekSay(`gun:${uid}:${gunAnahtari()}`, 24 * 3600000) > GUNLUK_KOTA) return 'gun';
+    return bellekSay(`hiz:${uid}:${Math.floor(Date.now() / RATE.windowMs)}`, RATE.windowMs) > RATE.max ? 'hiz' : false;
   }
   const now = Date.now();
   const dilim = Math.floor(now / RATE.windowMs);
@@ -170,20 +206,23 @@ async function limited(uid) {
         ['INCR', anahtar],
         ['EXPIRE', anahtar, String(Math.ceil((2 * RATE.windowMs) / 1000))],
         ['GET', onceki],
+        ['INCR', `burakai:gun:${uid}:${gunAnahtari()}`],
+        ['EXPIRE', `burakai:gun:${uid}:${gunAnahtari()}`, String(2 * 24 * 3600)],
       ]),
       signal: iptal.signal,
     });
     if (!res.ok) {
-      console.warn(`[chat] Hız sınırı sayacı okunamadı (${res.status}); istek geçirildi.`);
-      return false;
+      console.warn(`[chat] Hız sınırı sayacı okunamadı (${res.status}); istek reddedildi.`);
+      return 'hata';
     }
     const sonuc = await res.json();
     const simdiki = Number(sonuc?.[0]?.result) || 0;
     const eski = Number(sonuc?.[2]?.result) || 0;
-    return simdiki + eski * (1 - gecen) > RATE.max;
+    if ((Number(sonuc?.[3]?.result) || 0) > GUNLUK_KOTA) return 'gun';
+    return simdiki + eski * (1 - gecen) > RATE.max ? 'hiz' : false;
   } catch (e) {
-    console.warn('[chat] Hız sınırı sayacına ulaşılamadı; istek geçirildi.', e?.name || e);
-    return false;
+    console.warn('[chat] Hız sınırı sayacına ulaşılamadı; istek reddedildi.', e?.name || e);
+    return 'hata';
   } finally {
     clearTimeout(zamanlayici);
   }
@@ -207,11 +246,20 @@ export default async function handler(req) {
   let user = null;
   try { user = await verifyUser(req); } catch (_) { user = null; }
   if (!user) return json({ error: 'Giriş yapman gerekiyor.' }, 401, headers);
-  if (await limited(user.uid)) return json({ error: 'Çok sık soru sordun, birkaç dakika sonra tekrar dene.' }, 429, headers);
+  {
+    const sinir = await limited(user.uid);
+    if (sinir === 'gun') return json({ error: 'Bugünlük soru hakkın doldu, yarın yeniden sorabilirsin.' }, 429, headers);
+    if (sinir === 'hata') return json({ error: 'Şu an yoğunluk var, biraz sonra yeniden dene.' }, 503, headers);
+    if (sinir) return json({ error: 'Çok sık soru sordun, birkaç dakika sonra tekrar dene.' }, 429, headers);
+  }
   {
     const token = (req.headers.get('authorization') || '').slice(7).trim();
     const kayit = await kayitOku(token, `kullanicilar/${encodeURIComponent(user.email)}`,
-        ['dijital_paket', 'dijital_bitis', 'gold', 'erisim_acik', 'dogum_tarihi', 'veliler']);
+        ['dijital_paket', 'dijital_bitis', 'gold', 'erisim_acik', 'dogum_tarihi', 'veliler', 'kayit_durumu', 'aktif']);
+    // Üyelik denetimi (Faz 2 A3): uygulama BurakAI'yi zaten yalnız üyelere gösteriyor; sunucu da aynısını ister
+    const uye = await uyelikDurumu(token, user.email, kayit);
+    if (uye === 'okunamadi') return json({ error: 'Şu an doğrulanamadı, biraz sonra yeniden dene.' }, 503, headers);
+    if (uye !== 'ok') return json({ error: 'BurakAI üyelikle açılır.', uyelik: false }, 403, headers);
     const yas = await yasDurumu(token, user.email, kayit);
     if (yas === 'kucuk') return json({ error: 'BurakAI 18 yaş ve üstü içindir.', yas: 'kucuk' }, 403, headers);
     if (yas === 'bilinmiyor') return json({ error: 'BurakAI için önce doğum tarihini girmelisin.', yas: 'bilinmiyor' }, 403, headers);
