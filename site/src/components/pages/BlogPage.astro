@@ -2,10 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import { formatDate, href, t, type Lang } from '../../i18n';
-import { CATS, excerptOf, posts, readingMinutes } from '../../data/blog';
+import { CATS, blogLang, excerptOf, posts, readingMinutes } from '../../data/blog';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const list = posts(lang);
+const yaziDil = blogLang(lang) !== lang ? blogLang(lang) : undefined;
 ---
 <Base title={t(lang, 'blog.title')} description={t(lang, 'blog.lead')}>
   <section class="page-hero">
@@ -23,8 +24,8 @@ const list = posts(lang);
             <span class="img"><img src={p.image} alt="" loading="lazy" decoding="async" /></span>
             <span class="body">
               <span class="meta">{CATS[p.cat][lang]} · {formatDate(lang, p.date)}</span>
-              <h2 class="serif">{p.title}</h2>
-              <p>{excerptOf(p)}</p>
+              <h2 class="serif" lang={yaziDil}>{p.title}</h2>
+              <p lang={yaziDil}>{excerptOf(p)}</p>
               <span class="more">{t(lang, 'common.readMore')}<Icon name="arrow-right" size={16} /><small>{t(lang, 'blog.minutes', { n: readingMinutes(p) })}</small></span>
             </span>
           </a>
@@ -43,5 +44,5 @@ const list = posts(lang);
   .body h2 { font-size: 23px; }
   .body p { color: var(--text-2); font-size: 15px; flex: 1; }
   .more { display: inline-flex; align-items: center; gap: 6px; color: var(--gold); font-weight: 600; font-size: 14px; }
-  .more small { margin-left: auto; color: var(--text-3); font-weight: 500; }
+  .more small { margin-inline-start: auto; color: var(--text-3); font-weight: 500; }
 </style>

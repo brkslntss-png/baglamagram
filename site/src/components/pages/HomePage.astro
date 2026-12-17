@@ -5,7 +5,7 @@ import YouTube from '../YouTube.astro';
 import { formatDate, href, t, type Lang } from '../../i18n';
 import type { UIKey } from '../../i18n/ui';
 import { CREATIVE_VIDEOS, IMG, INSTAGRAM, PAKETLER, PAKETLER_ACIK } from '../../data/site';
-import { CATS, excerptOf, posts, readingMinutes } from '../../data/blog';
+import { CATS, blogLang, excerptOf, posts, readingMinutes } from '../../data/blog';
 import { QUOTES, quoteIndexFor } from '../../data/quotes';
 import { LISTED_POEMS, excerpt, localize, poemUrl } from '../../data/poems';
 import { CONCERT_FEATURED } from '../../data/concerts';
@@ -29,6 +29,9 @@ const FIYATLAR = [
   { p: 'silver_ay', f: 'fiyat', v: pk('silver_ay').fiyat, key: 'home.hs.p.silver' },
 ] as const;
 const sonYazi = posts(lang)[0];
+// Tırnak: Farsçada « »
+const [qa, qb] = lang === 'fa' ? ['«', '»'] : ['“', '”'];
+const yaziDil = blogLang(lang) !== lang ? blogLang(lang) : undefined;
 // Online dersin artıları (sayaç şeridinin sağı)
 const WHY = [['house', 1], ['globe', 2], ['calendar-clock', 3]] as const;
 const jsonLd = {
@@ -54,7 +57,7 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
       <div class="hero-text">
         <h1 class="title-xl">Mahmut Burak <span class="gold-grad">Aslantaş</span></h1>
         <blockquote class="hero-quote">
-          <p>“{t(lang, 'home.quote')}”</p>
+          <p>{qa}{t(lang, 'home.quote')}{qb}</p>
           <cite>{t(lang, 'home.quoteAuthor')}</cite>
         </blockquote>
         <div class="cta">
@@ -95,9 +98,9 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
       <div class="container hero-grid hero-slide" data-slide aria-hidden="true" inert>
         <div class="hero-text">
           <span class="eyebrow">{t(lang, 'home.hs.blog.eyebrow')}</span>
-          <h2 class="title-lg serif">{sonYazi.title}</h2>
+          <h2 class="title-lg serif" lang={yaziDil}>{sonYazi.title}</h2>
           <span class="hs-meta">{CATS[sonYazi.cat][lang]} · {formatDate(lang, sonYazi.date)} · {t(lang, 'blog.minutes', { n: readingMinutes(sonYazi) })}</span>
-          <p class="lead hs-lead">{excerptOf(sonYazi, 220)}</p>
+          <p class="lead hs-lead" lang={yaziDil}>{excerptOf(sonYazi, 220)}</p>
           <div class="cta">
             <a class="btn btn-gold" href={href(lang, sonYazi.page)} tabindex="-1">{t(lang, 'common.readMore')}<Icon name="arrow-right" size={17} /></a>
             <a class="btn btn-ghost" href={href(lang, 'blog.html')} tabindex="-1">{t(lang, 'nav.blog')}</a>
@@ -150,7 +153,7 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
   <section class="section-tight quote-day reveal">
     <div class="container narrow center">
       <span class="eyebrow center">{t(lang, 'home.quoteOfDay')}</span>
-      <p class="qd-text serif" data-qd-text>“{q.text[lang]}”</p>
+      <p class="qd-text serif" data-qd-text data-qa={qa} data-qb={qb}>{qa}{q.text[lang]}{qb}</p>
       <p class="qd-author" data-qd-author>{q.author?.[lang] || ''}</p>
     </div>
     <script type="application/json" data-qd-list set:html={JSON.stringify(quotesForClient)} />
@@ -235,7 +238,7 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
   .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
   .hero-text { display: flex; flex-direction: column; gap: 26px; }
   .gold-grad { display: block; background: linear-gradient(100deg, var(--gold-2), var(--gold) 45%, var(--gold-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; }
-  .hero-quote { margin: 0; padding-left: 20px; border-left: 1px solid var(--gold-line); max-width: 520px; }
+  .hero-quote { margin: 0; padding-inline-start: 20px; border-inline-start: 1px solid var(--gold-line); max-width: 520px; }
   .hero-quote p { font-family: var(--serif); font-style: italic; font-size: clamp(17px, 1.6vw, 20px); color: var(--text-2); line-height: 1.55; }
   .hero-quote cite { display: block; margin-top: 8px; font-style: normal; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -256,11 +259,11 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
   .hero-slide.no-anim { transition: none; }
   .hs-lead { max-width: 520px; }
   .hs-meta { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
-  .hs-prices { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 1px solid var(--gold-line); display: flex; flex-wrap: wrap; gap: 14px 32px; }
+  .hs-prices { list-style: none; margin: 0; padding: 0; padding-inline-start: 20px; border-inline-start: 1px solid var(--gold-line); display: flex; flex-wrap: wrap; gap: 14px 32px; }
   .hs-prices li { display: flex; flex-direction: column; gap: 2px; }
   .hs-prices strong { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; color: var(--gold-2); line-height: 1.1; }
   .hs-prices span { font-size: 13px; color: var(--text-2); }
-  @media (max-width: 480px) { .hs-prices { gap: 12px 18px; padding-left: 14px; } .hs-prices strong { font-size: 21px; } .hs-prices span { font-size: 12px; } }
+  @media (max-width: 480px) { .hs-prices { gap: 12px 18px; padding-inline-start: 14px; } .hs-prices strong { font-size: 21px; } .hs-prices span { font-size: 12px; } }
   .portrait.square { aspect-ratio: 1; object-fit: cover; }
   .hero-photo.wide { width: min(100%, 520px); }
   .portrait.landscape { aspect-ratio: 2 / 1; object-fit: cover;
@@ -272,7 +275,7 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
   }
 
   .stats { width: calc(100% - 2 * var(--gutter)); padding: 0 clamp(20px, 3vw, 40px); display: grid; grid-template-columns: auto 1fr; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--surface), var(--bg-2)); }
-  .stat { padding: clamp(20px, 3vw, 32px) clamp(24px, 3.4vw, 44px) clamp(20px, 3vw, 32px) 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; border-right: 1px solid var(--line); align-self: stretch; justify-content: center; }
+  .stat { padding-block: clamp(20px, 3vw, 32px); padding-inline: 0 clamp(24px, 3.4vw, 44px); display: flex; flex-direction: column; gap: 4px; align-items: flex-start; border-inline-end: 1px solid var(--line); align-self: stretch; justify-content: center; }
   .stat strong { font-family: var(--serif); font-size: clamp(36px, 4.4vw, 54px); font-weight: 600; color: var(--gold-2); line-height: 1.05; }
   .stat span { font-size: 14px; color: var(--text-2); white-space: nowrap; }
   .why { list-style: none; margin: 0; padding: clamp(18px, 2.6vw, 28px) 0 clamp(18px, 2.6vw, 28px) clamp(24px, 3.4vw, 44px); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 28px); }
@@ -320,8 +323,8 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
     .hero-text { align-items: flex-start; }
     .poster { max-width: 420px; }
     .stats { grid-template-columns: 1fr; }
-    .stat { border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 12px; padding-block: 20px; }
-    .why { grid-template-columns: 1fr; padding-left: 0; }
+    .stat { border-inline-end: 0; border-bottom: 1px solid var(--line); flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 12px; padding-block: 20px; }
+    .why { grid-template-columns: 1fr; padding-inline-start: 0; }
   }
   @media (max-width: 640px) {
     .edu-list { grid-template-columns: 1fr; }
@@ -379,9 +382,9 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
       const d = new Date();
       const day = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 86400000);
       const q = qs[day % qs.length];
-      const te = document.querySelector('[data-qd-text]');
+      const te = document.querySelector<HTMLElement>('[data-qd-text]');
       const ae = document.querySelector('[data-qd-author]');
-      if (q && te && ae) { te.textContent = `“${q.t}”`; ae.textContent = q.a; }
+      if (q && te && ae) { te.textContent = `${te.dataset.qa || '“'}${q.t}${te.dataset.qb || '”'}`; ae.textContent = q.a; }
     } catch (_) {}
   }
 </script>

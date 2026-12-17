@@ -2,10 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import { formatDate, href, t, type Lang } from '../../i18n';
-import { CATS, excerptOf, readingMinutes, type Post } from '../../data/blog';
+import { CATS, blogLang, excerptOf, readingMinutes, type Post } from '../../data/blog';
 interface Props { lang: Lang; post: Post }
 const { lang, post } = Astro.props;
-const LOCALE = { tr: 'tr-TR', en: 'en-GB', de: 'de-DE', ru: 'ru-RU', ja: 'ja-JP' } as Record<string, string>;
+const LOCALE = { tr: 'tr-TR', en: 'en-GB', de: 'de-DE', ru: 'ru-RU', ja: 'ja-JP', fa: 'fa-IR' } as Record<string, string>;
 // "Karakter: …" gibi başlıklı paragraflarda baş kısmı kalın yazılır
 const lead = (s: string) => {
   const m = s.match(/^([^:.!?]{2,30}[:?])\s+(.+)$/s);
@@ -15,17 +15,18 @@ const ld = {
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, datePublished: post.date, image: post.image,
   author: { '@type': 'Person', name: 'Mahmut Burak Aslantaş', url: 'https://baglamagram.com.tr/hakkinda.html' }, inLanguage: lang,
 };
+const yaziDil = blogLang(lang) !== lang ? blogLang(lang) : undefined;
 ---
 <Base title={post.title} description={excerptOf(post, 155)} image={post.image} jsonLd={ld}>
   <article class="page-hero">
     <div class="container narrow head">
       <a class="link-arrow" href={href(lang, 'blog.html')}><Icon name="arrow-left" size={17} />{t(lang, 'blog.back')}</a>
       <span class="meta">{CATS[post.cat][lang]} · {formatDate(lang, post.date)} · {t(lang, 'blog.minutes', { n: readingMinutes(post) })}</span>
-      <h1 class="title-lg">{post.title}</h1>
+      <h1 class="title-lg" lang={yaziDil}>{post.title}</h1>
       <span class="by">Mahmut Burak Aslantaş</span>
     </div>
     <div class="container cover-wrap"><img class="cover" src={post.image} alt="" decoding="async" /></div>
-    <div class="container narrow prose">
+    <div class="container narrow prose" lang={yaziDil}>
       {post.blocks.map((b) => {
         if (b.type === 'h2') return <h2>{b.text}</h2>;
         if (b.type === 'h3') return <h3>{b.text}</h3>;
@@ -94,18 +95,18 @@ const ld = {
   .yorum-form label { display: grid; gap: 6px; font-size: 14px; color: var(--text-2); }
   .yorum-form input, .yorum-form textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-2); color: var(--text); font: inherit; font-size: 16px; resize: vertical; }
   .yorum-form input:focus, .yorum-form textarea:focus { outline: none; border-color: var(--gold-line); }
-  .yorum-form .tuzak { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .yorum-form .tuzak { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .yorum-not { font-size: 13px; color: var(--text-2); }
   .yorum-form button { justify-self: start; }
   .yorum-durum { font-size: 14px; min-height: 1em; }
   .yorum-durum.tamam { color: #7bd88f; }
   .yorum-durum.hata { color: #ff8a80; }
-  .maddeler { margin: 1.2em 0; padding-left: 1.2em; display: grid; gap: 0.8em; }
+  .maddeler { margin: 1.2em 0; padding-inline-start: 1.2em; display: grid; gap: 0.8em; }
   .maddeler li::marker { color: var(--gold); }
   .maddeler strong { color: var(--text); }
   .tablo { margin: 1.6em 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .tablo table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
-  .tablo th, .tablo td { text-align: left; vertical-align: top; padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); }
+  .tablo th, .tablo td { text-align: start; vertical-align: top; padding-block: 14px; padding-inline: 0 14px; border-bottom: 1px solid var(--line); }
   .tablo thead th { color: var(--text-2); font-weight: 500; }
   .tablo tbody th { color: var(--text); font-weight: 600; width: 18%; }
   .tablo td { color: var(--text-2); }

@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { href, LANG_NAMES, LANGS, OG_LOCALE, splitPath, t, type Lang } from '../i18n';
+import { DIR, href, LANG_NAMES, LANGS, OG_LOCALE, splitPath, t, type Lang } from '../i18n';
 
 interface Props {
   title?: string;
@@ -39,7 +39,7 @@ const csp = [
 ].join('; ');
 ---
 <!doctype html>
-<html lang={lang} data-lang={lang}>
+<html lang={lang} dir={DIR[lang]} data-lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -86,7 +86,7 @@ const csp = [
     </div>
 
     <style>
-      .lang-hint { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 16px; border-radius: 999px; background: rgba(22, 22, 25, 0.92); border: 1px solid var(--gold-line); box-shadow: var(--shadow); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-size: 14px; }
+      .lang-hint { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 6px; padding-block: 6px; padding-inline: 16px 6px; border-radius: 999px; background: rgba(22, 22, 25, 0.92); border: 1px solid var(--gold-line); box-shadow: var(--shadow); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-size: 14px; }
       .lang-hint[hidden] { display: none; }
       .lang-hint a { color: var(--gold-2); font-weight: 600; }
       .lang-hint button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.06); color: var(--text-2); cursor: pointer; font-size: 18px; line-height: 1; }
@@ -114,7 +114,7 @@ const csp = [
         const saved = localStorage.getItem('bg_lang');
         const dismissed = sessionStorage.getItem('bg_hint_closed');
         const nav = (navigator.language || 'tr').slice(0, 2);
-        const want = ['tr', 'en', 'de', 'ru', 'ja'].includes(nav) ? nav : 'en';
+        const want = ['tr', 'en', 'de', 'ru', 'ja', 'fa'].includes(nav) ? nav : 'en';
         if (!saved && !dismissed && want !== pageLang) {
           const hint = document.querySelector<HTMLElement>('[data-lang-hint]');
           const link = hint?.querySelector<HTMLElement>(`[data-hint-lang="${want}"]`);

@@ -12,10 +12,13 @@ export type Post = { slug: string; page: string; date: string; cat: 'egitim' | '
 const TR = tr as { slug: string; page: string; date: string; cat: Post['cat']; image: string; title: string; blocks: [Block['type'], string][] }[];
 const T: Record<'en' | 'de' | 'ru', Record<string, { title: string; blocks: string[] }>> = { en, de, ru };
 
+/** Yazının gösterildiği dil (çevirisi olmayan dilde, ör. Japonca ve Farsça, İngilizce); sayfada lang olarak yazılır. */
+export const blogLang = (lang: Lang): Lang => (lang === 'tr' || lang in T ? lang : 'en');
+
 export const CATS: Record<Post['cat'], Record<Lang, string>> = {
-  egitim: { tr: 'Eğitim', en: 'Education', de: 'Unterricht', ru: 'Обучение', ja: 'レッスン' },
-  teknik: { tr: 'Teknik bilgi', en: 'Technical notes', de: 'Technik', ru: 'Техника', ja: '技術メモ' },
-  teknoloji: { tr: 'Teknoloji', en: 'Technology', de: 'Technologie', ru: 'Технологии', ja: 'テクノロジー' },
+  egitim: { tr: 'Eğitim', en: 'Education', de: 'Unterricht', ru: 'Обучение', ja: 'レッスン', fa: 'آموزش' },
+  teknik: { tr: 'Teknik bilgi', en: 'Technical notes', de: 'Technik', ru: 'Техника', ja: '技術メモ', fa: 'نکته‌های فنی' },
+  teknoloji: { tr: 'Teknoloji', en: 'Technology', de: 'Technologie', ru: 'Технологии', ja: 'テクノロジー', fa: 'فناوری' },
 };
 
 export function posts(lang: Lang): Post[] {

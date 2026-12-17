@@ -129,7 +129,7 @@ export function yorumlariBaslat() {
     const eski = dugme.textContent;
     dugme.textContent = tx('sending');
     try {
-      await gonder(slug, ad, metin, ['tr', 'en', 'de', 'ru', 'ja'].includes(dil) ? dil : 'tr');
+      await gonder(slug, ad, metin, ['tr', 'en', 'de', 'ru', 'ja'].includes(dil) ? dil : 'en');
       try { localStorage.setItem(SON_KEY, String(Date.now())); } catch { /* yok say */ }
       form.reset();
       durum.textContent = tx('ok');

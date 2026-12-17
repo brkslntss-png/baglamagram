@@ -4,6 +4,8 @@
 @import '@fontsource/playfair-display/400-italic.css';
 @import '@fontsource/playfair-display/600.css';
 @import '@fontsource/playfair-display/700.css';
+/* Farsça (fa) için Arap harfleri: Vazirmatn (OFL). Yalnız Arap harfi olan sayfada iner (unicode-range). */
+@import '@fontsource-variable/vazirmatn/index.css';
 
 :root {
   color-scheme: dark;
@@ -27,8 +29,8 @@
   --radius: 20px;
   --radius-lg: 28px;
   --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
-  --serif: 'Playfair Display', 'Times New Roman', serif;
-  --sans: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'Playfair Display', 'Vazirmatn Variable', 'Times New Roman', serif;
+  --sans: 'Inter Variable', Inter, 'Vazirmatn Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --max: 1180px;
   --gutter: clamp(16px, 4vw, 40px);
   --header-h: 72px;
@@ -159,7 +161,7 @@ a.card:hover, .card.hover:hover { border-color: var(--gold-line); transform: tra
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--gold); color: #111; padding: 10px 16px; border-radius: 10px; font-weight: 600; }
+.skip { position: absolute; inset-inline-start: 16px; top: -60px; z-index: 100; background: var(--gold); color: #111; padding: 10px 16px; border-radius: 10px; font-weight: 600; }
 .skip:focus { top: 12px; }
 
 /* YouTube önizleme (tıklayınca yüklenir) */
@@ -174,3 +176,16 @@ a.card:hover, .card.hover:hover { border-color: var(--gold-line); transform: tra
 /* Açılamayan dış görsel: kırık simgesi görünmesin */
 img.img-broken { opacity: 0 !important; }
 [data-hide-if-broken][hidden] { display: none !important; }
+
+/* Sağdan sola (Farsça, html dir="rtl"): Arap harflerinde harf aralığı bitişik yazıyı koparır, eğik yazı
+   (italik) yapay çıkar; yön bildiren simgeler aynalanır. Yerleşim mantıksal özelliklerle (inline-start/end) kendiliğinden döner. */
+[dir='rtl'] body { line-height: 1.85; }
+[dir='rtl'] :lang(fa) { letter-spacing: 0 !important; }
+[dir='rtl'] :lang(fa):not(.gold-grad) { font-style: normal !important; }
+[dir='rtl'] .icon-dir svg { transform: scaleX(-1); }
+[dir='rtl'] .link-arrow:hover .icon { transform: translateX(-4px); }
+[dir='rtl'] .select { background-position: 16px 23px, 22px 23px; padding-right: 16px; padding-left: 44px; }
+/* Latin adlar ve sayılar sağdan sola metnin içinde kendi yönünde kalsın */
+[dir='rtl'] .ltr { direction: ltr; unicode-bidi: isolate; }
+/* Çevirisi olmayan içerik (Türkçe şiirler ve yasal metinler, İngilizce blog) lang ile işaretli: soldan sağa okunur */
+[dir='rtl'] body [lang]:not([lang='fa']) { direction: ltr; unicode-bidi: isolate; text-align: left; line-height: 1.65; }

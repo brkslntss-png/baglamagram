@@ -48,16 +48,16 @@ const songs = SONGS.filter((s) => s.listed);
   .search input { flex: 1; border: 0; background: transparent; color: var(--text); font: inherit; outline: none; }
   .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
   .list li { position: relative; }
-  .row { display: flex; align-items: center; gap: 18px; padding: 14px 70px 14px 14px; }
+  .row { display: flex; align-items: center; gap: 18px; padding-block: 14px; padding-inline: 14px 70px; }
   .thumb { width: 72px; height: 92px; border-radius: 12px; overflow: hidden; background: #f4f1ea; flex-shrink: 0; border: 1px solid var(--line); }
   .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
   .info strong { font-size: 22px; font-weight: 600; }
   .info small { color: var(--text-2); font-size: 14px; }
   .chev { color: var(--text-3); }
-  .dl { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--gold-line); color: var(--gold-2); background: var(--gold-soft); }
+  .dl { position: absolute; inset-inline-end: 14px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--gold-line); color: var(--gold-2); background: var(--gold-soft); }
   .dl:hover { background: var(--gold); color: #111; }
-  .row :global(.chev) { margin-right: 6px; }
+  .row :global(.chev) { margin-inline-end: 6px; }
   .empty { text-align: center; padding: 24px; }
 </style>
 <script src="../../scripts/filter.ts"></script>
