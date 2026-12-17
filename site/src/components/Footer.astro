@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { href, t, type Lang } from '../i18n';
 import { SOCIAL, YASAL } from '../data/site';
+import { SATICI } from '../data/legal';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const year = new Date().getFullYear();
@@ -45,10 +46,14 @@ const year = new Date().getFullYear();
       <span>© {year} Mahmut Burak ASLANTAŞ. {t(lang, 'footer.rights')}</span>
       <span class="muted">baglamagram.com.tr</span>
     </div>
+    <!-- Künye (5651 sayılı Kanun ve 6563: içerik ve yer sağlayıcının kimliği ve iletişim bilgisi) -->
+    <p class="kunye">{SATICI.unvan} · {SATICI.adres} · <a href={`mailto:${SATICI.eposta}`}>{SATICI.eposta}</a> · <a href={`tel:+90${SATICI.telefon.replace(/\D/g, '').replace(/^0/, '')}`}>{SATICI.telefon}</a></p>
   </div>
 </footer>
 
 <style>
+  .kunye { margin-top: 14px; font-size: 12px; line-height: 1.6; color: var(--text-2); opacity: 0.8; }
+  .kunye a { color: inherit; }
   .site-footer { border-top: 1px solid var(--line); background: linear-gradient(180deg, var(--bg), #060607); padding: 64px 0 28px; margin-top: 40px; }
   .top { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; padding-bottom: 40px; }
   .about { display: flex; flex-direction: column; gap: 18px; max-width: 420px; }

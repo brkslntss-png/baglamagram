@@ -1,11 +1,20 @@
 ---
 // YouTube videosu: önce yalnızca kapak görseli; tıklanınca (çerezsiz) oynatıcı yüklenir.
+// Kapak kendi sitemizden (public/img/yt/{id}.jpg, derlemede scripts/yt-kapaklar.mjs indirir): sayfa açılınca
+// ziyaretçinin tarayıcısı YouTube'a istek atmaz (17 Aralık 2026, KVKK). Görsel yoksa dış istek atmayan düz kapak.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import Icon from './Icon.astro';
 interface Props { id: string; title?: string; label: string }
 const { id, title = 'YouTube', label } = Astro.props;
+const kapak = existsSync(join(process.cwd(), 'public', 'img', 'yt', `${id}.jpg`)) ? `/img/yt/${id}.jpg` : null;
 ---
 <div class="yt" data-yt={id} data-title={title}>
-  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={title} loading="lazy" decoding="async" width="480" height="360" />
+  {kapak ? (
+    <img src={kapak} alt={title} loading="lazy" decoding="async" width="480" height="360" />
+  ) : (
+    <span class="yt-bos" role="img" aria-label={title}>{title}</span>
+  )}
   <span class="play" aria-hidden="true"><Icon name="play" size={26} /></span>
   <button type="button" aria-label={`${label}: ${title}`}></button>
 </div>

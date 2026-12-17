@@ -1,6 +1,6 @@
 // Yasal metinler: uygulamadaki features/legal/texts.js'in kopyası (mobil depo). Birini değiştirince ötekini de güncelle
 // ve SURUM'u artır. Sitede sipariş alanları "Sipariş sırasında belirtilir" olarak görünür.
-export const SURUM = '2026-12-15.2';
+export const SURUM = '2026-12-17';
 
 export const SATICI = {
   unvan: 'Mahmut Burak Aslantaş (Bağlamagram)',
@@ -54,7 +54,10 @@ Canlı dersler, ders kayıtları, veri saklama, ödeme ve bildirimler üçüncü
 Ödev kayıtları ve videoları, profil fotoğrafı, mesajlar ve Kullanıcının yüklediği diğer içeriklerin hukuki sorumluluğu Kullanıcıya aittir. Kullanıcı, bu içeriklerin eğitim hizmetinin sunulması amacıyla saklanmasına ve hocası tarafından dinlenip değerlendirilmesine izin verir. Ödev kayıtları ve videoları, depolama alanını yönetmek amacıyla yüklendikten 7 gün sonra kendiliğinden silinir; hoca bunları daha önce de silebilir. Yazılı geri bildirimler ve puanlar saklı kalır. Hukuka veya bu Şartlara aykırı içerikler bildirimsiz kaldırılabilir.
 
 11. Fikri Mülkiyet
-Platformdaki yazılım, tasarım, oyunlar, karakterler, görseller, notalar, ders içerikleri, ders kayıtları ve yöntemler Bağlamagram'a veya lisans verenlerine aittir ve 5846 sayılı Fikir ve Sanat Eserleri Kanunu başta olmak üzere ilgili mevzuatla korunur. Kullanıcıya yalnız kişisel eğitimi için, devredilemez ve münhasır olmayan bir kullanım izni verilir. İçeriklerin izinsiz kopyalanması, indirilmesi, ekran görüntüsü veya ekran kaydı alınması, çoğaltılması, satılması, başka platformlarda paylaşılması veya ticari amaçla kullanılması yasaktır. Eğitim amacıyla yer verilen üçüncü kişilere ait eser ve kayıtların hakları sahiplerine aittir; hak sahiplerinin bildirimi üzerine içerik incelenir ve gerekirse kaldırılır.
+Platformdaki yazılım, tasarım, oyunlar, karakterler, görseller, notalar, ders içerikleri, ders kayıtları ve yöntemler Bağlamagram'a veya lisans verenlerine aittir ve 5846 sayılı Fikir ve Sanat Eserleri Kanunu başta olmak üzere ilgili mevzuatla korunur. Kullanıcıya yalnız kişisel eğitimi için, devredilemez ve münhasır olmayan bir kullanım izni verilir. İçeriklerin izinsiz kopyalanması, indirilmesi, ekran görüntüsü veya ekran kaydı alınması, çoğaltılması, satılması, başka platformlarda paylaşılması veya ticari amaçla kullanılması yasaktır. Eğitim amacıyla yer verilen üçüncü kişilere ait eser ve kayıtların hakları sahiplerine aittir.
+Telif ve hukuka aykırı içerik bildirimi: Platformda (kullanıcıların ve hocaların yüklediği notalar, kayıtlar, fotoğraflar, mesajlar, blog yorumları dahil) hakkınızı ihlal ettiğini ya da hukuka aykırı olduğunu düşündüğünüz bir içerik varsa ${SATICI.eposta} adresine "Telif / içerik bildirimi" konusuyla; adınızı ve iletişim bilginizi, hak sahibi olduğunuzu gösteren bilgiyi, içeriğin ne olduğunu ve nerede bulunduğunu (sayfa, ekran, başlık) yazarak bildirebilirsiniz. Bildirim alındıktan sonra içerik en geç 2 iş günü içinde erişime kapatılır, incelenir ve haklı bulunursa kalıcı olarak kaldırılır; içeriği yükleyen kullanıcıya bilgi verilir. Uygulamada sohbetler için "Bildir" seçeneği de kullanılabilir. Kullanıcı, hakkı olmayan içeriği yüklememeyi kabul eder; tekrar eden ihlallerde hesap askıya alınabilir.
+
+Künye ve iletişim (5651 sayılı Kanun): Platformun içerik sağlayıcısı ve kullanıcı içerikleri bakımından yer sağlayıcısı ${SATICI.unvan}; adres: ${adres()}; e-posta: ${SATICI.eposta}; telefon: ${SATICI.telefon}; internet sitesi: ${SATICI.web}.
 
 12. Yasaklı Kullanımlar
 Kullanıcı; Platformun kaynak kodlarını tersine mühendisliğe tabi tutmayacağını, güvenliğini aşmaya veya hizmeti aksatmaya çalışmayacağını, otomatik araçlarla veri toplamayacağını, sıralamaları ve sonuçları hileyle değiştirmeyeceğini, hocalara ve diğer kullanıcılara yönelik hakaret, taciz veya hukuka aykırı davranışlarda bulunmayacağını kabul eder. Mesajlaşma yalnız eğitimle ilgili iletişim için kullanılır; reklam, istenmeyen toplu mesaj, hakaret, taciz veya müstehcenlik içeren mesaj ve fotoğraf gönderilemez. Kullanıcı rahatsız edici bir yazışmayı bildirebilir ve kişiyi engelleyebilir; bu kurallara uymayan kullanıcının mesajlaşması veya hesabı kısıtlanabilir.
@@ -113,7 +116,7 @@ Gold Üyelik: Bir ay süreyle, hocayla canlı ders ve ödevler dışında Platfo
 Silver Üyelik: Bir ay süreyle Platformun içeriklerine Kullanım Şartları'nın 4. maddesindeki sınırlarla erişim.
 Gold ve Silver Üyelik hocayla ders içermez; havale/EFT ile alındığında kendiliğinden yenilenmez (uygulamanın Google Play sürümündeki abonelik, Kullanım Şartları'nın 5. maddesinde anlatıldığı gibi her ay yenilenir).`;
 
-const IFA = `Hizmet elektronik ortamda sunulur; fiziksel teslimat yoktur. Ödeme havale/EFT ile yapıldığında, ödeme Satıcının hesabına geçip doğrulandığında paket veya üyelik Alıcının hesabında açılır (en geç 2 iş günü). Premium pakette ilk ders, ödemenin onaylanmasından sonra Alıcı ile birlikte belirlenen ilk uygun gün ve saatte yapılır.`;
+const IFA = `Hizmet elektronik ortamda sunulur; fiziksel teslimat yoktur. Google Play aboneliğinde üyelik, Google Play ödemeyi (ücretsiz denemede deneme başlangıcını) onayladığı anda açılır. Ödeme havale/EFT ile yapıldığında, ödeme Satıcının hesabına geçip doğrulandığında paket veya üyelik Alıcının hesabında açılır (en geç 2 iş günü). Premium pakette ilk ders, ödemenin onaylanmasından sonra Alıcı ile birlikte belirlenen ilk uygun gün ve saatte yapılır.`;
 
 const CAYMA = `Alıcı, ödeme tarihinden itibaren 14 (on dört) gün içinde, herhangi bir gerekçe göstermeden ve cezai şart ödemeden sözleşmeden cayabilir. Cayma bildirimi bu süre içinde ${SATICI.eposta} adresine e-posta ile veya ${SATICI.telefon} numarasına WhatsApp üzerinden yazılı olarak yapılır.
 Cayma hakkının kullanılamayacağı hâller (Mesafeli Sözleşmeler Yönetmeliği md. 15):
@@ -142,7 +145,8 @@ ${HIZMET_NITELIK}
 
 4. Fiyat ve ödeme
 ${hizmetBlok(siparis)}
-Fiyatlar vergiler dahildir ve her paket için tek fiyattır. Ödeme banka havalesi/EFT ile yapılır. Ek ücret, kargo veya teslimat bedeli yoktur.
+Fiyatlar vergiler dahildir ve her paket için tek fiyattır. Ödeme banka havalesi/EFT ile yapılır; uygulamanın Google Play sürümünde Gold ve Silver Üyelik Google Play üzerinden, Alıcının Google Play hesabına tanımlı ödeme yöntemiyle alınır (Satıcı kart bilgilerini görmez). Ek ücret, kargo veya teslimat bedeli yoktur.
+Google Play aboneliği: Abonelik aylıktır ve iptal edilmedikçe her ay aynı gün, o günkü abonelik fiyatıyla kendiliğinden yenilenir. Ücretsiz deneme sunulduysa deneme süresince ücret alınmaz; deneme bitmeden iptal edilmezse deneme bittiği gün ilk aylık ücret alınır. Alıcı aboneliğini dilediği zaman Google Play → Profil → Ödemeler ve abonelikler → Abonelikler bölümünden iptal edebilir; iptal edilen abonelik ödemesi yapılmış dönemin sonuna kadar açık kalır.
 
 5. İfa (hizmetin sunulması)
 ${IFA}
@@ -174,6 +178,8 @@ Bu sözleşmenin konusu, Alıcının Satıcıya ait Bağlamagram Platformu (mobi
 
 Madde 3 · Hizmet, bedel ve ödeme
 ${hizmetBlok(siparis)}
+Fiyatlar vergiler dahildir ve her paket için tek fiyattır. Ödeme banka havalesi/EFT ile yapılır; uygulamanın Google Play sürümünde Gold ve Silver Üyelik Google Play üzerinden, Alıcının Google Play hesabına tanımlı ödeme yöntemiyle alınır (Satıcı kart bilgilerini görmez). Ek ücret, kargo veya teslimat bedeli yoktur.
+Google Play aboneliği: Abonelik aylıktır ve iptal edilmedikçe her ay aynı gün, o günkü abonelik fiyatıyla kendiliğinden yenilenir. Ücretsiz deneme sunulduysa deneme süresince ücret alınmaz; deneme bitmeden iptal edilmezse deneme bittiği gün ilk aylık ücret alınır. Alıcı aboneliğini dilediği zaman Google Play → Profil → Ödemeler ve abonelikler → Abonelikler bölümünden iptal edebilir; iptal edilen abonelik ödemesi yapılmış dönemin sonuna kadar açık kalır.
 Hizmetin nitelikleri:
 ${HIZMET_NITELIK}
 
@@ -240,10 +246,13 @@ Kişisel veriler; mobil uygulama, web portalı, internet sitesindeki formlar, ca
 Kişisel veriler, hizmetin sunulması için aşağıdaki hizmet sağlayıcılarla ve yetkili kamu kurum ve kuruluşlarıyla, KVKK'nın 8. ve 9. maddelerine uygun olarak paylaşılabilir:
 - Google LLC (ABD) ve bağlı şirketleri: barındırma, veritabanı, dosya saklama, kimlik doğrulama, bildirimler ve sunucu işlevleri (Firebase, Google Cloud); doğrulama kodu e-postaları (Gmail); canlı ders kayıtlarının saklandığı Google Drive; uygulama ve cihaz bütünlüğünün doğrulanması (Play Integrity, reCAPTCHA); yapay zekâ hocanın cevapları (Gemini).
 - Vercel Inc. (ABD): yapay zekâ hocaya sorulan soruların Google'a iletildiği sunucu.
+- Upstash Inc. (ABD): yapay zekâ hocanın kullanım sınırının tutulması (yalnız kullanıcı kimliği ve sayaç).
+- Formspree Inc. (ABD): deneme dersi başvuru formunun e-postayla iletilmesi (ad, e-posta, telefon, yaş, mesaj).
 - 650 Industries Inc. (Expo, ABD): mobil uygulama bildirimlerinin iletilmesi.
 - Whereby AS (Norveç): canlı ders görüntülü görüşmesi.
 - Shopier (Türkiye): 14 Aralık 2026'ya kadar yapılmış kartlı ödemelerin kayıtları.
-- GitHub Inc. (ABD): internet sitesinin ve web portalının yayınlanması.
+- GitHub Inc. (ABD): internet sitesinin ve web portalının yayınlanması ile oyun seslerinin sunulması (bu isteklerde IP adresi GitHub'a ulaşır).
+- YouTube (Google, ABD): sitedeki ve uygulamadaki videolar yalnız oynatma düğmesine basıldığında YouTube'dan yüklenir.
 
 Bu sağlayıcıların sunucuları yurt dışında bulunabildiğinden, kişisel veriler KVKK'nın 9. maddesinde öngörülen usul ve şartlara uygun olarak yurt dışına aktarılabilir. BurakAI Hoca'ya ve mesajlara kimlik numarası, sağlık bilgisi gibi özel nitelikli veriler yazmamanızı rica ederiz.
 
@@ -301,7 +310,7 @@ Platformu sunabilmek için yalnız aşağıdaki bilgileri topluyoruz:
 • Yapay zekâ hoca (BurakAI): yalnız 18 yaşını doldurmuş kullanıcılara açıktır (velisi bağlı öğrencilere kapalıdır). Yazdığın sorular ve isteğe bağlı gönderdiğin görseller, cevap üretilmesi için Vercel'deki sunucumuz üzerinden Google'ın Gemini API hizmetine iletilir. Bağlamagram bunları saklamaz. Gemini API'nin ücretsiz katmanını kullandığımız için Google, Gemini API koşulları gereği bu içerikleri kendi ürünlerini geliştirmek amacıyla kullanabilir ve inceleme ekipleri okuyabilir. Bu yüzden BurakAI'ye adını, kimlik numaranı, şifreni, kart bilgini ya da başka kişisel bilgini yazma. Kötüye kullanımı önlemek için kaç soru sorduğun, hesap kimliğinle en çok 10 dakika sayılır (Upstash); sorunun kendisi oraya gitmez.
 • Ödeme bilgileri: üyeliğin ve paketin, havale/EFT ile yaptığın ödemede uygulamadan gönderdiğin "Ödeme yaptım" bildirimi (paket, tutar, tarih). Dekont istemiyoruz. Google Play aboneliğinde ödemeyi Google alır; bize yalnız aboneliğin türü, durumu, bitiş tarihi ve aboneliği hesabına bağlayan satın alma kodu gelir, kart bilgin hiçbir zaman ulaşmaz. 14 Aralık 2026'dan önce Shopier ile kartla yapılmış ödemelerin kayıtları yalnız yasal süre boyunca tutulur.
 • Cihaz ve güvenlik bilgileri: cihaz modeli, işletim sistemi, uygulama sürümü, dil ve görünüm tercihin, bildirim anahtarı, uygulamanın son açıldığı zaman, otomatik hata kayıtları, iki adımlı doğrulama bilgileri (doğrulayıcı uygulama anahtarı, e-posta kodları) ve uygulamanın gerçek olduğunu doğrulayan Google Play Integrity / reCAPTCHA sonucu.
-• İnternet sitesi ve web portalı: çerez kullanmıyoruz, reklam ya da kullanıcı izleme yapmıyoruz. Oturumunu ve tercihlerini korumak için yalnız tarayıcının yerel depolama alanı (localStorage) kullanılır. Site GitHub Pages'te barınır; GitHub teknik işletim ve güvenlik için erişim kayıtları (IP adresi, zaman gibi) tutabilir.
+• İnternet sitesi ve web portalı: reklam, analitik ya da kullanıcı izleme aracı kullanmıyoruz ve kendimiz çerez yerleştirmiyoruz. Oturumunu ve tercihlerini korumak için tarayıcının yerel depolama alanı (localStorage) kullanılır. Web portalında sahte ve otomatik istekleri ayırmak için Google reCAPTCHA çalışır; reCAPTCHA bu iş için Google alan adında güvenlik çerezi kullanabilir ve tarayıcı bilgilerini Google'a gönderir. Videolar yalnız oynatmaya bastığında YouTube'dan (çerezsiz oynatıcıyla) yüklenir. Site GitHub Pages'te barınır; GitHub teknik işletim ve güvenlik için erişim kayıtları (IP adresi, zaman gibi) tutabilir; bizim sunucularımız IP adresini ayrıca kaydetmez.
 
 Reklam kimliği toplamıyoruz, konumunu almıyoruz, rehberine erişmiyoruz ve bilgilerini reklam ya da pazarlama amacıyla kimseye satmıyoruz.
 
@@ -340,7 +349,8 @@ Platformu çalıştırmak için şu hizmet sağlayıcıları kullanıyoruz:
 • Expo / 650 Industries (uygulama bildirimleri). ABD.
 • Formspree (deneme dersi başvuru formunun e-postayla iletilmesi). ABD.
 • Whereby (canlı ders görüşmesi). Norveç.
-• GitHub (internet sitesi ve web portalı). ABD.
+• GitHub (internet sitesi, web portalı ve oyun sesleri). ABD.
+• YouTube (videolar, yalnız oynatınca). ABD.
 • Shopier (yalnız 14 Aralık 2026 öncesi kartlı ödeme kayıtları). Türkiye.
 Bu sağlayıcılar bilgilerini yalnız bizim adımıza ve ilgili hizmeti sunmak için işler. Yurt dışındaki sağlayıcılara aktarım KVKK'nın 9. maddesinde öngörülen yollarla (uygun güvenceler, standart sözleşmeler ya da kanundaki istisnai hâller) yapılır; ayrıntılar KVKK Aydınlatma Metni'ndedir. Bilgilerin bunların dışında yalnız kanunen zorunlu olduğunda ve usulüne uygun talep üzerine yetkili kamu kurumlarıyla paylaşılır.
 
