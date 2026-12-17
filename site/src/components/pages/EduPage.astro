@@ -697,7 +697,27 @@ const masaustu = [
 
   // Başvuruyu Firestore'a (basvurular, kaynak: site) yazar; kurallar girişsiz eklemeye izin verir, tarih sunucu saati.
   const LEVEL: Record<string, string> = { sifir: 'Hiç bilmiyorum', temel: 'Başlangıç', ileri: 'İleri' };
+  // Faz 2 B2 (18 Aralık 2026): önce sunucu işlevi (formGonder: IP başına günlük sınır); işleve ulaşılamazsa eski yol.
+  const FORM_FN = 'https://us-central1-baglamagram-portal.cloudfunctions.net/formGonder';
+  async function formGonder(veri: Record<string, string>) {
+    const r = await fetch(FORM_FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: veri }) });
+    if (r.status === 429) throw new Error('sinir');
+    if (!r.ok) throw new Error(String(r.status));
+  }
   async function saveToApp(d: FormData) {
+    try {
+      await formGonder({
+        tur: 'basvuru', kaynak: 'site', ad_soyad: String(d.get('ad_soyad') || ''), telefon: String(d.get('telefon') || ''),
+        yas: String(d.get('yas') || ''), meslek: String(d.get('meslek') || ''), seviye: String(d.get('seviye') || ''),
+        mesaj: String(d.get('mesaj') || ''),
+      });
+      return;
+    } catch (e) {
+      if ((e as Error).message === 'sinir') return;
+    }
+    return saveToAppEski(d);
+  }
+  async function saveToAppEski(d: FormData) {
     const str = (k: string, n: number) => ({ stringValue: String(d.get(k) || '').trim().slice(0, n) });
     const fields = {
       ad_soyad: str('ad_soyad', 80), telefon: str('telefon', 30), yas: str('yas', 3), meslek: str('meslek', 80),
