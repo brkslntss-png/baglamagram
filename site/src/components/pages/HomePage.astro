@@ -156,7 +156,7 @@ const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang
       <p class="qd-text serif" data-qd-text data-qa={qa} data-qb={qb}>{qa}{q.text[lang]}{qb}</p>
       <p class="qd-author" data-qd-author>{q.author?.[lang] || ''}</p>
     </div>
-    <script type="application/json" data-qd-list set:html={JSON.stringify(quotesForClient)} />
+    <script type="application/json" data-qd-list set:html={JSON.stringify(quotesForClient).replace(/</g, '\\u003c')} />
   </section>
 
   <!-- Videolar -->

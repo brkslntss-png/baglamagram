@@ -158,6 +158,10 @@ function corsHeaders(origin) {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
+    'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+    'X-Frame-Options': 'DENY',
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+    'Referrer-Policy': 'no-referrer',
   };
 }
 
@@ -240,6 +244,13 @@ export default async function handler(req) {
     return json({ error: 'İzin verilmeyen kaynak.' }, 403, headers);
   }
 
+  // Güvenlik Faz 4: gövde boyutu okunmadan sınırlanır (görsel + mesaj + pay); JSON dışı istek reddedilir
+  const boy = Number(req.headers.get('content-length') || 0);
+  if (boy > MAX_IMAGE + MAX_MESSAGE * 4 + 8192) return json({ error: 'İstek çok büyük.' }, 413, headers);
+  if (!/^application\/json\b/i.test(req.headers.get('content-type') || 'application/json')) {
+    return json({ error: 'Geçersiz istek.' }, 415, headers);
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return json({ error: 'Sunucu ayarı eksik.' }, 500, headers);
 
@@ -272,6 +283,7 @@ export default async function handler(req) {
 
   let body;
   try { body = await req.json(); } catch (_) { return json({ error: 'Geçersiz istek.' }, 400, headers); }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'Geçersiz istek.' }, 400, headers);
   const message = String(body?.message || body?.question || '').slice(0, MAX_MESSAGE).trim();
   const image = typeof body?.image === 'string' ? body.image : '';
   const lang = LANG_NAMES[body?.lang] ? body.lang : 'tr';
