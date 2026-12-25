@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { KISI_KISA } from '../../data/kisi';
 import Icon from '../Icon.astro';
 import { formatDate, href, t, type Lang } from '../../i18n';
 import { CATS, blogLang, excerptOf, readingMinutes, type Post } from '../../data/blog';
@@ -13,7 +14,7 @@ const lead = (s: string) => {
 };
 const ld = {
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, datePublished: post.date, image: post.image,
-  author: { '@type': 'Person', name: 'Mahmut Burak Aslantaş', url: 'https://baglamagram.com.tr/hakkinda.html' }, inLanguage: lang,
+  author: KISI_KISA, inLanguage: lang,
 };
 const yaziDil = blogLang(lang) !== lang ? blogLang(lang) : undefined;
 ---

@@ -1,4 +1,5 @@
 ---
+import { kisi, siteBilgisi } from '../../data/kisi';
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import YouTube from '../YouTube.astro';
@@ -34,18 +35,7 @@ const [qa, qb] = lang === 'fa' ? ['«', '»'] : ['“', '”'];
 const yaziDil = blogLang(lang) !== lang ? blogLang(lang) : undefined;
 // Online dersin artıları (sayaç şeridinin sağı)
 const WHY = [['house', 1], ['globe', 2], ['calendar-clock', 3]] as const;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Mahmut Burak Aslantaş',
-  alternateName: 'Mahmut Burak',
-  url: 'https://baglamagram.com.tr',
-  image: `https://baglamagram.com.tr${IMG.portrait.full}`,
-  jobTitle: lang === 'tr' ? 'Müzisyen, müzik öğretmeni' : 'Musician, music teacher',
-  knowsAbout: ['Bağlama', 'Türkü', 'Türk Halk Müziği', 'Saz', 'Müzik Eğitimi'],
-  birthDate: '2002-02-08',
-  sameAs: ['https://www.wikidata.org/wiki/Q142954963', 'https://www.instagram.com/baglamagram', 'https://open.spotify.com/intl-tr/artist/5rXy7D9yXqn3kOvLYXDxft', 'https://www.youtube.com/@baglamagram'],
-};
+const jsonLd = { '@context': 'https://schema.org', '@graph': [siteBilgisi, kisi(lang)] };
 const quotesForClient = QUOTES.map((x) => ({ t: x.text[lang], a: x.author?.[lang] || '' }));
 ---
 <Base jsonLd={jsonLd}>
