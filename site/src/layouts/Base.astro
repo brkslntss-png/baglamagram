@@ -6,19 +6,21 @@ import { DIR, href, LANG_NAMES, LANGS, OG_LOCALE, splitPath, t, type Lang } from
 
 interface Props {
   title?: string;
+  /** Sonuna site adı eklenmeyen tam başlık */
+  fullTitle?: string;
   description?: string;
   image?: string;
   /** Sayfa yalnızca Türkçe mi (ör. tek dilli içerik) — yine de diğer dillerde arayüz çevrilir */
   noindex?: boolean;
   jsonLd?: object;
 }
-const { title, description, image, noindex = false, jsonLd } = Astro.props;
+const { title, fullTitle: tamBaslik, description, image, noindex = false, jsonLd } = Astro.props;
 const split = splitPath(Astro.url.pathname) as { lang: Lang; page: string };
 const lang = split.lang;
 const page = split.page.startsWith('404') ? '' : split.page; // 404 sayfası diğer dillerin ana sayfasına bağlanır
 const site = 'https://baglamagram.com.tr';
 const canonical = new URL(href(lang, page), site).toString();
-const fullTitle = title ? `${title} | Mahmut Burak ASLANTAŞ` : `Mahmut Burak ASLANTAŞ — ${t(lang, 'site.tagline')}`;
+const fullTitle = tamBaslik ? tamBaslik : title ? `${title} | Mahmut Burak ASLANTAŞ` : `Mahmut Burak ASLANTAŞ — ${t(lang, 'site.tagline')}`;
 const desc = description || t(lang, 'site.description');
 // WhatsApp önizlemeyi önbellekte tutar: görsel değişince dosya adı değiştirilir (adreste ?v= kullanılmaz).
 const ogImage = image || `${site}/img/og-paylasim.jpg`;

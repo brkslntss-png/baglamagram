@@ -3,14 +3,21 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import { href, t, type Lang } from '../../i18n';
 import { ABOUT, ageOn, ageText, BIRTH } from '../../data/about';
+import { kisi, KISI_AD } from '../../data/kisi';
 import { IMG, SOCIAL } from '../../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const a = ABOUT[lang];
+// Google'da adıyla bulunsun: sayfa başlığında ve ana başlıkta ad var (Burak, 25 Aralık 2026)
+const baslik = lang === 'tr' ? `${KISI_AD} kimdir? Bağlama sanatçısı ve müzik öğretmeni` : `${KISI_AD} — ${t(lang, 'site.tagline')}`;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ProfilePage', inLanguage: lang,
+  url: `https://baglamagram.com.tr${href(lang, 'hakkinda.html')}`, name: baslik, mainEntity: kisi(lang),
+};
 const age = ageText(lang, ageOn());
 const withAge = (s: string) => s.replace('{age}', `<span data-age data-birth="${BIRTH}" data-lang="${lang}">${age}</span>`);
 ---
-<Base title={a.title} description={a.p[0].replace('{age}', age).slice(0, 155)} image={`https://baglamagram.com.tr${IMG.baglama.full}`}>
+<Base fullTitle={baslik} jsonLd={jsonLd} description={a.p[0].replace('{age}', age).slice(0, 155)} image={`https://baglamagram.com.tr${IMG.baglama.full}`}>
   <section class="page-hero">
     <div class="container about">
       <div class="photo reveal">
@@ -20,7 +27,10 @@ const withAge = (s: string) => s.replace('{age}', `<span data-age data-birth="${
         </div>
       </div>
       <div class="text">
-        <h1 class="title-xl">{a.title}</h1>
+        <div>
+          <p class="ust">{a.title}</p>
+          <h1 class="title-xl">{KISI_AD}</h1>
+        </div>
         {a.p.map((p) => <p class="lead" set:html={withAge(p)} />)}
 
         <h2 class="title-md sub">{a.timelineTitle}</h2>
@@ -56,6 +66,7 @@ const withAge = (s: string) => s.replace('{age}', `<span data-age data-birth="${
   .social a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); font-size: 14px; }
   .social a:hover { color: var(--gold-2); border-color: var(--gold-line); }
   .text { display: flex; flex-direction: column; gap: 20px; }
+  .ust { color: var(--gold-2); font-size: 15px; margin-bottom: 6px; }
   .text .lead { color: var(--text-2); }
   .sub { margin-top: 20px; }
   .timeline { list-style: none; margin: 0; padding: 0; border-inline-start: 1px solid var(--gold-line); display: flex; flex-direction: column; gap: 14px; }
