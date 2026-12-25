@@ -1,0 +1,1532 @@
+// Türkçe → [İngilizce, Almanca, Rusça]. Japonca ve Farsça arayüzde İngilizce görünür. Elle düzenlenebilir.
+const S={
+"Yüz": [
+"Face",
+"Gesicht",
+"Лицо"
+],
+"Göz": [
+"Eyes",
+"Augen",
+"Глаза"
+],
+"Burun ve ağız": [
+"Nose and mouth",
+"Nase und Mund",
+"Нос и рот"
+],
+"Makyaj": [
+"Makeup",
+"Make-up",
+"Макияж"
+],
+"Saç": [
+"Hair",
+"Haare",
+"Волосы"
+],
+"Bıyık ve sakal": [
+"Facial hair",
+"Bart",
+"Усы и борода"
+],
+"Başlık": [
+"Headwear",
+"Kopfbedeckung",
+"Головной убор"
+],
+"Üst": [
+"Top",
+"Oberteil",
+"Верх"
+],
+"Forma": [
+"Jersey",
+"Trikot",
+"Форма"
+],
+"Marka": [
+"Brand",
+"Marke",
+"Бренд"
+],
+"Alt": [
+"Bottoms",
+"Unterteil",
+"Низ"
+],
+"Ayakkabı": [
+"Shoes",
+"Schuhe",
+"Обувь"
+],
+"Gözlük": [
+"Glasses",
+"Brille",
+"Очки"
+],
+"Kol saati": [
+"Watch",
+"Armbanduhr",
+"Часы"
+],
+"Takı": [
+"Jewellery",
+"Schmuck",
+"Украшения"
+],
+"Aksesuar": [
+"Accessories",
+"Accessoires",
+"Аксессуары"
+],
+"Duruş": [
+"Pose",
+"Pose",
+"Поза"
+],
+"Arka plan": [
+"Background",
+"Hintergrund",
+"Фон"
+],
+"Yüz tipi": [
+"Face shape",
+"Gesichtsform",
+"Форма лица"
+],
+"Ten rengi": [
+"Skin tone",
+"Hautton",
+"Тон кожи"
+],
+"Yüz genişliği": [
+"Face width",
+"Gesichtsbreite",
+"Ширина лица"
+],
+"Cilt": [
+"Skin",
+"Haut",
+"Кожа"
+],
+"Göz boyu": [
+"Eye size",
+"Augengröße",
+"Размер глаз"
+],
+"Göz şekli": [
+"Eye shape",
+"Augenform",
+"Форма глаз"
+],
+"Göz rengi": [
+"Eye colour",
+"Augenfarbe",
+"Цвет глаз"
+],
+"Kaş": [
+"Eyebrows",
+"Augenbrauen",
+"Брови"
+],
+"Kirpik": [
+"Lashes",
+"Wimpern",
+"Ресницы"
+],
+"Burun": [
+"Nose",
+"Nase",
+"Нос"
+],
+"Burun boyu": [
+"Nose size",
+"Nasengröße",
+"Размер носа"
+],
+"İfade": [
+"Expression",
+"Ausdruck",
+"Выражение"
+],
+"Dudak": [
+"Lips",
+"Lippen",
+"Губы"
+],
+"Ruj": [
+"Lipstick",
+"Lippenstift",
+"Помада"
+],
+"Ruj bitişi": [
+"Lipstick finish",
+"Lippenstift-Finish",
+"Вид помады"
+],
+"Göz farı": [
+"Eyeshadow",
+"Lidschatten",
+"Тени"
+],
+"Göz kalemi": [
+"Eyeliner",
+"Eyeliner",
+"Подводка"
+],
+"Allık": [
+"Blush",
+"Rouge",
+"Румяна"
+],
+"Saç modeli": [
+"Hairstyle",
+"Frisur",
+"Причёска"
+],
+"Saç rengi": [
+"Hair colour",
+"Haarfarbe",
+"Цвет волос"
+],
+"Röfle": [
+"Highlights",
+"Strähnchen",
+"Мелирование"
+],
+"Bıyık": [
+"Moustache",
+"Schnurrbart",
+"Усы"
+],
+"Sakal": [
+"Beard",
+"Bart",
+"Борода"
+],
+"Rengi": [
+"Colour",
+"Farbe",
+"Цвет"
+],
+"Örtü deseni": [
+"Scarf pattern",
+"Tuchmuster",
+"Узор платка"
+],
+"Günlük": [
+"Casual",
+"Freizeit",
+"Повседневное"
+],
+"Klasik giyim": [
+"Formal wear",
+"Elegante Kleidung",
+"Классика"
+],
+"Elbise": [
+"Dress",
+"Kleid",
+"Платье"
+],
+"Ana renk": [
+"Main colour",
+"Hauptfarbe",
+"Основной цвет"
+],
+"İkinci renk": [
+"Second colour",
+"Zweitfarbe",
+"Второй цвет"
+],
+"Desen": [
+"Pattern",
+"Muster",
+"Узор"
+],
+"Göğüs baskısı": [
+"Chest print",
+"Brustdruck",
+"Принт на груди"
+],
+"Renkler": [
+"Colours",
+"Farben",
+"Цвета"
+],
+"Arma": [
+"Crest",
+"Wappen",
+"Эмблема"
+],
+"Numara": [
+"Number",
+"Nummer",
+"Номер"
+],
+"Sırtta yazan ad": [
+"Name on the back",
+"Name auf dem Rücken",
+"Имя на спине"
+],
+"Logo": [
+"Logo",
+"Logo",
+"Логотип"
+],
+"Kıyafet": [
+"Clothing",
+"Kleidung",
+"Одежда"
+],
+"Çorap": [
+"Socks",
+"Socken",
+"Носки"
+],
+"Çorap rengi": [
+"Sock colour",
+"Sockenfarbe",
+"Цвет носков"
+],
+"Çerçeve rengi": [
+"Frame colour",
+"Rahmenfarbe",
+"Цвет оправы"
+],
+"Güneş camı": [
+"Tinted lenses",
+"Getönte Gläser",
+"Тёмные линзы"
+],
+"Küpe": [
+"Earrings",
+"Ohrringe",
+"Серьги"
+],
+"Kolye": [
+"Necklace",
+"Halskette",
+"Колье"
+],
+"Bileklik": [
+"Bracelet",
+"Armband",
+"Браслет"
+],
+"Hızma": [
+"Nose stud",
+"Nasenstecker",
+"Пирсинг носа"
+],
+"Takı rengi": [
+"Jewellery colour",
+"Schmuckfarbe",
+"Цвет украшений"
+],
+"Kulaklık": [
+"Headphones",
+"Kopfhörer",
+"Наушники"
+],
+"Boyun": [
+"Neckwear",
+"Halsschmuck",
+"На шею"
+],
+"Çanta": [
+"Bag",
+"Tasche",
+"Сумка"
+],
+"Kulaklık rengi": [
+"Headphone colour",
+"Kopfhörerfarbe",
+"Цвет наушников"
+],
+"Boyun rengi": [
+"Neckwear colour",
+"Farbe am Hals",
+"Цвет аксессуара на шее"
+],
+"Çanta rengi": [
+"Bag colour",
+"Taschenfarbe",
+"Цвет сумки"
+],
+"Bağlamanın rengi": [
+"Bağlama colour",
+"Farbe der Bağlama",
+"Цвет баглама"
+],
+"Beden": [
+"Build",
+"Statur",
+"Телосложение"
+],
+"Boy": [
+"Height",
+"Größe",
+"Рост"
+],
+"Sahne": [
+"Scene",
+"Szene",
+"Сцена"
+],
+"Renk": [
+"Colour",
+"Farbe",
+"Цвет"
+],
+"Notalar": [
+"Notes",
+"Noten",
+"Ноты"
+],
+"Oval": [
+"Oval",
+"Oval",
+"Овал"
+],
+"Yuvarlak": [
+"Round",
+"Rund",
+"Круглые"
+],
+"Kare": [
+"Square",
+"Eckig",
+"Квадрат"
+],
+"Elmas": [
+"Diamond",
+"Raute",
+"Ромб"
+],
+"Kalp": [
+"Heart",
+"Herz",
+"Сердце"
+],
+"Uzun": [
+"Long",
+"Lang",
+"Длинные"
+],
+"Armut": [
+"Pear",
+"Birne",
+"Груша"
+],
+"Düz": [
+"Plain",
+"Schlicht",
+"Гладкий"
+],
+"Çilli": [
+"Freckles",
+"Sommersprossen",
+"Веснушки"
+],
+"Benli": [
+"Beauty spot",
+"Leberfleck",
+"Родинка"
+],
+"Gerçekçi": [
+"Realistic",
+"Realistisch",
+"Реалистичный"
+],
+"Büyük": [
+"Large",
+"Groß",
+"Большой"
+],
+"Badem": [
+"Almond",
+"Mandelform",
+"Миндаль"
+],
+"Çekik": [
+"Upturned",
+"Schräg",
+"Раскосые"
+],
+"Düşük": [
+"Downturned",
+"Hängend",
+"Опущенные"
+],
+"İnce": [
+"Thin",
+"Dünn",
+"Тонкие"
+],
+"Doğal": [
+"Natural",
+"Natürlich",
+"Естественный"
+],
+"Kalın": [
+"Thick",
+"Dick",
+"Густые"
+],
+"Kavisli": [
+"Arched",
+"Geschwungen",
+"Изогнутые"
+],
+"Çatık": [
+"Frowning",
+"Streng",
+"Нахмуренные"
+],
+"Sade": [
+"Simple",
+"Schlicht",
+"Простые"
+],
+"Gür": [
+"Full",
+"Voll",
+"Густые"
+],
+"Kemerli": [
+"Hooked",
+"Gebogen",
+"С горбинкой"
+],
+"Kalkık": [
+"Upturned",
+"Stupsnase",
+"Вздёрнутый"
+],
+"Geniş": [
+"Wide",
+"Breit",
+"Широкий"
+],
+"Gülen": [
+"Smiling",
+"Lächelnd",
+"Улыбка"
+],
+"Kahkaha": [
+"Laughing",
+"Lachend",
+"Смех"
+],
+"Tebessüm": [
+"Slight smile",
+"Sanftes Lächeln",
+"Лёгкая улыбка"
+],
+"Sakin": [
+"Calm",
+"Ruhig",
+"Спокойное"
+],
+"Şaşkın": [
+"Surprised",
+"Überrascht",
+"Удивление"
+],
+"Orta": [
+"Medium",
+"Mittel",
+"Средние"
+],
+"Dolgun": [
+"Full",
+"Voll",
+"Пышные"
+],
+"Mat": [
+"Matte",
+"Matt",
+"Матовая"
+],
+"Parlak": [
+"Glossy",
+"Glänzend",
+"Глянцевая"
+],
+"Yok": [
+"None",
+"Keine",
+"Нет"
+],
+"Kedi gözü": [
+"Cat eye",
+"Katzenauge",
+"Кошачий глаз"
+],
+"Saçsız": [
+"Bald",
+"Glatze",
+"Без волос"
+],
+"Üç numara": [
+"Buzz cut",
+"Buzz Cut",
+"Под машинку"
+],
+"Kısa fade": [
+"Short fade",
+"Kurzer Fade",
+"Короткий фейд"
+],
+"Yanlar kısa": [
+"Undercut",
+"Undercut",
+"Андеркат"
+],
+"Kıvırcık fade": [
+"Curly fade",
+"Locken-Fade",
+"Кудрявый фейд"
+],
+"Pompadur": [
+"Pompadour",
+"Pompadour",
+"Помпадур"
+],
+"Dik": [
+"Spiky",
+"Stachelig",
+"Ёжик"
+],
+"Ortadan ayrık": [
+"Middle part",
+"Mittelscheitel",
+"Прямой пробор"
+],
+"Mohikan": [
+"Mohawk",
+"Irokese",
+"Ирокез"
+],
+"Topuz": [
+"Bun",
+"Dutt",
+"Пучок"
+],
+"Ense uzun": [
+"Mullet",
+"Vokuhila",
+"Маллет"
+],
+"Alnı açık": [
+"Receding",
+"Hohe Stirn",
+"Высокий лоб"
+],
+"Kısa": [
+"Short",
+"Kurz",
+"Короткие"
+],
+"Öne taralı": [
+"Crop",
+"Crop",
+"Чёлка вперёд"
+],
+"Dağınık": [
+"Messy",
+"Zerzaust",
+"Растрёпанные"
+],
+"Yana taralı": [
+"Side part",
+"Seitenscheitel",
+"Боковой пробор"
+],
+"Kabarık": [
+"Quiff",
+"Tolle",
+"Объёмный верх"
+],
+"Geriye taralı": [
+"Slicked back",
+"Zurückgekämmt",
+"Зачёс назад"
+],
+"Tepesi açık": [
+"Balding",
+"Halbglatze",
+"Лысина"
+],
+"Kısa kıvırcık": [
+"Short curls",
+"Kurze Locken",
+"Короткие кудри"
+],
+"Kıvırcık": [
+"Curly",
+"Lockig",
+"Кудри"
+],
+"Afro": [
+"Afro",
+"Afro",
+"Афро"
+],
+"Orta boy": [
+"Medium length",
+"Mittellang",
+"Средней длины"
+],
+"Rasta": [
+"Dreadlocks",
+"Dreadlocks",
+"Дреды"
+],
+"Yarım topuz": [
+"Half bun",
+"Halber Dutt",
+"Полупучок"
+],
+"Küt": [
+"Bob",
+"Bob",
+"Каре"
+],
+"Küt kâhküllü": [
+"Bob with fringe",
+"Bob mit Pony",
+"Каре с чёлкой"
+],
+"Omuz boyu": [
+"Shoulder length",
+"Schulterlang",
+"До плеч"
+],
+"Uzun düz": [
+"Long straight",
+"Lang und glatt",
+"Длинные прямые"
+],
+"Dalgalı": [
+"Wavy",
+"Gewellt",
+"Волнистые"
+],
+"Uzun kâhküllü": [
+"Long with fringe",
+"Lang mit Pony",
+"Длинные с чёлкой"
+],
+"Uzun kıvırcık": [
+"Long curls",
+"Lange Locken",
+"Длинные кудри"
+],
+"At kuyruğu": [
+"Ponytail",
+"Pferdeschwanz",
+"Хвост"
+],
+"İki topuz": [
+"Two buns",
+"Zwei Dutts",
+"Два пучка"
+],
+"İki örgü": [
+"Two braids",
+"Zwei Zöpfe",
+"Две косы"
+],
+"Tek örgü": [
+"One braid",
+"Ein Zopf",
+"Одна коса"
+],
+"Hilal": [
+"Crescent",
+"Halbmond",
+"Полумесяц"
+],
+"At nalı": [
+"Horseshoe",
+"Hufeisen",
+"Подкова"
+],
+"Pala": [
+"Walrus",
+"Walross",
+"Моржовые"
+],
+"Burma": [
+"Handlebar",
+"Zwirbelbart",
+"Закрученные"
+],
+"Kalem": [
+"Pencil",
+"Bleistift",
+"Тонкая линия"
+],
+"Yeni çıkan": [
+"Stubble",
+"Stoppeln",
+"Щетина"
+],
+"Kirli": [
+"Scruffy",
+"Dreitagebart",
+"Лёгкая небритость"
+],
+"Keçi": [
+"Goatee",
+"Ziegenbart",
+"Козлиная"
+],
+"Çene hattı": [
+"Chin strap",
+"Kinnriemen",
+"По линии челюсти"
+],
+"Favori": [
+"Sideburns",
+"Koteletten",
+"Бакенбарды"
+],
+"Başörtüsü": [
+"Headscarf",
+"Kopftuch",
+"Платок"
+],
+"Şal": [
+"Shawl",
+"Schal",
+"Шаль"
+],
+"Kasket": [
+"Flat cap",
+"Schiebermütze",
+"Кепка"
+],
+"Spor şapka": [
+"Baseball cap",
+"Basecap",
+"Бейсболка"
+],
+"Bere": [
+"Beanie",
+"Mütze",
+"Шапка"
+],
+"Fötr": [
+"Fedora",
+"Fedora",
+"Фетровая шляпа"
+],
+"Bandana": [
+"Bandana",
+"Bandana",
+"Бандана"
+],
+"Çiçek tacı": [
+"Flower crown",
+"Blumenkranz",
+"Венок"
+],
+"Kurdele": [
+"Bow",
+"Schleife",
+"Бант"
+],
+"Taç": [
+"Crown",
+"Krone",
+"Корона"
+],
+"Çiçekli": [
+"Floral",
+"Geblümt",
+"Цветочный"
+],
+"Puanlı": [
+"Polka dots",
+"Gepunktet",
+"В горошек"
+],
+"Tişört": [
+"T-shirt",
+"T-Shirt",
+"Футболка"
+],
+"V yaka": [
+"V-neck",
+"V-Ausschnitt",
+"V-вырез"
+],
+"Polo": [
+"Polo",
+"Poloshirt",
+"Поло"
+],
+"Atlet": [
+"Tank top",
+"Tanktop",
+"Майка"
+],
+"Gömlek": [
+"Shirt",
+"Hemd",
+"Рубашка"
+],
+"Kot gömlek": [
+"Denim shirt",
+"Jeanshemd",
+"Джинсовая рубашка"
+],
+"Sweatshirt": [
+"Sweatshirt",
+"Sweatshirt",
+"Свитшот"
+],
+"Kapşonlu": [
+"Hoodie",
+"Hoodie",
+"Худи"
+],
+"Boğazlı kazak": [
+"Turtleneck",
+"Rollkragenpullover",
+"Водолазка"
+],
+"Hırka": [
+"Cardigan",
+"Strickjacke",
+"Кардиган"
+],
+"Eşofman üstü": [
+"Track jacket",
+"Trainingsjacke",
+"Олимпийка"
+],
+"Kolej ceketi": [
+"Varsity jacket",
+"College-Jacke",
+"Бомбер"
+],
+"Deri ceket": [
+"Leather jacket",
+"Lederjacke",
+"Кожаная куртка"
+],
+"Kot ceket": [
+"Denim jacket",
+"Jeansjacke",
+"Джинсовая куртка"
+],
+"Şişme mont": [
+"Puffer jacket",
+"Steppjacke",
+"Пуховик"
+],
+"Yöresel yelek": [
+"Folk waistcoat",
+"Trachtenweste",
+"Народный жилет"
+],
+"Takım elbise": [
+"Suit",
+"Anzug",
+"Костюм"
+],
+"Smokin": [
+"Tuxedo",
+"Smoking",
+"Смокинг"
+],
+"Yelek ve gömlek": [
+"Waistcoat and shirt",
+"Weste und Hemd",
+"Жилет с рубашкой"
+],
+"Süveter": [
+"Sweater vest",
+"Pullunder",
+"Вязаный жилет"
+],
+"Blazer": [
+"Blazer",
+"Blazer",
+"Блейзер"
+],
+"Palto": [
+"Coat",
+"Mantel",
+"Пальто"
+],
+"Kaftan": [
+"Kaftan",
+"Kaftan",
+"Кафтан"
+],
+"Uzun elbise": [
+"Long dress",
+"Langes Kleid",
+"Длинное платье"
+],
+"Abiye": [
+"Evening gown",
+"Abendkleid",
+"Вечернее платье"
+],
+"Tunik": [
+"Tunic",
+"Tunika",
+"Туника"
+],
+"Çizgili": [
+"Striped",
+"Gestreift",
+"В полоску"
+],
+"Kareli": [
+"Checked",
+"Kariert",
+"В клетку"
+],
+"Kilim": [
+"Kilim",
+"Kelim",
+"Килим"
+],
+"Nota": [
+"Note",
+"Note",
+"Нота"
+],
+"Sol anahtarı": [
+"Treble clef",
+"Violinschlüssel",
+"Скрипичный ключ"
+],
+"Bağlama": [
+"Bağlama",
+"Bağlama",
+"Баглама"
+],
+"Yıldız": [
+"Star",
+"Stern",
+"Звезда"
+],
+"Futbol": [
+"Football",
+"Fußball",
+"Футбол"
+],
+"Basketbol": [
+"Basketball",
+"Basketball",
+"Баскетбол"
+],
+"Çubuklu": [
+"Vertical stripes",
+"Längsstreifen",
+"Вертикальные полосы"
+],
+"Parçalı": [
+"Halves",
+"Zweigeteilt",
+"Половинки"
+],
+"Yatay çizgili": [
+"Hoops",
+"Querstreifen",
+"Поперечные полосы"
+],
+"Çapraz şerit": [
+"Sash",
+"Schärpe",
+"Диагональ"
+],
+"Göğüs bandı": [
+"Chest band",
+"Brustring",
+"Полоса на груди"
+],
+"Damalı": [
+"Chequered",
+"Schachbrett",
+"Шахматная клетка"
+],
+"Kolları farklı": [
+"Contrast sleeves",
+"Andere Ärmel",
+"Контрастные рукава"
+],
+"baglamagram": [
+"baglamagram",
+"baglamagram",
+"baglamagram"
+],
+"Tezene": [
+"Tezene",
+"Tezene",
+"Tezene"
+],
+"Koma 53": [
+"Koma 53",
+"Koma 53",
+"Koma 53"
+],
+"Perde": [
+"Perde",
+"Perde",
+"Perde"
+],
+"Düm Tek": [
+"Düm Tek",
+"Düm Tek",
+"Düm Tek"
+],
+"Segâh": [
+"Segâh",
+"Segâh",
+"Segâh"
+],
+"Göğüste küçük": [
+"Small on chest",
+"Klein auf der Brust",
+"Маленький на груди"
+],
+"Kot": [
+"Jeans",
+"Jeans",
+"Джинсы"
+],
+"Bol kot": [
+"Baggy jeans",
+"Weite Jeans",
+"Широкие джинсы"
+],
+"Kumaş pantolon": [
+"Trousers",
+"Stoffhose",
+"Брюки"
+],
+"Eşofman": [
+"Joggers",
+"Jogginghose",
+"Спортивные штаны"
+],
+"Şort": [
+"Shorts",
+"Shorts",
+"Шорты"
+],
+"Şalvar": [
+"Shalwar",
+"Pluderhose",
+"Шаровары"
+],
+"Tayt": [
+"Leggings",
+"Leggings",
+"Леггинсы"
+],
+"Etek": [
+"Skirt",
+"Rock",
+"Юбка"
+],
+"Uzun etek": [
+"Long skirt",
+"Langer Rock",
+"Длинная юбка"
+],
+"Kalem etek": [
+"Pencil skirt",
+"Bleistiftrock",
+"Юбка-карандаш"
+],
+"Spor": [
+"Trainers",
+"Sneaker",
+"Кроссовки"
+],
+"Bilekli spor": [
+"High-tops",
+"High-Tops",
+"Высокие кеды"
+],
+"Bot": [
+"Boots",
+"Stiefel",
+"Ботинки"
+],
+"Klasik": [
+"Classic",
+"Klassisch",
+"Классические"
+],
+"Babet": [
+"Ballet flats",
+"Ballerinas",
+"Балетки"
+],
+"Çarık": [
+"Çarık",
+"Çarık",
+"Чарыки"
+],
+"Krampon": [
+"Football boots",
+"Fußballschuhe",
+"Бутсы"
+],
+"Futbol çorabı": [
+"Football socks",
+"Stutzen",
+"Гетры"
+],
+"İnce köşeli": [
+"Slim rectangular",
+"Schmal eckig",
+"Узкие прямоугольные"
+],
+"Köşeli": [
+"Square",
+"Eckig",
+"Квадратные"
+],
+"Kalın kemik": [
+"Thick frame",
+"Dicker Rahmen",
+"Толстая оправа"
+],
+"Altıgen": [
+"Hexagon",
+"Sechseckig",
+"Шестиугольные"
+],
+"Üstü kemik": [
+"Browline",
+"Browline",
+"Броулайнеры"
+],
+"Yarım çerçeve": [
+"Half-rim",
+"Halbrand",
+"Полуоправа"
+],
+"Çerçevesiz": [
+"Rimless",
+"Randlos",
+"Без оправы"
+],
+"Pilot": [
+"Aviator",
+"Pilotenbrille",
+"Авиаторы"
+],
+"Çelik": [
+"Steel",
+"Stahl",
+"Стальные"
+],
+"Dijital": [
+"Digital",
+"Digital",
+"Цифровые"
+],
+"Akıllı saat": [
+"Smartwatch",
+"Smartwatch",
+"Смарт-часы"
+],
+"Top": [
+"Stud",
+"Stecker",
+"Гвоздики"
+],
+"Halka": [
+"Hoop",
+"Creole",
+"Кольца"
+],
+"Sallantılı": [
+"Drop",
+"Hängend",
+"Подвески"
+],
+"Zincir": [
+"Chain",
+"Kette",
+"Цепочка"
+],
+"İnci": [
+"Pearls",
+"Perlen",
+"Жемчуг"
+],
+"Nota uçlu": [
+"Note pendant",
+"Noten-Anhänger",
+"Кулон-нота"
+],
+"Bağlama uçlu": [
+"Bağlama pendant",
+"Bağlama-Anhänger",
+"Кулон-баглама"
+],
+"Var": [
+"On",
+"An",
+"Есть"
+],
+"Kafa üstü": [
+"Over-ear",
+"Over-Ear",
+"Накладные"
+],
+"Kulak içi": [
+"In-ear",
+"In-Ear",
+"Вкладыши"
+],
+"Atkı": [
+"Scarf",
+"Schal",
+"Шарф"
+],
+"Kravat": [
+"Tie",
+"Krawatte",
+"Галстук"
+],
+"Papyon": [
+"Bow tie",
+"Fliege",
+"Бабочка"
+],
+"Sırt çantası": [
+"Backpack",
+"Rucksack",
+"Рюкзак"
+],
+"Bağlama kılıfı": [
+"Bağlama case",
+"Bağlama-Tasche",
+"Чехол для баглама"
+],
+"Omuz çantası": [
+"Shoulder bag",
+"Umhängetasche",
+"Сумка через плечо"
+],
+"El sallayan": [
+"Waving",
+"Winkend",
+"Машет рукой"
+],
+"Eli belde": [
+"Hand on hip",
+"Hand an der Hüfte",
+"Рука на поясе"
+],
+"Bağlama çalan": [
+"Playing the bağlama",
+"Spielt Bağlama",
+"Играет на багламе"
+],
+"Şarkı söyleyen": [
+"Singing",
+"Singend",
+"Поёт"
+],
+"Sevinen": [
+"Celebrating",
+"Jubelnd",
+"Ликует"
+],
+"Koyu": [
+"Dark",
+"Dunkel",
+"Тёмный"
+],
+"Kızıl": [
+"Red",
+"Rötlich",
+"Красноватый"
+],
+"Sedefli": [
+"Pearl",
+"Perlmutt",
+"Перламутр"
+],
+"Altın": [
+"Gold",
+"Gold",
+"Золотой"
+],
+"Gece mavisi": [
+"Midnight blue",
+"Nachtblau",
+"Тёмно-синий"
+],
+"Düz renk": [
+"Plain colour",
+"Einfarbig",
+"Один цвет"
+],
+"Gün batımı": [
+"Sunset",
+"Sonnenuntergang",
+"Закат"
+],
+"Yayla": [
+"Highlands",
+"Hochland",
+"Горное пастбище"
+],
+"Konser": [
+"Concert",
+"Konzert",
+"Концерт"
+],
+"Yıldızlı gece": [
+"Starry night",
+"Sternennacht",
+"Звёздная ночь"
+],
+"Altın ışık": [
+"Golden light",
+"Goldenes Licht",
+"Золотой свет"
+],
+"Notalı": [
+"With notes",
+"Mit Noten",
+"С нотами"
+],
+"Avatarını oluştur": [
+"Create your avatar",
+"Erstelle deinen Avatar",
+"Создай аватар"
+],
+"Rastgele": [
+"Random",
+"Zufall",
+"Случайно"
+],
+"Geri al": [
+"Undo",
+"Rückgängig",
+"Отменить"
+],
+"Tam boy": [
+"Full body",
+"Ganzkörper",
+"В полный рост"
+],
+"Baştan başla": [
+"Start over",
+"Neu beginnen",
+"Начать заново"
+],
+"Profilde": [
+"On profile",
+"Im Profil",
+"В профиле"
+],
+"Hazırlanıyor…": [
+"Getting ready…",
+"Wird vorbereitet…",
+"Подготовка…"
+],
+"Kaydet": [
+"Save",
+"Speichern",
+"Сохранить"
+],
+"Premium üye gibi dene": [
+"Try as a Premium member",
+"Als Premium-Mitglied testen",
+"Попробовать как Premium"
+],
+"Erkek": [
+"Male",
+"Männlich",
+"Мужской"
+],
+"Kadın": [
+"Female",
+"Weiblich",
+"Женский"
+],
+"Premium parçalar": [
+"Premium items",
+"Premium-Teile",
+"Элементы Premium"
+],
+"Paketlere göz at": [
+"See the packages",
+"Pakete ansehen",
+"Посмотреть пакеты"
+],
+"Çıkar ve kaydet": [
+"Remove and save",
+"Entfernen und speichern",
+"Убрать и сохранить"
+],
+"Denemeye devam et": [
+"Keep trying",
+"Weiter ausprobieren",
+"Продолжить примерку"
+],
+"Yükleniyor…": [
+"Loading…",
+"Wird geladen…",
+"Загрузка…"
+],
+"Parça yüklenemedi, sayfayı yenile": [
+"Could not load an item, please reload",
+"Teil konnte nicht geladen werden, bitte neu laden",
+"Не удалось загрузить элемент, обновите страницу"
+],
+"Premium parça deniyorsun": [
+"You are trying a Premium item",
+"Du probierst ein Premium-Teil",
+"Вы примеряете элемент Premium"
+],
+"Adın": [
+"Your name",
+"Dein Name",
+"Ваше имя"
+],
+"Kendi rengin": [
+"Your own colour",
+"Eigene Farbe",
+"Свой цвет"
+],
+"Bu parçalar Premium üyelere özel:": [
+"These items are for Premium members:",
+"Diese Teile sind für Premium-Mitglieder:",
+"Эти элементы только для Premium:"
+],
+"Kaydediliyor…": [
+"Saving…",
+"Wird gespeichert…",
+"Сохранение…"
+],
+"Saçla aynı": [
+"Same as hair",
+"Wie die Haare",
+"Как волосы"
+]
+};
+let d='tr';try{if(location.hash.startsWith('#%7B'))d=JSON.parse(decodeURIComponent(location.hash.slice(1))).dil||'tr'}catch{}
+export const DIL=['tr','en','de','ru'].includes(d)?d:'en';
+const n=['en','de','ru'].indexOf(DIL);
+export const t=x=>n<0?x:S[x]?.[n]??x;
