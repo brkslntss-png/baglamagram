@@ -365,6 +365,16 @@ const S={
 "Statur",
 "Телосложение"
 ],
+"Kilo": [
+"Weight",
+"Gewicht",
+"Вес"
+],
+"Benim avatarım": [
+"My avatar",
+"Mein Avatar",
+"Мой аватар"
+],
 "Boy": [
 "Height",
 "Größe",
