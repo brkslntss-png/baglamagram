@@ -234,6 +234,9 @@ export async function toren({T,kur,R,sc,S,UY,gonder,golgeDoku}){
   git(Z.selam+3);git(Z.yuru+4);
   const gl=R.getContext(),pk=new Uint8Array(4),olc=()=>{const a=performance.now();for(let i=0;i<4;i++){git(Z.yuru+4+i*.03);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pk)}return(performance.now()-a)/4};
   olc();let ms=olc();while(ms>24&&piksel>.8){piksel=Math.max(.75,piksel*.75);boyut();ms=olc()}
+  if(ms>48){piksel=.55;boyut();ms=olc()}
+  // Tek ölçüme güvenilmez: sahne yüklenirken telefon meşgulse hızlı telefon da yavaş görünür (Burak, 26 Aralık 2026: avatarı olan öğrencide eski tören çıktı)
+  for(let k=0;k<3&&ms>70&&!UY.sinama;k++){await new Promise(r=>setTimeout(r,700));ms=Math.min(ms,olc())}
   // Oyun sonu resimleri kapıdan da çekilir (10'da 10 olmayınca oyuncu kapı dibinde kalır): baş köşenin arkasındaki duvar yalnız burada
   const kapidan=()=>{if(kapidan.g)return;kapidan.g=1;const w=-2.05,h=hatem('#263a6c','#5478bd','#d2a144');h.repeat.set(YAN,TAV*.5);const c2=cini.clone();c2.repeat.set(YAN*2,1);c2.needsUpdate=true;
     pisir(ekle(new T.PlaneGeometry(YAN*2,TAV,34,24),duz({map:h}),0,TAV/2,w));pisir(ekle(new T.PlaneGeometry(YAN*2,.95,30,4),duz({map:c2}),0,.475,w+.03));kutu(YAN*2,.08,.10,altin,0,.98,w+.05,[30,1,1]);kutu(YAN*2,.14,.14,altin,0,TAV-.32,w+.05,[30,1,1]);
