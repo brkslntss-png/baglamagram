@@ -1576,7 +1576,362 @@ const S={
 "Oyunlarda 60 yıldız toplayınca açılır": ["Unlocks when you collect 60 stars in the games", "Wenn du 60 Sterne in den Spielen sammelst", "Откроется за 60 звёзд в играх"],
 "Sazına sap ve klavye takılınca açılır": ["Unlocks when your bağlama gets its neck", "Wenn deine Bağlama ihren Hals bekommt", "Откроется, когда у вашей багламы появится гриф"],
 "Sazına teller takılınca açılır": ["Unlocks when your bağlama gets its strings", "Wenn deine Bağlama ihre Saiten bekommt", "Откроется, когда на вашу багламу натянут струны"],
-"Sazın usta işi olunca açılır": ["Unlocks when your bağlama is finished", "Wenn deine Bağlama ein Meisterstück ist", "Откроется, когда ваша баглама станет работой мастера"]
+"Sazın usta işi olunca açılır": ["Unlocks when your bağlama is finished", "Wenn deine Bağlama ein Meisterstück ist", "Откроется, когда ваша баглама станет работой мастера"],
+"Dikdörtgen": [
+"Rectangular",
+"Rechteckig",
+"Прямоугольное"
+],
+"Üçgen": [
+"Triangle",
+"Dreieckig",
+"Треугольное"
+],
+"Keskin hatlı": [
+"Sharp-featured",
+"Markant",
+"Точёное"
+],
+"Dolgun yanaklı": [
+"Full cheeks",
+"Volle Wangen",
+"Пухлые щёки"
+],
+"İnce yüz": [
+"Slim face",
+"Schmales Gesicht",
+"Худое лицо"
+],
+"Yüz uzunluğu": [
+"Face length",
+"Gesichtslänge",
+"Длина лица"
+],
+"Yüz derinliği": [
+"Face depth",
+"Gesichtstiefe",
+"Глубина лица"
+],
+"Çene genişliği": [
+"Jaw width",
+"Kieferbreite",
+"Ширина челюсти"
+],
+"Çene uzunluğu": [
+"Chin length",
+"Kinnlänge",
+"Длина подбородка"
+],
+"Çene çıkıntısı": [
+"Chin projection",
+"Kinnvorsprung",
+"Выступ подбородка"
+],
+"Kısık": [
+"Narrow",
+"Schmal",
+"Прищуренные"
+],
+"Mahmur": [
+"Sleepy",
+"Verschlafen",
+"Сонные"
+],
+"Ceylan": [
+"Doe eyes",
+"Rehaugen",
+"Как у лани"
+],
+"Yukarı çekik": [
+"Upturned",
+"Nach oben gezogen",
+"Приподнятые"
+],
+"Küçük": [
+"Small",
+"Klein",
+"Маленький"
+],
+"Kartal": [
+"Aquiline",
+"Adlernase",
+"Орлиный"
+],
+"Sivri": [
+"Pointed",
+"Spitz",
+"Острый"
+],
+"Düzgün": [
+"Neat",
+"Gepflegt",
+"Аккуратные"
+],
+"Düzgün kısa": [
+"Neat short",
+"Gepflegt kurz",
+"Аккуратная короткая"
+],
+"Çember": [
+"Circle beard",
+"Kinnbart mit Schnurrbart",
+"Круговая"
+],
+"Balbo": [
+"Balbo",
+"Balbo",
+"Бальбо"
+],
+"Çapa": [
+"Anchor",
+"Ankerbart",
+"Якорь"
+],
+"Uzun, düzgün": [
+"Long, neat",
+"Lang, gepflegt",
+"Длинная, аккуратная"
+],
+"Hasır şapka": [
+"Straw hat",
+"Strohhut",
+"Соломенная шляпа"
+],
+"Fes": [
+"Fez",
+"Fes",
+"Феска"
+],
+"Kavuk": [
+"Kavuk (Ottoman turban)",
+"Kavuk (osmanischer Turban)",
+"Кавук (османский тюрбан)"
+],
+"Sikke": [
+"Sikke (dervish hat)",
+"Sikke (Derwischmütze)",
+"Сикке (шапка дервиша)"
+],
+"Kalpak": [
+"Kalpak (fur hat)",
+"Kalpak (Pelzmütze)",
+"Калпак (меховая шапка)"
+],
+"Uzun kollu": [
+"Long sleeve",
+"Langarmshirt",
+"С длинным рукавом"
+],
+"Hâkim yaka gömlek": [
+"Band collar shirt",
+"Stehkragenhemd",
+"Рубашка с воротником-стойкой"
+],
+"Şişme yelek": [
+"Puffer vest",
+"Steppweste",
+"Дутый жилет"
+],
+"Kot tulum": [
+"Denim dungarees",
+"Jeans-Latzhose",
+"Джинсовый комбинезон"
+],
+"Cepken": [
+"Cepken (embroidered jacket)",
+"Cepken (bestickte Jacke)",
+"Джепкен (вышитая куртка)"
+],
+"Kruvaze takım": [
+"Double-breasted suit",
+"Zweireiher",
+"Двубортный костюм"
+],
+"Trençkot": [
+"Trench coat",
+"Trenchcoat",
+"Тренч"
+],
+"Bindallı": [
+"Bindallı (velvet gown)",
+"Bindallı (Samtkleid)",
+"Биндаллы (бархатное платье)"
+],
+"İspanyol paça": [
+"Flared trousers",
+"Schlaghose",
+"Брюки клёш"
+],
+"Kargo pantolon": [
+"Cargo trousers",
+"Cargohose",
+"Брюки карго"
+],
+"Potur": [
+"Potur (folk breeches)",
+"Potur (Trachtenhose)",
+"Потур (народные штаны)"
+],
+"Pilili etek": [
+"Pleated skirt",
+"Faltenrock",
+"Плиссированная юбка"
+],
+"Kundura": [
+"Monk-strap shoes",
+"Schnallenschuhe",
+"Туфли с пряжкой"
+],
+"Mokasen": [
+"Loafers",
+"Loafer",
+"Лоферы"
+],
+"Çizme": [
+"Tall boots",
+"Stiefel",
+"Сапоги"
+],
+"Terlik": [
+"Slides",
+"Badeschlappen",
+"Шлёпанцы"
+],
+"Köşeli ikon": [
+"Classic square",
+"Eckiger Klassiker",
+"Угловатая классика"
+],
+"Kaşlı ikon": [
+"Classic browline",
+"Browline-Klassiker",
+"Классические броулайнеры"
+],
+"Küçük yuvarlak": [
+"Small round",
+"Klein und rund",
+"Маленькие круглые"
+],
+"Kelebek": [
+"Butterfly",
+"Schmetterling",
+"Бабочка"
+],
+"Spor maske": [
+"Sports shield",
+"Sportbrille",
+"Спортивная маска"
+],
+"Tezene uçlu": [
+"Plectrum pendant",
+"Plektron-Anhänger",
+"Кулон-медиатор"
+],
+"Fular": [
+"Neckerchief",
+"Halstuch",
+"Шейный платок"
+],
+"Poşu": [
+"Poşu (chequered scarf)",
+"Poşu (kariertes Tuch)",
+"Пошу (клетчатый платок)"
+],
+"Yaka": [
+"Lapel",
+"Revers",
+"Лацкан"
+],
+"Nota rozeti": [
+"Note pin",
+"Noten-Anstecker",
+"Значок-нота"
+],
+"Karanfil": [
+"Carnation",
+"Nelke",
+"Гвоздика"
+],
+"Cep mendili": [
+"Pocket square",
+"Einstecktuch",
+"Платок в кармане"
+],
+"Kolları bağlı": [
+"Arms crossed",
+"Verschränkte Arme",
+"Руки скрещены"
+],
+"Eller cepte": [
+"Hands in pockets",
+"Hände in den Taschen",
+"Руки в карманах"
+],
+"Eli göğsünde": [
+"Hand on heart",
+"Hand aufs Herz",
+"Рука на сердце"
+],
+"Beğenen": [
+"Thumbs up",
+"Daumen hoch",
+"Большой палец вверх"
+],
+"Çay içen": [
+"Drinking tea",
+"Beim Tee",
+"С чаем"
+],
+"Ney üfleyen": [
+"Playing the ney",
+"Ney spielend",
+"Играет на нее"
+],
+"Sahil": [
+"Beach",
+"Strand",
+"Пляж"
+],
+"Balonlar": [
+"Hot-air balloons",
+"Heißluftballons",
+"Воздушные шары"
+],
+"İstanbul": [
+"Istanbul",
+"Istanbul",
+"Стамбул"
+],
+"Orman": [
+"Forest",
+"Wald",
+"Лес"
+],
+"Karlı dağ": [
+"Snowy mountain",
+"Verschneiter Berg",
+"Снежная гора"
+],
+"Musiki meclisi": [
+"Music gathering",
+"Musikrunde",
+"Музыкальное собрание"
+],
+"Kayıt stüdyosu": [
+"Recording studio",
+"Tonstudio",
+"Студия звукозаписи"
+],
+"Kahvehane": [
+"Coffeehouse",
+"Kaffeehaus",
+"Кофейня"
+],
+"KAYIT": [
+"REC",
+"AUFNAHME",
+"ЗАПИСЬ"
+]
 };
 let d='tr';try{if(location.hash.startsWith('#%7B'))d=JSON.parse(decodeURIComponent(location.hash.slice(1))).dil||'tr'}catch{}
 export const DIL=['tr','en','de','ru'].includes(d)?d:'en';
