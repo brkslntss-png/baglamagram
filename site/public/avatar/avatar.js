@@ -65,8 +65,8 @@ vec3 def(vec3 p){vec3 q=p;float a=exp(-dot(p-vec3(0.,-.14,.95),p-vec3(0.,-.14,.9
  float on=smoothstep(.05,.55,p.z),al=exp(-pow((p.y+.98)/.30,2.));if(p.y<-.98)al=mix(al,1.,smoothstep(.30,.50,p.z));q.y-=cn.y*al*on;q.z+=cn.z*exp(-pow((p.y+.86)/.26,2.)-pow(p.x/.42,2.))*on;
  float u=smoothstep(-1.35,-.85,p.y);q.y+=(q.y+1.)*(yb.x-1.)*u;q.z=-.12+(q.z+.12)*mix(1.,yb.y,u);return q;}`;
 // kilo: karın, bel ve kollar yumuşakça dolgunlaşır (bütün gövde parçalarına aynı alan uygulanır)
-const KILO=`uniform float kl;float kr2(float x){return x*x;}vec3 kilo(vec3 p){float g=exp(-kr2((p.y+2.90)/.82)),b=exp(-kr2((p.y+2.98)/.62)),a=smoothstep(-5.6,-3.6,p.y)*(1.-smoothstep(-3.6,-2.6,p.y)),z=p.z+.18;p.x*=1.+kl*(.20*g+.07*a+.05+.11*exp(-kr2((p.y+1.80)/.55)));p.z+=kl*(z>0.?z*(.30*g+.10*a)+.46*b*smoothstep(0.,.35,z)*exp(-kr2(p.x/.55)):z*(.18*g+.12*a));return p;}`;
-const kiloJ=(p,k)=>{const E=(c,w)=>Math.exp(-(((p.y-c)/w)**2)),ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},g=E(-2.90,.82),b=E(-2.98,.62),a=ss(-5.6,-3.6,p.y)*(1-ss(-3.6,-2.6,p.y)),z=p.z+.18,x=p.x*(1+k*(.20*g+.07*a+.05+.11*E(-1.80,.55)));p.z+=k*(z>0?z*(.30*g+.10*a)+.46*b*ss(0,.35,z)*Math.exp(-((x/.55)**2)):z*(.18*g+.12*a));p.x=x;return p};
+const KILO=`uniform float kl;float kr2(float x){return x*x;}vec3 kilo(vec3 p){float g=exp(-kr2((p.y+2.90)/.82)),b=exp(-kr2((p.y+2.98)/.62)),a=smoothstep(-5.6,-3.6,p.y)*(1.-smoothstep(-3.6,-2.6,p.y)),z=p.z+.18;p.x*=1.+kl*(.20*g+.07*a+.05*smoothstep(-7.,-6.2,p.y)+.11*exp(-kr2((p.y+1.80)/.55)));p.z+=kl*(z>0.?z*(.30*g+.10*a)+.46*b*smoothstep(0.,.35,z)*exp(-kr2(p.x/.55)):z*(.18*g+.12*a));return p;}`;
+const kiloJ=(p,k)=>{const E=(c,w)=>Math.exp(-(((p.y-c)/w)**2)),ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},g=E(-2.90,.82),b=E(-2.98,.62),a=ss(-5.6,-3.6,p.y)*(1-ss(-3.6,-2.6,p.y)),z=p.z+.18,x=p.x*(1+k*(.20*g+.07*a+.05*ss(-7,-6.2,p.y)+.11*E(-1.80,.55)));p.z+=k*(z>0?z*(.30*g+.10*a)+.46*b*ss(0,.35,z)*Math.exp(-((x/.55)**2)):z*(.18*g+.12*a));p.x=x;return p};
 const gej=(y,s)=>{const z=YUZ[s.yuztip],ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},m=(a,b,t)=>a+(b-a)*t;let f=m(z[0],z[1],1-ss(.25,.62,y));f=m(f,z[2],1-ss(-.15,.25,y));return f*s.yuz};
 const srgb=h=>{const n=parseInt(h.slice(1),16);return new T.Vector3((n>>16)/255,(n>>8&255)/255,(n&255)/255)}, KOY=(a,b,t)=>'#'+new T.Color(a).lerp(new T.Color(b),t).getHexString();
 const ortak=s=>({yz:{value:s.c=='k'?YUZ[s.yuztip].map((v,i)=>v*[1,1,.99,.955,.93,1,1][i]):YUZ[s.yuztip]},yg:{value:s.yuz},yb:{value:new T.Vector2(s.yuzboy??1,s.yuzder??1)},cn:{value:new T.Vector3(s.cenegen??1,s.ceneboy??0,s.cenecik??0)},bt:{value:new T.Vector4(...BURUN[s.buruntip])},bb:{value:s.burun}});
@@ -180,7 +180,7 @@ const DESF=`
  if(vP.z>.2){vec2 q=vec2(vP.x/.92+.5,(vP.y-.62)/.46);if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec4 t=texture2D(bas,q);r=mix(r,t.rgb,t.a);}}
 #endif
 #if SOK>0
- {float us=SOK==2?-5.62:-6.74;float m=1.-smoothstep(us-.01,us,vP.y);vec3 c=k2;c*=.94+.06*sin(atan(abs(vP.x)-.385,vP.z+.18)*30.);if(SOK==2)c=mix(c,ks2,(1.-smoothstep(.045,.05,abs(vP.y+5.78)))+(1.-smoothstep(.022,.027,abs(vP.y+5.93))));r=mix(r,c,m);}
+ {float us=SOK==2?-5.62:KISA>0?-6.24:-6.74;float m=1.-smoothstep(us-.01,us,vP.y);vec3 c=k2;c*=.94+.06*sin(atan(abs(vP.x)-.385,vP.z+.18)*30.);if(SOK==2)c=mix(c,ks2,(1.-smoothstep(.045,.05,abs(vP.y+5.78)))+(1.-smoothstep(.022,.027,abs(vP.y+5.93))));r=mix(r,c,m);}
 #endif
 #if KAFA==1
  if(ort>.5&&vP.z<.12&&vP.y>-1.)discard;
@@ -199,7 +199,11 @@ const DESF=`
  if(vP.y<kv.x||abs(vP.x)-kv.z*smoothstep(kv.x,kv.y,vP.y)-kv.w>-.006)discard;
 #endif
 #if AYK==1
+ #if MOK==1
+ {float dz=vP.z+.19;if(vP.y<-7.215||(vP.y<-7.03&&length(vec2(abs(vP.x)-.386,dz>0.?dz*.50:dz))>.172))discard;}
+ #else
  if(vP.y<-7.215||(vP.y<-7.03&&length(vec2(abs(vP.x)-.386,vP.z+.19))>.172))discard;
+ #endif
 #elif AYK==2
  if(vP.y<-6.82)discard;
 #elif AYK==3
@@ -261,7 +265,7 @@ const onbel=new Map(), sirtDoku=s=>{const u=ustu(s),F=s.forma!='yok',zem=F?s.for
 const sapkaDoku=s=>{const a='sapka'+s.marka+s.basrenk;if(onbel.has(a))return onbel.get(a);const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.textAlign='center';x.textBaseline='middle';x.fillStyle=x.strokeStyle=zit(s.basrenk);x.translate(256,128);x.scale(.62,.62);MARKA[s.marka](x);const t=new T.CanvasTexture(c);t.anisotropy=8;onbel.set(a,t);return t};
 const KESP={kasket:[.18,.57],kasketduz:[.18,.57],sapka:[.10,.51],bere:[.06,.50],fotr:[0,.60],fes:[.10,.51],kavuk:[.12,.58],sikke:[.06,.54],kalpak:[.12,.52],hasir:[.06,.56]};
 const GOLGE={asker:[.62,1],kisa:[.94,0],yok:[0,0],tepeacik:[0,0],alin:[0,0],mohikan:[.80,1]};
-const malz=(m,ad,s)=>{const n=m.ad,tn=n=='ten',kafa=tn&&ad.startsWith('kafa');let k1='#000000',k2='#000000',des=0,dok=0,r=m.r,sh=m.s,met=0,cc=0,bk=0;
+const malz=(m,ad,s)=>{const n=m.ad,parmak=n=='ten'&&/^ayak\.(terlik|babet)$/.test(ad)&&s.corap!='yok',tn=n=='ten'&&!parmak,kafa=tn&&ad.startsWith('kafa');let k1='#000000',k2='#000000',des=0,dok=0,r=m.r,sh=m.s,met=0,cc=0,bk=0;
   const u=ustu(s),FR=s.forma!='yok',fr=FR?s.forrenk.split('|'):0,c1=fr?fr[0]:s.k1,c2=fr?fr[1]:s.k2,Ds={duz:0,cizgi:1,kareli:2,puan:3,cicek:4,kilim:5}[s.desen],D=fr?{fduz:19,cubuklu:13,parcali:14,yatay:15,capraz:16,bant:17,damali:18,kollu:19}[s.fordesen]:Ds,TK=u=='kaftan'?24:/^(takim|blazer|kruvaze|palto|kyelek)$/.test(u)?{cizgi:22,kareli:23}[s.desen]||0:0,bv=!FR&&s.baski!='yok'||s.marka!='yok'||FR,bd=s.c=='k'&&/^(govde|kol|kol2|giy|alt|bacak|boyun)(\.|$)/.test(ad),ALT=s.forma!='yok'?s.altrenk:s.altrenk;
   if(tn){if(kafa&&HOCA(s)){r=.60;sh*=.6}k1=s.ten;k2=s.ruj=='yok'?HOCA(s)?KOY(s.ten,'#a8505a',.62):KOY(s.ten,'#a03a3c',.58):s.ruj}
   else if(/^(kumas|kol|yaka)$/.test(n)){k1=c1;k2=c2;const kl=n=='kol';
@@ -285,13 +289,13 @@ const malz=(m,ad,s)=>{const n=m.ad,tn=n=='ten',kafa=tn&&ad.startsWith('kafa');le
   if(s.ust=='sahneceket'&&!FR&&(n=='ceket'||n=='kol')){des=27;met=.55;r=.34;sh=0;bk=0;k1=c1;k2=KOY(c1,'#ffffff',.6)}
   const ETK=/etek|sort|esofman|bolkot|salvar|potur|kargo/.test(s.altg)&&/^(tisort|vyaka|polo|atlet|gomlek|kotgomlek|futbol|basket|uzunkol|reglan|hakim)$/.test(u),SOKU=TKM.test(u)||ETK||u=='cepken',bel=ad.startsWith('alt.')&&!SOKU?1:ad.startsWith('giy.')&&(ETK||SOKU&&n=='beyaz')||PLT.test(u)&&n=='ic'?2:ad=='bacak'&&!ELB.test(u)&&!/sort|etek/.test(s.altg)?3:ad=='bacak'&&s.altg=='sort'&&!ELB.test(u)?4:0;
   if(des>0&&des<6&&Math.abs(parla(k1)-parla(k2))<.10)k2=parla(k1)>.55?'#26272d':'#fbf6ea'; if((des==22||des==23)&&Math.abs(parla(k1)-parla(k2))<.15)k2=parla(k1)>.5?'#26272d':'#ffffff';
-  if(ad=='bacak')k2=s.corapr; if(ad=='bas.sapka'&&s.marka!='yok'&&!KLASIK.test(u))bk=2;
+  if(parmak)k1=k2=s.corapr; if(ad=='bacak')k2=s.corapr; if(ad=='bas.sapka'&&s.marka!='yok'&&!KLASIK.test(u))bk=2;
   const kum=/kumas|kol|ceket|ic|beyaz|yelek|alt|ortu|sapka|bere|atki|corap/.test(n), P={roughness:r,sheen:sh,sheenRoughness:.5,sheenColor:new T.Color(tn?'#ff8a66':'#ffffff').multiplyScalar(ad=='bacak'&&s.corap!='yok'?.12:tn?.9:kum?.08:.1),metalness:met,side:T.DoubleSide,clearcoat:cc||(n=='ahsap'?.25:0)};
   if(n=='ahsap'&&s.sazrenk!='dogal'){des=25;k2={koyu:'#7a4a2c',kizil:'#b0432a',sedef:'#fffaf2',altin:'#e2b23f',gece:'#2b4aa0'}[s.sazrenk];if(s.sazrenk=='altin'){P.metalness=.30;P.roughness=.30}if(s.sazrenk=='sedef'){P.iridescence=1;P.roughness=.22;P.clearcoat=.8}}
   if(n=='szkakma'||n=='szsedef'){P.iridescence=SAZIM.sedef=='beyaz'?.35:1;P.iridescenceIOR=1.7;P.iridescenceThicknessRange=[180,520];P.roughness=.42;P.emissive=new T.Color(k1);P.emissiveIntensity=.22}if(n=='cam'&&s.cam=='yok'){P.transparent=true;P.opacity=/cercevesiz|yarim/.test(ad)?.20:.08;P.clearcoat=1;P.envMapIntensity=1.1;P.depthWrite=false;P.color=new T.Color('#ffffff')}else if(n=='cam'){P.transparent=true;P.opacity=.90;P.clearcoat=.6;P.clearcoatRoughness=.12;P.roughness=.35;P.depthWrite=false} if(n=='bardak'){P.transparent=true;P.opacity=.32;P.clearcoat=1;P.depthWrite=false;P.envMapIntensity=1.6}if(n=='cam'||n=='bardak')P.forceSinglePass=true;
   const M=new T.MeshPhysicalMaterial(P), kil=s.kilo>0&&/^(govde|kol|kol2|giy|alt|bacak|saz|sazim|mikrofon|esya|kolye|boyun|yaka|canta|bilek)(\.|$)/.test(ad)?1:0, bas=/^(kafa|liner|bas|gozluk|cam|kupe|hizma|toka)/.test(ad)||(ad=='kulaklik.bas'||ad=='kulaklik.ic'), deforme=bas&&!(ad=='bas.ortu'||ad=='bas.sal')||ad=='bas.ortu'||ad=='bas.sal', sr=s.sakalrenk=='sac'?s.sacrenk:s.sakalrenk, e=EYE[HOCA(s)?'h':s.gozboy], G=HOCA(s)?[0,0]:GOLGE[EK(s,'sac')]||[.97,0], sk=HOCA(s)?[0,0]:{yok:[0,0],uc:[.50,1],kirli:[.42,1],kisa:[.55,0],orta:[.6,0],gur:[.7,0],uzun:[.7,0],duzgun:[.95,1],keskin:[.95,1],cember:[.95,1],balbo:[.95,1],capa:[.95,1],uzunduz:[.95,1]}[EK(s,'sakal')]||[0,0];
   const U={k1:{value:srgb(k1)},k2:{value:srgb(k2)},...ortak(s),kl:{value:s.kilo||0},sfd:{value:/fade|pompadur|diken|ortaayrik|mohikan|erkektopuz/.test(s.sac)?1:0},ort:{value:ORTU(s)?1:0},hoc:{value:HOCA(s)?1:0},yan:{value:s.yanak},ag:{value:new T.Vector4(...(HOCA(s)?AGZH(s.agiz):AGZ[s.agiz]))},dk:{value:new T.Vector2(...(HOCA(s)?[.044,.096]:DDK[s.dolgun]))},gz:{value:new T.Vector4(...e)},far:{value:srgb(s.far=='yok'?'#000000':s.far)},farg:{value:s.far=='yok'?0:.72},cil:{value:s.cilt=='cil'?1:0},ben:{value:s.cilt=='ben'?1:0},kk:{value:srgb(KOY(KOY(s.sacrenk,s.ten,G[1]?.15:.05),'#000000',.25))},ks:{value:srgb(KOY(sr,s.ten,.18))},sp:{value:new T.Vector3(...(KESP[s.bas]||[0,9]),KESP[s.bas]?1:0)},stp:{value:{duzgun:1,uzunduz:1,keskin:2,cember:3,balbo:4,capa:5}[s.sakal]||0},kv:{value:new T.Vector4(...(ad!='boyun.kravat'?[0,0,0,0]:u=='suveter'?[-2.10,-1.40,.34,0]:u=='kyelek'?[-2.42,-1.40,.34,0]:u=='kruvaze'?[-2.50,-1.55,.30,-.02]:TKM.test(u)?[-2.85,-1.55,.30,.02]:[0,0,0,0]))},sg:{value:new T.Vector3(ORTU(s)||s.sac=='yok'?0:G[0],sk[0],sk[1])},parl:{value:tn&&kafa?(s.rujbit=='parlak'&&s.ruj!='yok'?.16:s.ruj!='yok'?.52:.36):r},ks2:{value:srgb(FR?c1==s.corapr?c2:c1:zit(s.corapr))},bas:{value:bk==1?sirtDoku(s):bk==2?sapkaDoku(s):null}};
-  M.defines={...M.defines,AYU:HOCA(s)&&n=='gozluk'?4:ad.startsWith('ayak.')&&/^(bot|uzunspor)$/.test(s.ayak)&&PACA(s)?1:ad!='alt.potur'?0:s.ayak=='uzunspor'?2:s.ayak=='bot'?3:0,AYK:ad!='bacak'?0:/babet|carik/.test(s.ayak)?2:s.ayak=='terlik'?3:1,KRV:ad=='boyun.kravat'&&(TKM.test(u)||/^(suveter|kyelek)$/.test(u))?1:0,CIZ:s.ayak=='cizme'&&ad.startsWith('alt.')&&!/etek|sort|potur/.test(s.altg)?1:0,DES:des,DOK:dok,KES:0,KAFA:kafa?1:0,BASKI:bk,BEL:bel,BELA:PLT.test(u)?'-4.60':'-3.36',BELY:PLT.test(u)?'-2.62':TKM.test(u)?'-3.16':'-3.03',KUPE:ad.startsWith('kupe')?1:0,KOLM:n=='kol'?1:0,ATLET:u=='basket'?1:0,SOK:ad=='bacak'?{yok:0,kisa:1,konc:2}[s.corap]:0,BED:bd?1:0,GOVDE:ad=='govde'?1:0,KIL:kil,DEFO:deforme?1:0};
+  M.defines={...M.defines,AYU:HOCA(s)&&n=='gozluk'?4:ad.startsWith('ayak.')&&/^(bot|uzunspor)$/.test(s.ayak)&&PACA(s)?1:ad!='alt.potur'?0:s.ayak=='uzunspor'?2:s.ayak=='bot'?3:0,AYK:ad!='bacak'?0:/babet|carik/.test(s.ayak)?2:s.ayak=='terlik'?3:1,KRV:ad=='boyun.kravat'&&(TKM.test(u)||/^(suveter|kyelek)$/.test(u))?1:0,CIZ:s.ayak=='cizme'&&ad.startsWith('alt.')&&!/etek|sort|potur/.test(s.altg)?1:0,DES:des,DOK:dok,KES:0,KAFA:kafa?1:0,BASKI:bk,BEL:bel,BELA:PLT.test(u)?'-4.60':'-3.36',BELY:PLT.test(u)?'-2.62':TKM.test(u)?'-3.16':'-3.03',KUPE:ad.startsWith('kupe')?1:0,KOLM:n=='kol'?1:0,ATLET:u=='basket'?1:0,SOK:ad=='bacak'?{yok:0,kisa:1,konc:2}[s.corap]:0,KISA:!CORAPLI(s)?0:ad=='alt.tayt'?3:ad.startsWith('alt.')?1:ad=='bacak'?s.altg=='tayt'?2:1:0,MOK:ad=='bacak'&&/^(mokasen|kundura|klasik|spor|krampon)$/.test(s.ayak)?1:0,BED:bd?1:0,GOVDE:ad=='govde'?1:0,KIL:kil,DEFO:deforme?1:0};
   M.onBeforeCompile=p=>{Object.assign(p.uniforms,U);
    p.vertexShader=p.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 kar;attribute vec3 sbt;varying vec2 vK;varying vec3 vF,vP;\n'+DEF+KILO).replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
     #if DEFO==1 && KUPE==0
@@ -301,11 +305,27 @@ const malz=(m,ad,s)=>{const n=m.ad,tn=n=='ten',kafa=tn&&ad.startsWith('kafa');le
     #if GOVDE==1
     transformed-=normalize(normal)*.035*smoothstep(-1.55,-1.28,position.y);
     #endif
+    #if (KISA==1||KISA==3) && SOK==0
+    transformed.y+=.30*(1.-smoothstep(-6.9,-4.8,position.y));
+    #endif
+    #if KISA==3
+    transformed+=normalize(normal)*.046*(1.-smoothstep(-6.6,-5.6,position.y));
+    #endif
     #if AYK==1
-    {float a=1.-smoothstep(-7.12,-6.85,position.y);vec2 o=vec2(sign(position.x)*.386,-.19);transformed.xz=o+(transformed.xz-o)*mix(1.,.84,a);}
+    {
+    #if MOK==1
+    float a=1.-smoothstep(-7.04,-6.72,position.y),c=.74;
+    #else
+    float a=1.-smoothstep(-7.12,-6.85,position.y),c=.84;
+    #endif
+    vec2 o=vec2(sign(position.x)*.386,-.19);transformed.xz=o+(transformed.xz-o)*mix(1.,c,a);}
     #endif
     #if SOK>0
-    transformed+=normalize(normal)*(.020+.012*step(-5.72,position.y)*float(SOK==2))*(1.-smoothstep(SOK==2?-5.62:-6.74,SOK==2?-5.61:-6.73,position.y))*step(-7.18,position.y);
+    transformed+=normalize(normal)*(.020+.012*step(-5.72,position.y)*float(SOK==2))*(1.-smoothstep(SOK==2?-5.62:KISA>0?-6.24:-6.74,SOK==2?-5.61:KISA>0?-6.23:-6.73,position.y))*step(-7.18,position.y)
+    #if KISA==2
+    *(1.-smoothstep(-6.74,-6.62,position.y))
+    #endif
+    ;
     #endif
     #if BED==1
     transformed.x*=1.-.13*exp(-pow((position.y+2.80)/.40,2.))*(1.-smoothstep(.72,1.,abs(position.x)))*(1.-smoothstep(.50,.80,position.z));
@@ -330,7 +350,7 @@ const malz=(m,ad,s)=>{const n=m.ad,tn=n=='ten',kafa=tn&&ad.startsWith('kafa');le
      #endif
      vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);float fd=faceDirection;vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*fd;float gen=DOK==1?clamp(.022/length(fwidth(vP)),0.,1.):1.-smoothstep(.004,.010,length(fwidth(vP)));vec3 gr=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2)*gen;normal=normalize(abs(dt)*normal-gr);}
     #endif`)};
-  M.customProgramCacheKey=()=>'av3'+[HOCA(s)&&n=='gozluk',ad=='bacak'?s.ayak:'',ad.startsWith('ayak.')&&PACA(s)||ad=='alt.potur'?s.ayak:'',ad=='boyun.kravat'?u:'',s.ayak=='cizme'&&ad.startsWith('alt.')?s.altg:'',kil,des,dok,kafa,bk,deforme,bel,u=='basket',PLT.test(u),TKM.test(u),ad.startsWith('kupe'),n=='kol',ad=='bacak'?s.corap:'',bd,ad=='govde'].join(); return M};
+  M.customProgramCacheKey=()=>'av3'+[HOCA(s)&&n=='gozluk',ad=='bacak'?s.ayak:'',(ad=='bacak'||ad.startsWith('alt.'))&&CORAPLI(s)?s.altg=='tayt'?2:1:0,ad.startsWith('ayak.')&&PACA(s)||ad=='alt.potur'?s.ayak:'',ad=='boyun.kravat'?u:'',s.ayak=='cizme'&&ad.startsWith('alt.')?s.altg:'',kil,des,dok,kafa,bk,deforme,bel,u=='basket',PLT.test(u),TKM.test(u),ad.startsWith('kupe'),n=='kol',ad=='bacak'?s.corap:'',bd,ad=='govde'].join(); return M};
 
 // ── Tel saç ──
 const TV=`attribute vec3 tg;attribute vec4 a;uniform float en,pikS;varying vec3 vT,vN,vW,vO;varying vec3 vA;\n${DEF}
@@ -394,6 +414,8 @@ const gozler=(g,s)=>{const gb=HOCA(s)?'h':s.gozboy,gt=HOCA(s)?'hoca':s.goz,[x,y,
 // kendi sazı, Saz ilerlemesindeki aşamaya göre parça parça tamamlanır
 const sazVar=m=>{const i=SAZIM.i,n=m.ad;return m.ip?i>=6:/^szburgu/.test(n)?i>=4:n=='szperde'?i>=5:n=='szesik'?i>=6:n=='szsedef'?i>=8:n=='szkakma'?i>=8&&SAZIM.sedef=='kakma':true};
 // uzun paça ayakkabının ağzını örter: konç ve fiyonk paçanın altında kalır
+// Uzun pantolonla giyilen çorap: paça biraz kalkar, çorap altından görünür (bilekli ayakkabılarda çorap zaten içeride)
+const CORAPLI=s=>s.corap!='yok'&&!ELB.test(ustu(s))&&/^(kot|bolkot|ispanyol|kargo|pantolon|esofman|salvar|tayt)$/.test(s.altg)&&!/^(bot|uzunspor|cizme|carik)$/.test(s.ayak);
 const PACA=s=>!ELB.test(ustu(s))&&/^(kot|bolkot|pantolon|esofman|kargo|ispanyol|salvar)$/.test(s.altg);
 const kur=async(s,kucuk)=>{if(s.poz=='ney')s={...s,agiz:'sakin'};const L=adlar(s),P=await Promise.all(L.map(ac)),g=new T.Group(),bd=new T.Group(),bs=new T.Group();g.add(bd,bs);if(HOCA(s)){bs.scale.setScalar(.96);bs.position.set(0,-.17,-.02)}
   P.forEach((ms,i)=>{const ad=L[i],govde=/^(govde|kol|kol2|giy|alt|bacak|ayak|saz|sazim|mikrofon|esya|kolye|boyun|yaka|canta|bilek)(\.|$)/.test(ad)||ad=='kulaklik.boyun',hed=govde?bd:bs;
@@ -500,7 +522,7 @@ const uyum=(s,k,v,resim)=>{s={...s,[k]:v};const u=()=>ustu(s);
   // Takı ve aksesuar üstteki giysiyi, örtüyü değiştirmez (Burak, 26 Aralık 2026); giysinin üstünde durur
   if(k=='marka'&&v!='yok'&&s.forma=='yok'&&(ustad(s.ust)=='yelek'||KLASIK.test(ustad(s.ust)))){s.ust='tisort';if(/kravat|papyon/.test(s.boyun))s.boyun='yok'}
   if(k=='cam'&&v!='yok'&&s.gozluk=='yok')s.gozluk='pilot';if(k=='rujbit'&&s.ruj=='yok')s.ruj='#b8203a';
-  if(k=='saatrenk'&&s.saat=='yok')s.saat='deri';if(k=='saat'&&v=='metal'&&!/^#(d3d6dc|dcae48|d99a80)$/.test(s.saatrenk)&&['#4a2f1f','#8a5a34'].includes(s.saatrenk))s.saatrenk='#d3d6dc';if(k=='saat'&&/deri|spor|akilli/.test(ustad(v))&&/^#(d3d6dc|dcae48|d99a80)$/.test(s.saatrenk))s.saatrenk=v=='deri'?'#4a2f1f':'#26272d';if(k=='corapr'&&s.corap=='yok')s.corap='kisa';if((k=='corap'||k=='corapr')&&s.corap!='yok'&&!/sort|etek/.test(s.altg)&&!ELB.test(u()))s.altg='sort';
+  if(k=='saatrenk'&&s.saat=='yok')s.saat='deri';if(k=='saat'&&v=='metal'&&!/^#(d3d6dc|dcae48|d99a80)$/.test(s.saatrenk)&&['#4a2f1f','#8a5a34'].includes(s.saatrenk))s.saatrenk='#d3d6dc';if(k=='saat'&&/deri|spor|akilli/.test(ustad(v))&&/^#(d3d6dc|dcae48|d99a80)$/.test(s.saatrenk))s.saatrenk=v=='deri'?'#4a2f1f':'#26272d';if(k=='corapr'&&s.corap=='yok')s.corap='kisa';
   if(resim){if(/^(kolye|boyun)$/.test(k)&&ORTU(s))s.bas='yok';if(k=='kupe'||k=='canta'||k=='kulaklik'&&s.sac!='yok')s.sac=s.c=='k'?'topuz':HOCA(s)?'hoca':'kisa';if(k=='sac'||k=='kupe'||k=='saat')s.bas='yok';if(/^(kolye|boyun|yaka|baski|marka|forma|fordesen)$/.test(k)){s.poz='dur';s.canta='yok';if(s.c=='k'&&s.sac!='yok')s.sac='topuz'}if(k=='marka')s.markayer='buyuk';if(k=='marka'&&s.forma=='yok'&&!/tisort|sweat|hoodie|vyaka/.test(ustad(s.ust)))s.ust='tisort';if(k=='sac')s.canta='yok';if(k=='saat')s.poz='dur'}
   return s};
 let ks=0;const resimler=async()=>{const n=++ks;try{await resimlerCiz(n)}finally{if(n==ks&&!donuk.hidden)cizAna()}};
