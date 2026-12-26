@@ -34,8 +34,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #cins button{min-height:44px;border-radius:20px;font-weight:700;color:var(--sub)}
 #cins [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .metin{width:100%;height:48px;border-radius:14px;border:1px solid light-dark(#0003,#fff4);background:var(--kut);color:var(--ink);font:700 18px Figtree,system-ui,sans-serif;padding:0 14px;margin-bottom:20px}
-#pr{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#201a17;color:#fff;font-weight:700;font-size:14px;border-radius:20px;padding:8px 16px;white-space:nowrap}
+#pr{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#201a17;color:#fff;font-weight:700;font-size:14px;border-radius:20px;padding:8px 16px;width:max-content;max-width:calc(100% - 24px);text-align:center;line-height:1.25}
 .elmas{width:18px;height:15px;flex:none}
+.kilit{width:16px;height:16px;color:var(--sub);flex:none}.kare .kilit,.zem .kilit{display:block;margin:4px auto 0}.yazi .kilit{margin-left:7px;vertical-align:-2px}
+.kare.odul{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}.odul button{padding-bottom:12px}.odul b{display:block;font-size:14px;padding:4px 8px 0}.odul small{display:block;font-size:12px;font-weight:500;color:var(--sub);padding:2px 8px 0}.odul .acik small{color:light-dark(#1c7a3e,#6fd08f);font-weight:700}
+.odul i{display:block;height:6px;border-radius:3px;background:light-dark(#0002,#fff3);margin:8px 14px 2px;overflow:hidden}.odul s{display:block;height:100%;background:#dcae48;border-radius:3px}
 .kare .elmas{display:block;margin:4px auto 0}.yazi .elmas{margin-left:7px;vertical-align:-2px}
 .zem{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-bottom:20px}
 .zem button{background:var(--kut);border-radius:16px;padding:0 0 8px;font-size:13px;font-weight:600;overflow:hidden}.zem canvas{width:100%;display:block;margin-bottom:6px}.zem .elmas{display:block;margin:4px auto 0}

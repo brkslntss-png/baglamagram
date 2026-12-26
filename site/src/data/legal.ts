@@ -1,6 +1,6 @@
 // Yasal metinler: uygulamadaki features/legal/texts.js'in kopyası (mobil depo). Birini değiştirince ötekini de güncelle
 // ve SURUM'u artır. Sitede sipariş alanları "Sipariş sırasında belirtilir" olarak görünür.
-export const SURUM = '2026-12-18.2';
+export const SURUM = '2026-12-26';
 
 export const SATICI = {
   unvan: 'Mahmut Burak Aslantaş (Bağlamagram)',
@@ -340,7 +340,7 @@ Bilgilerini reklam için kullanmıyoruz ve senin hakkında yalnız otomatik sist
 • 18 yaşından küçüksen hesabına bağlanan velin ders, devam, ödev, ödeme, saz ilerlemesi ve rapor bilgilerini görür; ayrıca hocanla ve arkadaşlarınla yazışmalarını (fotoğraflar dahil) yalnız okuyabilir. Sohbet ekranında bu yazar.
 • Mesajlarını yazıştığın kişi görür; 18 yaşından küçük bir öğrenciyle yazışıyorsan o öğrencinin velisi de bu sohbeti okuyabilir. Bir sohbet bildirilirse yalnız son 30 mesajı güvenlik incelemesi için Bağlamagram'ın kurucusu görür.
 • Kabul ettiğin arkadaşların adını ve küçük profil fotoğrafını görür.
-• Oyun sıralamasında öteki kullanıcılar adının ve soyadının yalnız ilk harflerini görür; e-postan kimseye görünmez.
+• Oyun sıralamasında öteki kullanıcılar adının ve soyadının yalnız ilk harflerini ve oluşturduysan avatarını görür; profil fotoğrafın ve e-postan sıralamada görünmez.
 • Sertifika doğrulama sayfasında sertifika numarasını bilen kişi adının ve soyadının yalnız ilk iki harfini, programı ve tarihi görür.
 
 Platformu çalıştırmak için şu hizmet sağlayıcıları kullanıyoruz:

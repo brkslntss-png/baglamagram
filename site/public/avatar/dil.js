@@ -1524,7 +1524,33 @@ const S={
 "Same as hair",
 "Wie die Haare",
 "Как волосы"
-]
+],
+"Kazandıkların": ["Your rewards", "Deine Belohnungen", "Ваши награды"],
+"Çalıştıkça açılan parçalar": ["Items you unlock by practising", "Teile, die du durch Üben freischaltest", "Элементы за занятия"],
+"Kazandın": ["Unlocked", "Freigeschaltet", "Открыто"],
+"Henüz açılmadı": ["Not unlocked yet", "Noch nicht freigeschaltet", "Ещё не открыто"],
+"Kilitli": ["Locked", "Gesperrt", "Закрыто"],
+"Işıltı": ["Sparkle", "Glanz", "Сияние"],
+"Yıldız gözlük": ["Star glasses", "Sternbrille", "Очки-звёзды"],
+"Nota halkası": ["Ring of notes", "Notenring", "Кольцо из нот"],
+"Yıldız halkası": ["Ring of stars", "Sternenring", "Кольцо из звёзд"],
+"Defne tacı": ["Laurel wreath", "Lorbeerkranz", "Лавровый венок"],
+"Sahne ceketi": ["Stage jacket", "Bühnenjacke", "Сценический пиджак"],
+"Basamak madalyası": ["Level medal", "Stufenmedaille", "Медаль за ступень"],
+"Ozan yeleği": ["Minstrel's vest", "Bardenweste", "Жилет ашуга"],
+"Kendi sazım": ["My own bağlama", "Meine eigene Bağlama", "Моя баглама"],
+"Saz atölyesi": ["Bağlama workshop", "Bağlama-Werkstatt", "Мастерская багламы"],
+"Usta pelerini": ["Master's cape", "Meisterumhang", "Плащ мастера"],
+"7 gün üst üste çalışınca açılır": ["Unlocks after 7 days of practice in a row", "Nach 7 Übungstagen in Folge", "Откроется после 7 дней занятий подряд"],
+"14 gün üst üste çalışınca açılır": ["Unlocks after 14 days of practice in a row", "Nach 14 Übungstagen in Folge", "Откроется после 14 дней занятий подряд"],
+"30 gün üst üste çalışınca açılır": ["Unlocks after 30 days of practice in a row", "Nach 30 Übungstagen in Folge", "Откроется после 30 дней занятий подряд"],
+"Toplam 10 saat çalışınca açılır": ["Unlocks after 10 hours of practice", "Nach insgesamt 10 Übungsstunden", "Откроется после 10 часов занятий"],
+"İlk basamağını geçince açılır": ["Unlocks when you pass your first level", "Wenn du deine erste Stufe bestehst", "Откроется, когда пройдёте первую ступень"],
+"İki basamak geçince açılır": ["Unlocks when you pass two levels", "Wenn du zwei Stufen bestehst", "Откроется, когда пройдёте две ступени"],
+"Oyunlarda 60 yıldız toplayınca açılır": ["Unlocks when you collect 60 stars in the games", "Wenn du 60 Sterne in den Spielen sammelst", "Откроется за 60 звёзд в играх"],
+"Sazına sap ve klavye takılınca açılır": ["Unlocks when your bağlama gets its neck", "Wenn deine Bağlama ihren Hals bekommt", "Откроется, когда у вашей багламы появится гриф"],
+"Sazına teller takılınca açılır": ["Unlocks when your bağlama gets its strings", "Wenn deine Bağlama ihre Saiten bekommt", "Откроется, когда на вашу багламу натянут струны"],
+"Sazın usta işi olunca açılır": ["Unlocks when your bağlama is finished", "Wenn deine Bağlama ein Meisterstück ist", "Откроется, когда ваша баглама станет работой мастера"]
 };
 let d='tr';try{if(location.hash.startsWith('#%7B'))d=JSON.parse(decodeURIComponent(location.hash.slice(1))).dil||'tr'}catch{}
 export const DIL=['tr','en','de','ru'].includes(d)?d:'en';
