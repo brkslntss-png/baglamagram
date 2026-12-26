@@ -9,7 +9,7 @@ const gonder=m=>{const d=JSON.stringify(m);if(window.ReactNativeWebView?.postMes
 let premium=!!UY.premium;
 // Burak Hoca'nın kendi yüzü yalnız onun hesabında seçenek olarak görünür (uygulama ben: true gönderir)
 const BEN=UY.ben===true, gor=(c,k,v)=>gorunur(c,k,v)&&(v!='hoca'||BEN&&c=='e');
-const SURUM=8; // parçalar (v/*.json) değişince artır
+const SURUM=9; // parçalar (v/*.json) değişince artır
 let S=cevir(null), gecmis=[], sek=1;
 // Çalışarak kazanılanlar: acik = açılmış parçalar, ilerle = { parça: [şimdi, hedef] }. Kendi sazı: { i, agac, kapak, burgu, sedef } (Saz ilerlemesi)
 const ACIK=new Set(Array.isArray(UY.acik)?UY.acik:[]), ILER=UY.ilerle||{}, SAZIM=UY.uyg?{i:Math.max(3,+UY.saz?.i||0),agac:UY.saz?.agac,kapak:UY.saz?.kapak,burgu:UY.saz?.burgu,sedef:UY.saz?.sedef}:{i:9,agac:'ardic',kapak:'ladin',burgu:'acik',sedef:'kakma'};
@@ -40,7 +40,7 @@ const PLT=/^(palto|kaftan)$/, KALIP={kaftan:'palto',takim:'blazer',smokin:'blaze
 const HOCA=s=>s.yuztip=='hoca', EK=(s,k)=>s[k]!='hoca'?s[k]:HOCA(s)?'burak':{sac:'yanfade',sakal:'kisa',biyik:'dogal'}[k];
 const adlar=s=>{const L=[...(HOCA(s)?['kafa.ust.burak',`kafa.alt.burak.${s.agiz}`,'liner.burak','kirpik.burak','kas.burak']:[`kafa.ust.${s.gozboy}.${s.goz}`,`kafa.alt.${s.agiz}.${s.dolgun}`,`liner.${s.gozboy}.${s.goz}.${s.liner}`,`kirpik.${s.gozboy}.${s.goz}.${s.kirpik}`,`kas.${s.gozboy}.${s.kas}`]),'govde','kol2.'+s.poz,'giy.'+(KALIP[ustu(s)]||ustu(s)),'ayak.'+s.ayak];
   const u=ustu(s),k=KOL[u]; if(k)L.push(`kol.${k}.${s.poz}`); const e=ELB.test(u); if(!e)L.push('alt.'+s.altg); if(e||/sort|etek/.test(s.altg)||s.ayak=='babet'||s.corap!='yok')L.push('bacak');
-  if(s.poz=='saz')L.push(s.sazrenk=='benim'?'sazim':'saz'); if(s.poz=='mik')L.push('mikrofon'); if(s.bas!='yok')L.push('bas.'+s.bas);
+  if(s.poz=='saz')L.push(s.sazrenk=='benim'?'sazim':'saz'); if(s.poz=='mik')L.push('mikrofon'); if(s.bas!='yok')L.push('bas.'+(s.bas=='kasketduz'?'kasket':s.bas));
   if(s.sac!='yok'&&!ORTU(s)){L.push('sac.'+EK(s,'sac'));if(/kuyruk|orgu/.test(s.sac))L.push('toka.'+s.sac)}
   if(s.sakal!='yok'&&s.sakal!='uc')L.push('sakal.'+EK(s,'sakal')); if(s.biyik!='yok')L.push('biyik.'+EK(s,'biyik'));
   if(s.gozluk!='yok'){L.push('gozluk.'+s.gozluk);L.push('cam.'+s.gozluk)}
@@ -78,7 +78,7 @@ float dudakM(vec3 p){float u=clamp(abs(p.x)/ag.y,0.,1.),x=p.x;float mid=ag.w+ag.
 float nokta(vec2 p,float r){vec2 i=floor(p),f=fract(p)-.5;vec2 o=vec2(hs(i),hs(i+7.))-.5;return 1.-smoothstep(r*.5,r,length(f-o*.6));}
 float pl(float x,float a,float b,float ya,float yb){return mix(ya,yb,clamp((x-a)/(b-a),0.,1.));}
 float sacS(vec3 p){float t=abs(atan(p.x,p.z+.10))*57.3;float y=t<22.?pl(t,0.,22.,.74,.73):t<42.?pl(t,22.,42.,.73,.70):t<56.?pl(t,42.,56.,.70,.50):t<68.?pl(t,56.,68.,.50,.18):t<80.?pl(t,68.,80.,.18,-.10):t<92.?pl(t,80.,92.,-.10,.16):t<112.?pl(t,92.,112.,.16,.10):t<135.?pl(t,112.,135.,.10,-.28):pl(t,135.,180.,-.28,-.62);return smoothstep(y-.05,y+.05,p.y);}
-float sakS(vec3 p){float x=abs(p.x);float u=x<.20?pl(x,0.,.2,-.30,-.32):x<.33?pl(x,.2,.33,-.32,-.40):x<.45?pl(x,.33,.45,-.40,-.42):x<.62?pl(x,.45,.62,-.42,-.30):x<.78?pl(x,.62,.78,-.30,-.10):pl(x,.78,.95,-.10,.05);float m=1.-smoothstep(u-.05,u+.04,p.y);m*=smoothstep(.85,1.10,length(vec2(p.x/.31,(p.y+.575)/.185)));return m*smoothstep(-1.16,-1.02,p.y)*smoothstep(-.35,-.05,p.z+.3*step(p.y,-.5));}`;
+float sakS(vec3 p){float x=abs(p.x);float u=x<.20?pl(x,0.,.2,-.30,-.32):x<.33?pl(x,.2,.33,-.32,-.40):x<.45?pl(x,.33,.45,-.40,-.42):x<.62?pl(x,.45,.62,-.42,-.30):x<.78?pl(x,.62,.78,-.30,-.10):pl(x,.78,.95,-.10,.05);float m=1.-smoothstep(u-.05,u+.04,p.y);m*=smoothstep(.85,1.10,length(vec2(p.x/.31,(p.y+.575)/.185)));float ar=p.y<-.95?pl(p.y,-1.22,-.95,.50,.20):p.y<-.60?pl(p.y,-.95,-.60,.20,-.03):-.03;return m*smoothstep(-1.24,-1.10,p.y)*smoothstep(ar-.07,ar+.09,p.z);}`;
 const DESF=`
 #if DES>=13&&DES<=19
  r=k1;
@@ -139,7 +139,7 @@ const DESF=`
   {float l=dot(r,vec3(.3,.59,.11));vec3 c=k2*(.58+.85*l);r=mix(r,c,.90);}
  #elif DES==26
   if(vP.z>0.){float e=abs(vP.x)-(.10+.34*smoothstep(-2.75,-1.45,vP.y));float w=max(1.-smoothstep(.030,.036,e),smoothstep(.052,.056,e)*(1.-smoothstep(.066,.070,e)));w=max(w,smoothstep(.300,.304,e)*(1.-smoothstep(.314,.318,e)));
-   float y=fract(vP.y*3.2)-.5;vec2 q=vec2((e-.185)*3.2,y);float d=abs(q.x)+abs(q.y);w=max(w,smoothstep(.26,.275,d)*(1.-smoothstep(.325,.34,d)));float a=atan(q.y,q.x);w=max(w,1.-smoothstep(.0,.03,length(q)-.10-.05*cos(a*4.)));w=max(w,1.-smoothstep(.030,.045,length(vec2(q.x,abs(q.y)-.44))));r=mix(r,k2,w);}
+   float u=e-.185,zg=abs(fract(vP.y*2.6)-.5)*2.;float za=.058*(zg*2.-1.);w=max(w,1.-smoothstep(.013,.018,abs(u-za)));w=max(w,1.-smoothstep(.013,.018,length(vec2(u-.052*sign(.5-zg),(abs(fract(vP.y*2.6+.0)-.5)-(zg>.5?.5:0.))/2.6))));r=mix(r,k2,w);}
   else{vec2 q=vec2(vP.x,vP.y+2.28);float l=length(q),a=atan(q.y,q.x);vec2 c=abs(q);float s8=max(c.x,c.y),s9=(c.x+c.y)*.7071;float yl=min(s8,s9);float w=smoothstep(.375,.380,yl)*(1.-smoothstep(.405,.410,yl));w=max(w,smoothstep(.300,.304,yl)*(1.-smoothstep(.314,.318,yl)));w=max(w,1.-smoothstep(.0,.012,l-.145-.065*cos(a*8.)));w=max(w,smoothstep(.500,.504,l)*(1.-smoothstep(.518,.522,l))*step(0.,sin(a*24.)));w=max(w,1.-smoothstep(.022,.028,abs(vP.y+3.10)));r=mix(r,k2,w);r=mix(r,k1,1.-smoothstep(.055,.065,l));}
  #elif DES==27
   {vec2 q=duz(vP)*17.;q.x+=.5*mod(floor(q.y),2.);vec2 i=floor(q),f=fract(q)-.5;float h=hs(i);float t=.5+.5*sin(h*40.+dot(vP,vec3(9.,7.,5.))+vViewPosition.x*6.+vViewPosition.y*4.);r=mix(k1*.42,mix(k1,k2,pow(t,5.)),1.-smoothstep(.40,.50,length(f)));}
@@ -210,27 +210,27 @@ const onbel=new Map(), sirtDoku=s=>{const u=ustu(s),F=s.forma!='yok',zem=F?s.for
     if(s.marka!='yok'&&u!='yelek'&&!KLASIK.test(u)){renk(k);const b=s.markayer=='buyuk';if(b&&!acik&&!/gomlek|yelek|takim|smokin|blazer|palto|kaftan|esofmanust|suveter/.test(u))yer(0,0,s.baski=='yok'?-2.12:-1.90,.94,()=>MARKA[s.marka](x));else yer(0,/takim|smokin|blazer|palto|kaftan/.test(u)?.60:u=='hoodie'?.41:.37,/suveter|kyelek|takim|smokin|blazer|palto|kaftan/.test(u)?-2.36:-1.98,/takim|smokin|blazer|palto|kaftan/.test(u)?.26:u=='hoodie'?.33:.36,()=>MARKA[s.marka](x));yer(1,0,b?-2.20:-1.86,b?1.0:.46,()=>MARKA[s.marka](x))}}
   const t=new T.CanvasTexture(c);t.anisotropy=8;onbel.set(a,t);if(onbel.size>24){const[k,v]=onbel.entries().next().value;v.dispose();onbel.delete(k)}return t};
 const sapkaDoku=s=>{const a='sapka'+s.marka+s.basrenk;if(onbel.has(a))return onbel.get(a);const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.textAlign='center';x.textBaseline='middle';x.fillStyle=x.strokeStyle=zit(s.basrenk);x.translate(256,128);x.scale(.62,.62);MARKA[s.marka](x);const t=new T.CanvasTexture(c);t.anisotropy=8;onbel.set(a,t);return t};
-const KESP={kasket:[.18,.57],sapka:[.10,.51],bere:[.06,.50],fotr:[0,.60]};
+const KESP={kasket:[.18,.57],kasketduz:[.18,.57],sapka:[.10,.51],bere:[.06,.50],fotr:[0,.60]};
 const GOLGE={asker:[.62,1],kisa:[.94,0],yok:[0,0],tepeacik:[0,0],alin:[0,0],mohikan:[.80,1]};
 const malz=(m,ad,s)=>{const n=m.ad,tn=n=='ten',kafa=tn&&ad.startsWith('kafa');let k1='#000000',k2='#000000',des=0,dok=0,r=m.r,sh=m.s,met=0,cc=0,bk=0;
   const u=ustu(s),FR=s.forma!='yok',fr=FR?s.forrenk.split('|'):0,c1=fr?fr[0]:s.k1,c2=fr?fr[1]:s.k2,Ds={duz:0,cizgi:1,kareli:2,puan:3,cicek:4,kilim:5}[s.desen],D=fr?{fduz:19,cubuklu:13,parcali:14,yatay:15,capraz:16,bant:17,damali:18,kollu:19}[s.fordesen]:Ds,TK=u=='kaftan'?24:/^(takim|blazer|palto|kyelek)$/.test(u)?{cizgi:22,kareli:23}[s.desen]||0:0,bv=!FR&&s.baski!='yok'||s.marka!='yok'||FR,bd=s.c=='k'&&/^(govde|kol|kol2|giy|alt|bacak|boyun)(\.|$)/.test(ad),ALT=s.forma!='yok'?s.altrenk:s.altrenk;
   if(tn){if(kafa&&HOCA(s)){r=.60;sh*=.6}k1=s.ten;k2=s.ruj=='yok'?HOCA(s)?KOY(s.ten,'#a8505a',.62):KOY(s.ten,'#a03a3c',.58):s.ruj}
   else if(/^(kumas|kol|yaka)$/.test(n)){k1=c1;k2=c2;const kl=n=='kol';
-    if(u=='yelek'||u=='kyelek'||u=='suveter')k1='#f6f1e6';
+    if(u=='yelek')k1='#f6f1e6';else if(u=='kyelek'||u=='suveter')k1=c2;
     else if(TKM.test(u)||PLT.test(u)||/^(deri|kot|hirka|kolej)$/.test(u)){if(n=='yaka')k1='#f6f1e6';else des=TK;if(kl&&u=='kolej')k1=c2;if(n=='kumas')k1=c2}
     else{des=n=='yaka'?0:D;if(FR&&s.fordesen=='fduz'){des=19;k2=kl?c1:c2}if(n=='kumas'&&bv){bk=1;if(des==5)des=0}if(u=='esofmanust')des=20}
     if(/kazak|hirka/.test(u))dok=1;if(kl&&u=='deri'){r=.36;sh=0}if(u=='kot'&&kl||u=='kotgomlek'){dok=2;if(u=='kotgomlek')des=0}if(u=='mont'){r=.42;sh=.1;des=0}if(u=='abiye'){r=.38;sh=.5}if(FR){r=.62;sh=.25}}
   else if(n=='tac'){k1='#dcae48';met=.92;r=.24}
   else if(n=='klapa'){k1=c1;k2=c2;des=TK;if(u=='kaftan'){k1=c2;des=0;r=.45;met=.35}if(u=='smokin'||s.ust=='sahneceket'&&!FR){r=.44;sh=.1;k1=s.ust=='sahneceket'?c2:KOY(c1,'#000000',.45);des=0}}
   else if(n=='ceket'){k1=c1;k2=c2;des=TK;if(bv)bk=1;if(u=='kot'){des=9;dok=2}if(u=='kolej'){des=21;r=.85;sh=.3}if(/hirka|suveter/.test(u))dok=1;}
-  else if(n=='ic'){k1=PLT.test(u)?c2:c2;if(bv&&u!='palto'&&u!='kot'&&s.baski!='yok')bk=1} else if(n=='beyaz'){k1='#f6f1e6';if(/^(suveter|kyelek|takim|blazer)$/.test(u)&&parla(c2)>.45&&u!='blazer')k1=c2} else if(n=='yelek'){k1=s.k1;k2=s.k2;des=s.ust=='ozan'?26:6;if(des==26)r=.55}
+  else if(n=='ic'){k1=PLT.test(u)?c2:c2;if(bv&&u!='palto'&&u!='kot'&&s.baski!='yok')bk=1} else if(n=='beyaz'){k1='#f6f1e6';if(/^(suveter|kyelek)$/.test(u)||u=='takim'&&parla(c2)>.45)k1=c2} else if(n=='yelek'){k1=s.k1;k2=s.k2;des=s.ust=='ozan'?26:6;if(des==26)r=.55}
   else if(n=='pelerin'){k1=s.cantarenk;k2='#e2b23f';des=28}
   else if(n.startsWith('sz')){const Z=SAZIM,ham=Z.i<7,W={ardic:['#9a4522','#6f2c12'],dut:['#d9a03a','#b57a22'],ceviz:['#7a5232','#523320'],maun:['#a4472c','#7a2c1a']}[Z.agac||'ardic'],K={ladin:['#f2c481','#6b3518'],cam:['#c9793a','#4a220f']}[Z.kapak||'ladin'],B=Z.burgu=='koyu'?'#6d432a':'#e2a866';r=ham?.62:.24;cc=ham?0:.12;
     if(n=='sztekne'){k1=W[0];k2=W[1]}else if(n=='szkapak'){k1=K[0];k2=K[1]}else if(n=='szsap'){k1=B;k2='#2b1710'}else if(n=='szburguluk')k1=B;else if(n=='szburgu')k1=Z.burgu=='koyu'?'#24120b':'#5a3018';else if(n=='szperde')k1='#f3e6c8';else if(n=='szesik')k1='#3a1c10';else k1=Z.sedef=='beyaz'?'#f6f1e8':'#8fe0d2'}
   else if(n=='ikinci'||n=='ip')k1=s.k2; else if(n=='dugme')k1=/^(takim|smokin|blazer|palto|kyelek|hirka)$/.test(u)?KOY(s.k1,parla(s.k1)<.15?'#ffffff':'#000000',.35):'#fbf6ea'; else if(n=='saatk')k1=s.saatrenk; else if(n=='metal'){k1='#c9ccd2';met=.85;r=.3}
   else if(n=='alt'){k1=s.altrenk;k2='#ffffff';if(/kot/.test(s.altg)){des=8;dok=2}if(s.altg=='esofman')des=10}
   else if(n=='ayak'){k1=s.ayakrenk;k2=s.ayakrenk=='#ffffff'?'#26272d':'#ffffff';if(s.ayak=='klasik'){cc=.25;r=.42}} else if(n=='ikincia')k1=KOY(s.ayakrenk,'#ffffff',.35); else if(n=='corap'){k1='#8f1f2b';k2='#1f6a62';des=11;dok=1}
-  else if(n=='ortu'){k1=s.basrenk;k2='#fff6e4';if(s.bas!='bandana')des={duz:0,cicek:4,puan:3}[s.basdesen];else des=3} else if(n=='bone')k1=KOY(s.basrenk,'#000000',.35); else if(n=='sapka'){k1=s.basrenk;des=7} else if(n=='sapkad'){k1=s.basrenk;k2=KOY(s.basrenk,'#000000',.45)} else if(n=='bere'){k1=s.basrenk;dok=1} else if(n=='cicek'||n=='duz')k1=s.basrenk; else if(n=='toka')k1=s.k2;
+  else if(n=='ortu'){k1=s.basrenk;k2='#fff6e4';if(s.bas!='bandana')des={duz:0,cicek:4,puan:3}[s.basdesen];else des=3} else if(n=='bone')k1=KOY(s.basrenk,'#000000',.35); else if(n=='sapka'){k1=s.basrenk;if(s.bas=='kasketduz')dok=2;else des=7} else if(n=='sapkad'){k1=s.basrenk;k2=KOY(s.basrenk,'#000000',.45)} else if(n=='bere'){k1=s.basrenk;dok=1} else if(n=='cicek'||n=='duz')k1=s.basrenk; else if(n=='toka')k1=s.k2;
   else if(n=='gozluk'){k1=s.gozlukrenk;if(/c79a3c|c9ccd2/.test(k1)){met=.85;r=.25}} else if(n=='cam')k1=s.cam=='yok'?'#eef5ff':s.cam; else if(n=='taki'&&ad.startsWith('bilek.metal')){k1=s.saatrenk;met=.75;r=.30} else if(n=='taki'){k1=s.takirenk;met=.9} else if(n=='kayis')k1='#4a2f1f'; else if(n=='atki'){k1=s.boyunrenk;if(s.boyun=='atki'){dok=1;des=12}} else if(n=='kulaklik')k1=s.aksrenk; else if(n=='canta')k1=s.cantarenk; else if(n=='cizgi')k1='#1c1210'; else if(n=='dis')k1='#f4efe5'; else if(n=='dil')k1='#d9707a';
   if(s.ust=='sahneceket'&&!FR&&(n=='ceket'||n=='kol')){des=27;met=.55;r=.34;sh=0;bk=0;k1=c1;k2=KOY(c1,'#ffffff',.6)}
   const ETK=/etek|sort|esofman|bolkot|salvar/.test(s.altg)&&/^(tisort|vyaka|polo|atlet|gomlek|kotgomlek|futbol|basket)$/.test(u),SOKU=TKM.test(u)||ETK,bel=ad.startsWith('alt.')&&!SOKU?1:ad.startsWith('giy.')&&(ETK||SOKU&&n=='beyaz')||PLT.test(u)&&n=='ic'?2:ad=='bacak'&&!ELB.test(u)&&!/sort|etek/.test(s.altg)?3:ad=='bacak'&&s.altg=='sort'&&!ELB.test(u)?4:0;

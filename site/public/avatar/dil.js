@@ -815,6 +815,16 @@ const S={
 "Schal",
 "Шаль"
 ],
+"Düz kasket": [
+"Plain flat cap",
+"Schiebermütze, einfarbig",
+"Кепка однотонная"
+],
+"Top sakal": [
+"Circle beard",
+"Rundbart",
+"Круглая борода"
+],
 "Kasket": [
 "Flat cap",
 "Schiebermütze",
