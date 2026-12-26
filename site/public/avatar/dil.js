@@ -825,6 +825,11 @@ const S={
 "Rundbart",
 "Круглая борода"
 ],
+"Kısa top sakal": [
+"Short circle beard",
+"Kurzer Rundbart",
+"Короткая круглая борода"
+],
 "Kasket": [
 "Flat cap",
 "Schiebermütze",
@@ -1558,6 +1563,7 @@ const S={
 "Sahne ceketi": ["Stage jacket", "Bühnenjacke", "Сценический пиджак"],
 "Basamak madalyası": ["Level medal", "Stufenmedaille", "Медаль за ступень"],
 "Ozan yeleği": ["Minstrel's vest", "Bardenweste", "Жилет ашуга"],
+"Örtünün altında kalır": ["Hidden under the headscarf", "Bleibt unter dem Kopftuch", "Останется под платком"],
 "Kendi sazım": ["My own bağlama", "Meine eigene Bağlama", "Моя баглама"],
 "Saz atölyesi": ["Bağlama workshop", "Bağlama-Werkstatt", "Мастерская багламы"],
 "Usta pelerini": ["Master's cape", "Meisterumhang", "Плащ мастера"],
