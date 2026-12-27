@@ -165,3 +165,4 @@
 .sapsvg{position:relative;width:100%;border-radius:16px;overflow:hidden;background:radial-gradient(#3a2618,#1a0e08);cursor:pointer;touch-action:manipulation}.sapsvg svg{display:block;width:100%;height:auto}.yatik .z-gv .sapsvg{grid-column:1/-1}
 .sapic{position:relative}.sapic .perdei{position:absolute}#iz:not(.yatik) .sapsvg{overflow-x:auto;overscroll-behavior:contain}#iz:not(.yatik) .sapic{width:230%}
 .sapsvg.t0 .tel:not(.tel0),.sapsvg.t1 .tel:not(.tel1),.sapsvg.t2 .tel:not(.tel2){opacity:.22}
+.noktalar i{display:grid;place-items:center;font:800 11px Figtree;color:#2a1606}.noktalar i:not(:empty){width:auto;min-width:34px;padding:0 6px;border-radius:12px;flex:0 0 auto}
