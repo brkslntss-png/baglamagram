@@ -3,9 +3,9 @@
 // olduğu için telefon yalnız avatarın durduğu küçük kareyi çizer; yakın plan açıkken o da durur.
 // Uygulama ile: → { tur:'iz', durum:'hazir' | 'kayit' | 'bitti' | 'kapat', kayit?, sonuc? };  ← UY.kayit (kalınan yer)
 // Sürüm (?v=) ve avatar.js'teki UY.v birlikte artırılır: eski parça önbellekte kalırsa oyun açılmaz
-import {beden} from './beden.js?v=va';
-import * as Q from './iz-ses.js?v=va';
-import {tusPorte,sure,olcu,konak,kosesaz,NAGME,dizi,kumas,cekicis,ISTASYON,TORBA,sapSvg,sapX,SAP_Y,SAP_K} from './iz-cizim.js?v=va';
+import {beden} from './beden.js?v=vb';
+import * as Q from './iz-ses.js?v=vb';
+import {tusPorte,sure,olcu,konak,kosesaz,NAGME,dizi,kumas,cekicis,ISTASYON,TORBA,sapSvg,sapX,SAP_Y,SAP_K} from './iz-cizim.js?v=vb';
 
 const OL=1/5.1, EN=1200, BOY=800;
 const kis=(v,a,b)=>Math.min(b,Math.max(a,v)), bekle=ms=>new Promise(r=>setTimeout(r,ms));
@@ -132,7 +132,14 @@ export async function iz({T,kur,R,sc,S,UY,gonder,golgeDoku}){
   const kolOy=v=>{const r=kut(kolK),[x,y]=nok(v),R0=r.w*.34;let a=x-r.x-r.w/2,b=y-r.y-r.h/2;const u=Math.hypot(a,b)||1;if(u>R0){a*=R0/u;b*=R0/u}kolK.firstChild.style.transform=`translate(${a.toFixed(1)}px,${b.toFixed(1)}px)`;kolV=[a/R0,-b/R0]},kolBirak=()=>{kolV=null;kolK.classList.remove('tut');kolK.firstChild.style.transform=''};
   kolK.onpointerdown=v=>{v.stopPropagation();v.preventDefault();Q.ses();kolK.classList.add('tut');try{kolK.setPointerCapture(v.pointerId)}catch{}kolOy(v)};kolK.onpointermove=v=>{if(kolV)kolOy(v)};kolK.onpointerup=kolK.onpointercancel=kolK.onlostpointercapture=kolBirak;
   const kolYon=()=>{let[a,b]=kolV||[0,0];for(const[t,x,y]of[['ArrowLeft',-1,0],['KeyA',-1,0],['ArrowRight',1,0],['KeyD',1,0],['ArrowUp',0,1],['KeyW',0,1],['ArrowDown',0,-1],['KeyS',0,-1]])if(tuslar.has(t)){a+=x;b+=y}const u=Math.hypot(a,b);return u<.2?null:u>1?[a/u,b/u]:[a,b]};
-  addEventListener('keydown',v=>{if(/^(Arrow|Key[WASD])/.test(v.code)&&!v.ctrlKey&&!v.metaKey){tuslar.add(v.code);if(!mesgul()){klavye=true;v.preventDefault()}}else if((v.code=='KeyE'||v.code=='Enter')&&!mesgul()&&yakinK.querySelector('.ana')){v.preventDefault();yakinK.querySelector('.ana').click()}});addEventListener('keyup',v=>tuslar.delete(v.code));addEventListener('blur',()=>tuslar.clear());
+  // Bilgisayarda tuşlar: ok/WASD yürütür, Enter/E inceler, konuşmayı ilerletir; şifre ekranında ← → ince ayar düğmeleri.
+  // Portalda oyun çerçevenin içinde: odak dışarıda kalırsa tuşlar üst sayfadan da dinlenir.
+  const tusBas=v=>{if(v.ctrlKey||v.metaKey||v.altKey||v.defaultPrevented||v.target?.closest?.('input,textarea,[role=slider]'))return;const yon=/^(Arrow|Key[WASD])/.test(v.code),gir=v.code=='Enter'||v.code=='KeyE'||v.code=='Space';
+      if(yon){tuslar.add(v.code);if(yakinAcik){const y=v.code=='ArrowLeft'?0:v.code=='ArrowRight'?1:-1,L=kok.querySelectorAll('.z-yakin:not(.git) .okd');if(y>=0&&L.length==2){v.preventDefault();L[y].click()}}else if(!mesgul()){if(!klavye){klavye=true;yakinA='';ipucuTus?.remove()}v.preventDefault()}return}
+      if(!gir||v.repeat)return;const dis=v.view&&v.view!==window,dug=!dis&&v.target?.closest?.('button');if(konusuyor&&!dug){v.preventDefault();konusuyor.click()}else if(v.code!='Space'&&!mesgul()&&yakinK.querySelector('.ana')&&(!dug||dug.classList.contains('z-nokta'))){v.preventDefault();yakinK.querySelector('.ana').click()}},
+    tusBirak=v=>tuslar.delete(v.code),tusSil=()=>tuslar.clear();let ipucuTus=null;
+  const pen=[window];try{if(parent!==window&&parent.location.origin==location.origin)pen.push(parent)}catch{}for(const p of pen){p.addEventListener('keydown',tusBas);p.addEventListener('keyup',tusBirak);p.addEventListener('blur',tusSil)}addEventListener('pagehide',()=>{if(pen[1]){pen[1].removeEventListener('keydown',tusBas);pen[1].removeEventListener('keyup',tusBirak);pen[1].removeEventListener('blur',tusSil)}});try{window.focus()}catch{}
+  if(!DOKUN){ipucuTus=e('z-tus','<b>← ↑ ↓ →</b> yürü <b>Enter</b> incele',kok);setTimeout(()=>ipucuTus.classList.add('git'),16000)}
   const mes=()=>{const m=!!mesgul();if(m!==mesOnce){mesOnce=m;kok.classList.toggle('mesgul',m)}};
   const yakinlar=()=>{const L=(ayar.kontrol=='kol'||klavye)&&!mesgul()?YERLER[K.oda].map((y,i)=>({i,y,u:Math.abs(y[2][0]-ben.x),z:Math.abs(y[2][1]-ben.z)})).filter(q=>acik(q.y)&&q.u<.46&&q.z<.95&&(!egit||egit.izin.includes(q.y[0]))).sort((a,b)=>a.u-b.u).slice(0,3):[];const en=L[0]?.i;L.sort((a,b)=>a.y[2][0]-b.y[2][0]);const k=L.map(q=>q.i).join()+'/'+en;if(k==yakinA)return;yakinA=k;yakinK.innerHTML='';
     dunya.querySelectorAll('.z-nokta.sec').forEach(q=>q.classList.remove('sec'));for(const q of L){const b=e(q.i==en?'ana':'',yaz(q.y[0]),yakinK,'button');b.onclick=()=>yerAc(q.y);if(q.i==en)dunya.querySelectorAll('.z-nokta')[q.i]?.classList.add('sec')}};
@@ -491,7 +498,7 @@ export async function iz({T,kur,R,sc,S,UY,gonder,golgeDoku}){
     catch(h){if(h!==GEC)throw h}}
   // ── Ayarlar ──
   const ayarlar=()=>yakin('Ayarlar',({gv,kap})=>{const s=(ad,k,L)=>{const d=e('z-ayr',`<b>${ad}</b><span role="group" aria-label="${ad}"></span>`,gv);L.forEach(([v,t])=>{const b=e(ayar[k]===v?'on':'',t,d.lastChild,'button');b.setAttribute('aria-pressed',ayar[k]===v);b.onclick=()=>{Q.dugme(0,.5);ayarla({[k]:v});for(const q of d.lastChild.children){q.classList.toggle('on',q==b);q.setAttribute('aria-pressed',q==b)}if(k=='ekran')boyut();if(k=='ortam')ortam()}})};
-    s('Yürüme','kontrol',[['dokun','Dokunarak'],['kol','Joystick']]);if(DOKUN&&Math.min(innerWidth,innerHeight)<600&&innerHeight>innerWidth||yan)s('Ekran','ekran',[['yan','Yan'],['dik','Dik']]);s('Ortam sesi','ortam',[[true,'Açık'],[false,'Kapalı']]);const r=e('z-sira',null,gv);if(!egit){e('','Hikâyeyi izle',r,'button').onclick=()=>kap('hik');e('','Eğitimi baştan oyna',r,'button').onclick=()=>kap('egit')}},{not:'Oyun sürümü '+(UY.v||'')}).then(async v=>{if(v=='hik')return hikaye();if(v!='egit')return;K.donus=K.oda;K.oda='egitim';kaydet();perde.classList.add('ac');await bekle(500);await odaKur(true)});
+    s('Yürüme','kontrol',[['dokun','Dokunarak'],['kol','Joystick']]);if(!DOKUN)e('z-ayr','<b>Klavye</b><span>Ok tuşları yürütür, Enter inceler, Esc geri döner</span>',gv);if(DOKUN&&Math.min(innerWidth,innerHeight)<600&&innerHeight>innerWidth||yan)s('Ekran','ekran',[['yan','Yan'],['dik','Dik']]);s('Ortam sesi','ortam',[[true,'Açık'],[false,'Kapalı']]);const r=e('z-sira',null,gv);if(!egit){e('','Hikâyeyi izle',r,'button').onclick=()=>kap('hik');e('','Eğitimi baştan oyna',r,'button').onclick=()=>kap('egit')}},{not:'Oyun sürümü '+(UY.v||'')}).then(async v=>{if(v=='hik')return hikaye();if(v!='egit')return;K.donus=K.oda;K.oda='egitim';kaydet();perde.classList.add('ac');await bekle(500);await odaKur(true)});
   const ayD=e('z-yuv z-ayar','<svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg>',kok,'button');ayD.setAttribute('aria-label','Ayarlar');ayD.onclick=()=>{if(!mesgul())ayarlar()};
   // ── Dokunma: boş yere yürü, parmakla sağa sola bak ──
   Q.ses();let suruk=false,p0=null;kok.addEventListener('pointerdown',v=>{Q.ses();suruk=false;p0=dunya.contains(v.target)?[...nok(v),dx]:null});
