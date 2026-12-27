@@ -35,3 +35,8 @@ export const uyu=()=>c?.suspend?.(), uyan=()=>c?.resume?.();
 // Plak: gramofondan gelir gibi dar bantlı ve cızırtılı çıkış
 export const plak=sn=>{const a=c.createBiquadFilter(),b=c.createBiquadFilter(),v=c.createGain();a.type='highpass';a.frequency.value=230;b.type='lowpass';b.frequency.value=3400;v.gain.value=1.15;a.connect(b);b.connect(v);v.connect(ana);cal(tampon('ciz',3,(d,sr,n)=>{const g=gurultu(21);for(let i=0;i<n;i++){const z=g();d[i]=(Math.abs(z)>.9998?z*.22:0)}}),0,.9,{cikis:v,hiz:1,sus:Math.min(2.9,sn)});if(sn>2.9)for(let t=2.8;t<sn;t+=2.8)cal(onb.get('ciz'),t,.9,{cikis:v,sus:Math.min(2.9,sn-t)});
   return{cek:(f,t,g)=>{const[b2,h]=tel(f);cal(b2,t,g,{hiz:h,cikis:a})},davul:(k,t,g)=>{const s=davul(k,t,0);const b3=onb.get('d'+k);cal(b3,t,g,{cikis:a})}}};
+
+// Kapalı çarşı: bakır tas (büyük kalın ve uzun, küçük ince ve kısa) ve karanlıktaki çekiç
+const cinla=(f,sn,P)=>(d,sr,n)=>{for(let j=0;j<n;j++){const x=j/sr;let v=0;for(const[o,g,k]of P)v+=Math.sin(6.2832*f*o*x)*g*Math.exp(-x*k);d[j]=v*.5*Math.min(1,j/20)*(j>n-800?(n-j)/800:1)}};
+export const tas=(b,t=0,g=.8)=>cal(b?tampon('tasb',2.4,cinla(233,2.4,[[1,.9,2],[2.31,.5,3.4],[3.84,.25,6],[6.1,.12,14]])):tampon('task',1.3,cinla(587,1.3,[[1,.8,4.5],[2.4,.4,8],[4.1,.2,15]])),t,g);
+export const cekic=(t=0,g=.9)=>cal(tampon('cekic',.32,cinla(1040,.32,[[1,.5,16],[1.52,.4,22],[2.74,.25,40],[.19,.6,48]])),t,g);
