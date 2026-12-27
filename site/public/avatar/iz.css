@@ -178,3 +178,4 @@
 .snv{display:grid;place-items:center}.snv img{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#5b6fa8}.snv.calar img{box-shadow:0 0 0 4px #ffd98a88}
 .snr{display:flex;gap:10px;justify-content:center;margin:12px 0}.snr button{flex:1 1 0;max-width:96px;min-height:58px;border-radius:16px;background:linear-gradient(#7a4424,#4a2612);box-shadow:inset 0 0 0 2px #c99a62;font:800 18px/1 Figtree;color:#ffe9c4}.snr button.vur{animation:snrv .5s}@keyframes snrv{0%{background:#ffd98a;color:#2a1606}}
 .kurs{display:grid;place-items:center}.kurs svg{height:min(46vh,240px);width:auto}
+.sapic .bagi{width:24px;height:24px;margin:-12px;display:grid;place-items:center;font:800 13px/1 Figtree;color:#2a1606}.sapic .bagi.tuttu{background:#7fe08a}
