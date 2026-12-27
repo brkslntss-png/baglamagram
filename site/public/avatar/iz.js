@@ -3,9 +3,9 @@
 // olduğu için telefon yalnız avatarın durduğu küçük kareyi çizer; yakın plan açıkken o da durur.
 // Uygulama ile: → { tur:'iz', durum:'hazir' | 'kayit' | 'bitti' | 'kapat', kayit?, sonuc? };  ← UY.kayit (kalınan yer)
 // Sürüm (?v=) ve avatar.js'teki UY.v birlikte artırılır: eski parça önbellekte kalırsa oyun açılmaz
-import {beden} from './beden.js?v=j';
-import * as Q from './iz-ses.js?v=j';
-import {tusPorte,sure,olcu,konak,kosesaz,NAGME,dizi,kumas,cekicis,ISTASYON,TORBA} from './iz-cizim.js?v=j';
+import {beden} from './beden.js?v=k';
+import * as Q from './iz-ses.js?v=k';
+import {tusPorte,sure,olcu,konak,kosesaz,NAGME,dizi,kumas,cekicis,ISTASYON,TORBA} from './iz-cizim.js?v=k';
 
 const OL=1/5.1, EN=1200, BOY=800;
 const kis=(v,a,b)=>Math.min(b,Math.max(a,v)), bekle=ms=>new Promise(r=>setTimeout(r,ms));
@@ -235,7 +235,7 @@ export async function iz({T,kur,R,sc,S,UY,gonder,golgeDoku}){
   Object.assign(X,{
    duduk:()=>yakin('Beş vagonun düdüğü',({gv,tamam,yanlis,kilitli})=>{const d=res(gv,'y-dudukler','1/.56'),L=C.duduk.L;L.forEach((q,i)=>{const b=e('dud',`<b>${q.h}</b>`,d,'button');yer(b,50+(i-2)*18-8.5,12,17,78);b.setAttribute('aria-label',`${q.h} vagonunun düdüğü`);b.onpointerdown=()=>{Q.ses();Q.sus();Q.buhar(q.f);b.classList.remove('vur');void b.offsetWidth;b.classList.add('vur')}});
      let g=[];const s=e('harfler',null,gv),h=e('harfler sec3',null,gv);const ciz2=()=>{s.innerHTML='';h.innerHTML='';for(let i=0;i<5;i++){const b=e(g[i]!=null?'dolu':'',g[i]!=null?L[g[i]].h:'',s,'button');b.setAttribute('aria-label',g[i]!=null?`${i+1}. sıra ${L[g[i]].h}, geri al`:`${i+1}. sıra boş`);b.onclick=()=>{if(kilitli()||g[i]==null)return;g.splice(i,1);ciz2()}}
-      L.forEach((q,i)=>{const b=e(g.includes(i)?'yok':'',q.h,h,'button');b.onclick=async()=>{if(kilitli()||g.includes(i))return;Q.dugme();g.push(i);ciz2();if(g.length<5)return;await bekle(450);if(g.map(j=>L[j].h).join('')==C.duduk.k)tamam(`“${C.duduk.k}”. Bu vagonda ondan bir tane var.`,2200);else{yanlis('Harfler bir şeye benzemedi. Birazdan yeniden dene.');g=[];setTimeout(ciz2,900)}}})};ciz2()},{genis:1,not:'Düdüklere dokun, dinle. Harfleri kalından inceye sırala.'}),
+      L.forEach((q,i)=>{const b=e(g.includes(i)?'yok':'',q.h,h,'button');b.onclick=async()=>{if(kilitli()||g.includes(i))return;Q.dugme();g.push(i);ciz2();if(g.length<5)return;await bekle(450);if(g.map(j=>L[j].h).join('')==C.duduk.k)tamam(`“${C.duduk.k}”. Bu vagonda ondan bir tane var.`,2200);else{yanlis('Harfler bir şeye benzemedi. Birazdan yeniden dene.');g=[];setTimeout(ciz2,900)}}})};ciz2()},{genis:1,not:'1. Düdüklere tek tek dokun, dinle.\n2. En kalın sesli düdüğün harfine aşağıda dokun; ilk kutuya geçer.\n3. Kalından inceye doğru öbür harfleri sırayla koy.\nYanlış harfe kutuda dokunursan geri gelir. Beş harf, vagondaki bir eşyanın adı olur.'}),
    cagri:()=>yakin('Çağrı panosu',({gv,tamam,yanlis,kilitli})=>{const d=res(gv,'y-cagri','1/.86'),n=C.ray.reduce((a,b)=>a+b,0);d.classList.add('kisa');for(let i=0;i<12;i++){const b=e('cgr',null,d,'button');yer(b,50+((i%4)-1.5)*19.4-7.6,26+(i>>2)*24-8.8,15.2,17.6);b.setAttribute('aria-label',`${i+1} numara`);b.onclick=async()=>{if(kilitli())return;Q.dugme();b.classList.add('sec2');await bekle(300);if(i+1==n)tamam(`${n} numaralı kompartımanın kapısı açıldı.`,1600);else{yanlis('O kompartıman boş. Zil bir süre çalmayacak.');setTimeout(()=>b.classList.remove('sec2'),900)}}}
      let me=0;const s=e('z-sira',null,gv),b=e('ana','Rayları dinle',s,'button');b.onclick=()=>{if(performance.now()<me)return;Q.ses();const sn=rayCal();me=performance.now()+sn*1000;b.classList.add('calar');setTimeout(()=>b.classList.remove('calar'),sn*1000)}},{not:'Rayları dinle, bir turdaki vuruşları say. O numaralı düğmeye bas.'}),
    bavul:()=>yakin('Bavulun kilidi',({gv,tamam,yanlis,kilitli})=>{const d=res(gv,'y-sap','1/.215'),X0=f=>(.70*(1-2**(-KOMA[f]/53))+.018)/.36*100,AD=['ust','orta','alt'];d.classList.add('sapk');let t=0,p=5,g=[];const im=e('perdei',null,d),alt=e('sapalt',null,gv),yz=e('sapyaz',null,alt);
