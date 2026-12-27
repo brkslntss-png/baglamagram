@@ -3,9 +3,9 @@
 // olduğu için telefon yalnız avatarın durduğu küçük kareyi çizer; yakın plan açıkken o da durur.
 // Uygulama ile: → { tur:'iz', durum:'hazir' | 'kayit' | 'bitti' | 'kapat', kayit?, sonuc? };  ← UY.kayit (kalınan yer)
 // Sürüm (?v=) ve avatar.js'teki UY.v birlikte artırılır: eski parça önbellekte kalırsa oyun açılmaz
-import {beden} from './beden.js?v=n';
-import * as Q from './iz-ses.js?v=n';
-import {tusPorte,sure,olcu,konak,kosesaz,NAGME,dizi,kumas,cekicis,ISTASYON,TORBA,sapSvg,sapX,SAP_Y} from './iz-cizim.js?v=n';
+import {beden} from './beden.js?v=o';
+import * as Q from './iz-ses.js?v=o';
+import {tusPorte,sure,olcu,konak,kosesaz,NAGME,dizi,kumas,cekicis,ISTASYON,TORBA,sapSvg,sapX,SAP_Y} from './iz-cizim.js?v=o';
 
 const OL=1/5.1, EN=1200, BOY=800;
 const kis=(v,a,b)=>Math.min(b,Math.max(a,v)), bekle=ms=>new Promise(r=>setTimeout(r,ms));
@@ -57,7 +57,7 @@ const ODA={
  egitim:{ad:'Ustanın atölyesi',kam:{p:[0,1.95,5.4],h:[0,1.17,-3.8]},yer:[-3.0,3.0,.75,2.72],gir:[.7,1.2],cam:[],alev:[],yama:{}},
  atolye:{ad:'Ustanın atölyesi',kam:{p:[0,1.95,5.4],h:[0,1.17,-3.8]},yer:[-3.0,3.0,.75,2.72],gir:[1.5,1.2],ortam:'yagmur',cam:[[83,173,91,90],[180,173,88,90],[83,268,91,127],[180,268,88,127]],
   alev:[[805,406,190],[871,431,120],[0,572,260,1],[537,163,150]],yama:{mektupyok:[560,270,104,110],cekmece:[500,455,222,205],oyuk:[770,180,310,290],kutu:[890,380,140,100]}},
- carsi:{ad:'Kapalı çarşı',kam:{p:[0,1.95,5.6],h:[0,1.22,-3.9]},yer:[-3.0,3.0,.75,2.55],gir:[-2.1,1.0],cam:[],
+ carsi:{ad:'Kapalı çarşı',ortam:'carsi',kam:{p:[0,1.95,5.6],h:[0,1.22,-3.9]},yer:[-3.0,3.0,.75,2.55],gir:[-2.1,1.0],cam:[],
   alev:[[258,202,170],[603,202,170],[917,202,170],[3,202,150],[1188,202,150]],yama:{kumas:[296,168,308,532],bakir:[616,168,276,532],antika:[906,168,278,532]}},
  tren:{ad:'Gece treni',kam:{p:[0,1.95,5.6],h:[0,1.22,-3.9]},yer:[-3.0,3.0,.75,2.55],gir:[.4,1.0],ortam:'tren',kar:1,cam:[[182,262,128,176],[910,262,72,168]],
   alev:[[97,250,120],[628,236,130],[1041,250,120],[16,568,150,1]],yama:{kompart:[664,196,208,524],makinist:[1010,196,190,524]}},
