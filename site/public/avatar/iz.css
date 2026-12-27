@@ -161,3 +161,7 @@
 #iz:not(.yatik):not(.cok) .z-hik .adam{left:-21%}#iz:not(.yatik):not(.cok) .z-hik .k-sabah{left:38%}
 #iz .z-gorev{pointer-events:none}#iz .z-gorev .gec{pointer-events:auto}
 .tonad{margin:0 0 2px;text-align:center;font:700 30px/1.15 NotoK,serif;letter-spacing:.5px}.yatik .tonad{font-size:24px}
+.z-not{white-space:pre-line}
+.sapsvg{position:relative;width:100%;border-radius:16px;overflow:hidden;background:radial-gradient(#3a2618,#1a0e08);cursor:pointer;touch-action:manipulation}.sapsvg svg{display:block;width:100%;height:auto}.yatik .z-gv .sapsvg{grid-column:1/-1}
+.sapic{position:relative}.sapic .perdei{position:absolute}#iz:not(.yatik) .sapsvg{overflow-x:auto;overscroll-behavior:contain}#iz:not(.yatik) .sapic{width:230%}
+.sapsvg.t0 .tel:not(.tel0),.sapsvg.t1 .tel:not(.tel1),.sapsvg.t2 .tel:not(.tel2){opacity:.22}
