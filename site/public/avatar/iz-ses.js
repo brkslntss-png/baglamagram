@@ -1,8 +1,18 @@
 // Saz Hırsızı · sesler: hepsi burada hesaplanır (bağlama teli, bardak, müzik kutusu, davul, mırıltı, yağmur…).
 let c=null,ana=null;const onb=new Map();
-export const ses=()=>{if(!c){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{if(/iPad|iPhone|iPod/.test(navigator.userAgent)&&navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+const UA=navigator.userAgent,IOS=/iPad|iPhone|iPod/.test(UA)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,WK=IOS||/Safari\//.test(UA)&&!/Chrom|Android|Edg/.test(UA);
+export const ses=()=>{if(!c){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{if(IOS&&navigator.audioSession)navigator.audioSession.type='playback'}catch{}
   c=new A({latencyHint:'interactive'});ana=c.createGain();ana.gain.value=.85;const l=c.createDynamicsCompressor();l.threshold.value=-6;l.ratio.value=12;l.attack.value=.003;l.release.value=.15;ana.connect(l);l.connect(c.destination)}
   if(c.state!=='running')c.resume?.().catch?.(()=>{});return c};
+// Safari: anlatıcı kaydından ya da arka plandan sonra bağlam "çalışıyor" görünüp sessiz kalabiliyor; bağlam yalnız bir dokunuşun SONUNDA açılır
+// (parmağın değdiği an yetmez). Her dokunuşta denetlenir, sessizse yenisi kurulur, ortam sesi sürer.
+let kirli=false,once=null,denendi=0;
+const olu=()=>!!once&&c.state==='running'&&performance.now()-once.p>300&&c.currentTime-once.s<(performance.now()-once.p)/5000;
+export const kirlet=()=>{if(WK)kirli=true};
+export const saglam=()=>!!c&&c.state==='running'&&!kirli&&!olu();
+const kur=()=>{const h=c.sampleRate,k=ortK;try{c.close?.()?.catch?.(()=>{})}catch{}c=null;canli=[];ort=null;once=null;denendi=0;kirli=false;ses();if(c.sampleRate!==h)onb.clear();ortam(k)};
+const onar=()=>{if(!c)return;const s=performance.now();if(kirli||olu()||c.state==='closed')return kur();if(c.state!=='running'){once=null;if(denendi&&s-denendi>500)return kur();denendi||=s;c.resume?.().catch?.(()=>{});return}denendi=0;once={p:s,s:c.currentTime}};
+for(const t of['pointerup','touchend','click','keydown'])addEventListener(t,onar,true);
 const tampon=(k,sn,f)=>{ses();let b=onb.get(k);if(!b){const sr=c.sampleRate,n=Math.floor(sr*sn);b=c.createBuffer(1,n,sr);f(b.getChannelData(0),sr,n);onb.set(k,b)}return b};
 const gurultu=t=>{let s=t;return()=>(s=s*16807%2147483647)/1073741823.5-1};
 let canli=[];
@@ -29,11 +39,11 @@ export const bul=()=>[0,.10,.20,.34].forEach((t,i)=>cek([293.66,349.23,440,587.3
 // Ortam: camda tek tük damla (atölye), işleyen saat (konak). Sürekli gürültü yok: hışırtı gibi duyuluyordu (Burak, 27 Aralık 2026).
 // Kayıttan ortam sesi (çarşı kalabalığı, tren vagonu): dikişsiz döngü, bir kez indirilir
 const DOSYA={carsi:['o-carsi',.9],tren:['o-tren',.85]},dosyaB={};let ortN=0;
-let ort=null;export const ortam=k=>{try{ort?.s.stop()}catch{}ort=null;const n=++ortN;if(!k||!c)return;if(DOSYA[k]){const[ad,g]=DOSYA[k],cal_=b=>{if(n!==ortN||!b)return;const s=c.createBufferSource(),v=c.createGain();s.buffer=b;s.loop=true;v.gain.value=0;v.gain.linearRampToValueAtTime(g,c.currentTime+2.5);s.connect(v);v.connect(ana);s.start();ort={s,v}};dosyaB[ad]??=fetch(new URL(`iz/${ad}.mp3?v=1`,location.href)).then(r=>r.arrayBuffer()).then(a=>new Promise((y,h)=>c.decodeAudioData(a,y,h))).catch(()=>null);dosyaB[ad].then(cal_);return}const s=c.createBufferSource(),v=c.createGain();
+let ort=null,ortK=null;export const ortam=k=>{ortK=k;try{ort?.s.stop()}catch{}ort=null;const n=++ortN;if(!k||!c)return;if(DOSYA[k]){const[ad,g]=DOSYA[k],cal_=b=>{if(n!==ortN||!b)return;const s=c.createBufferSource(),v=c.createGain();s.buffer=b;s.loop=true;v.gain.value=0;v.gain.linearRampToValueAtTime(g,c.currentTime+2.5);s.connect(v);v.connect(ana);s.start();ort={s,v}};dosyaB[ad]??=fetch(new URL(`iz/${ad}.mp3?v=1`,location.href)).then(r=>r.arrayBuffer()).then(a=>new Promise((y,h)=>c.decodeAudioData(a,y,h))).catch(()=>null);dosyaB[ad].then(cal_);return}const s=c.createBufferSource(),v=c.createGain();
   s.buffer=k=='tren'?tampon('otren',2.6,(d,sr)=>{[[.1,1],[.34,.8],[1.4,.9],[1.64,.7]].forEach(([b,g])=>{for(let j=0;j<sr*.16;j++){const x=j/sr;d[(b*sr|0)+j]+=(Math.sin(6.2832*(74-60*x)*x)*.8+Math.sin(6.2832*168*x)*.25*Math.exp(-x*30))*Math.exp(-x*24)*g*.30*Math.min(1,j/60)}})}):k=='yagmur'?tampon('oyagmur',13,(d,sr,n)=>{let t=3;const g=()=>(t=t*16807%2147483647)/2147483647;g();g();for(let i=0;i<30;i++){const b=g()*(n-sr*.2)|0,f=520+g()*620,a=.05+.16*g()*g(),u=sr*.09|0;for(let j=0;j<u;j++){const x=j/sr;d[b+j]+=Math.sin(6.2832*(f*x+f*.9*x*x))*Math.exp(-x*62)*a*Math.min(1,j/60)}}})
     :tampon('osaat',2,(d,sr)=>{[[0,980],[1,760]].forEach(([b,f])=>{for(let j=0;j<sr*.05;j++){const x=j/sr;d[(b*sr|0)+j]=(Math.sin(6.2832*f*x)*.6+Math.sin(6.2832*f*2.3*x)*.2)*Math.exp(-x*130)*.16*Math.min(1,j/12)}})});
   s.loop=true;v.gain.value=0;v.gain.linearRampToValueAtTime(k=='yagmur'?.55:.5,c.currentTime+2);s.connect(v);v.connect(ana);s.start();ort={s,v}};
-export const uyu=()=>c?.suspend?.(), uyan=()=>c?.resume?.();
+export const uyu=()=>{once=null;return c?.suspend?.()}, uyan=()=>{once=null;kirlet();return c?.resume?.()};
 // Plak: gramofondan gelir gibi dar bantlı ve cızırtılı çıkış
 export const plak=sn=>{const a=c.createBiquadFilter(),b=c.createBiquadFilter(),v=c.createGain();a.type='highpass';a.frequency.value=230;b.type='lowpass';b.frequency.value=3400;v.gain.value=1.15;a.connect(b);b.connect(v);v.connect(ana);cal(tampon('ciz',3,(d,sr,n)=>{const g=gurultu(21);for(let i=0;i<n;i++){const z=g();d[i]=(Math.abs(z)>.9998?z*.22:0)}}),0,.9,{cikis:v,hiz:1,sus:Math.min(2.9,sn)});if(sn>2.9)for(let t=2.8;t<sn;t+=2.8)cal(onb.get('ciz'),t,.9,{cikis:v,sus:Math.min(2.9,sn-t)});
   return{cek:(f,t,g)=>{const[b2,h]=tel(f);cal(b2,t,g,{hiz:h,cikis:a})},davul:(k,t,g)=>{const s=davul(k,t,0);const b3=onb.get('d'+k);cal(b3,t,g,{cikis:a})}}};
