@@ -1931,7 +1931,35 @@ const S={
 "REC",
 "AUFNAHME",
 "ЗАПИСЬ"
-]
+],
+"Fotoğraf modu": ["Photo mode", "Fotomodus", "Фоторежим"],
+"Avatara dön": ["Back to avatar", "Zurück zum Avatar", "Назад к аватару"],
+"Kaydet ya da paylaş": ["Save or share", "Speichern oder teilen", "Сохранить или поделиться"],
+"Resmi indir": ["Download picture", "Bild herunterladen", "Скачать картинку"],
+"Poz": ["Pose", "Pose", "Поза"],
+"Kamera": ["Camera", "Kamera", "Камера"],
+"Dikey hikâye": ["Vertical story", "Hochformat-Story", "Вертикальная история"],
+"Yatay": ["Landscape", "Querformat", "Горизонтально"],
+"Yakınlık": ["Zoom", "Zoom", "Приближение"],
+"Dönüş": ["Rotation", "Drehung", "Поворот"],
+"Kamera açısı": ["Camera angle", "Kamerawinkel", "Угол камеры"],
+"Yukarı aşağı": ["Up and down", "Hoch und runter", "Вверх и вниз"],
+"Sağa sola": ["Left and right", "Links und rechts", "Влево и вправо"],
+"Köşede baglamagram imzası": ["baglamagram signature in the corner", "baglamagram-Signatur in der Ecke", "Подпись baglamagram в углу"],
+"Kamerayı sıfırla": ["Reset camera", "Kamera zurücksetzen", "Сбросить камеру"],
+"Ders odası": ["Classroom", "Unterrichtsraum", "Класс"],
+"Köy meydanı": ["Village square", "Dorfplatz", "Деревенская площадь"],
+"Oturan": ["Sitting", "Sitzend", "Сидит"],
+"Alkışlayan": ["Clapping", "Klatschend", "Хлопает"],
+"Kollarını açan": ["Arms wide open", "Mit offenen Armen", "С распростёртыми руками"],
+"Kolunu kaldıran": ["Arm raised", "Mit erhobenem Arm", "С поднятой рукой"],
+"Kahkaha atan": ["Laughing", "Lachend", "Хохочет"],
+"Düşünen": ["Thinking", "Nachdenklich", "Задумался"],
+"Yol gösteren": ["Showing the way", "Zeigt den Weg", "Показывает дорогу"],
+"Parmak sallayan": ["Wagging a finger", "Mit erhobenem Finger", "Грозит пальцем"],
+"Eyvah diyen": ["Oh no", "Oh je", "Ой-ой"],
+"Uykulu": ["Sleepy", "Schläfrig", "Сонный"],
+"Mesaj yazan": ["Texting", "Schreibt eine Nachricht", "Пишет сообщение"]
 };
 let d='tr';try{if(location.hash.startsWith('#%7B'))d=JSON.parse(decodeURIComponent(location.hash.slice(1))).dil||'tr'}catch{}
 export const DIL=['tr','en','de','ru'].includes(d)?d:'en';
