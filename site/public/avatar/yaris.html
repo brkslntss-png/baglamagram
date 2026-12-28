@@ -115,7 +115,7 @@ details p{padding:8px 0;border-top:1px solid #2b3360;font-size:15px}details p b{
 <!-- avatar.js kendi sayfasının öğelerini bekler; burada görünmez -->
 <div id="duzen"></div>
 <!--KOD--><script type="module">
-globalThis.YARIS='./yaris/yaris.js?v=19eeea3e';
+globalThis.YARIS='./yaris/yaris.js?v=14ddab33';
 const olmadi=e=>{const y=document.getElementById('yuk');if(document.querySelector('#yaris.hazir')||y.dataset.hata)return;console.error(e);y.dataset.hata=1;const b=document.createElement('button');b.type='button';b.className='ana';b.textContent='Yeniden dene';b.onclick=()=>location.reload();y.replaceChildren('Stüdyo açılamadı, internetini kontrol et',b)};
 addEventListener('unhandledrejection',e=>olmadi(e.reason));addEventListener('error',e=>olmadi(e.error));
 try{const s=await(await fetch('index.html')).text();document.getElementById('duzen').innerHTML=s.split('<body>')[1].split('<script')[0];await import('./avatar.js?z='+Math.floor(Date.now()/6e4))}catch(e){olmadi(e)}
