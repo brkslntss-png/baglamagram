@@ -56,7 +56,7 @@ button{font:700 17px system-ui,sans-serif;color:inherit;border:0;cursor:pointer;
 /* jokerler: açık (altın), kullanıldı (soluk, üstü çizili), kilitli (kesik çizgili) */
 .jokerler{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.joker{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;padding:4px 6px;border-radius:14px;font-size:15px;line-height:1.1;text-align:left;color:#f3cf83;background:linear-gradient(#3a2c12,#1f1708);border:2px solid #e2b566}
 .joker svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.joker span{min-width:0}#panel .joker small{display:block;font-size:12px;font-weight:600;color:inherit;opacity:.85}
-.jokerler.cok{gap:5px}.jokerler.cok .joker{flex-direction:column;gap:2px;padding:4px 2px;font-size:12px;text-align:center}.jokerler.cok .joker svg{width:19px;height:19px}#panel .jokerler.cok .joker small{font-size:10px}
+.jokerler.cok{gap:5px}.jokerler.cok .joker{flex-direction:column;gap:2px;padding:4px 2px;font-size:12px;text-align:center}.jokerler.cok .joker svg{width:19px;height:19px}#panel .jokerler.cok .joker small{font-size:10px;width:100%}
 .joker:disabled{cursor:default;color:#aab0cf;background:#111a44;border-color:#3a4680}.joker.kilitli{border-style:dashed}.joker.kullanildi{opacity:.6}.joker.kullanildi span{text-decoration:line-through}.joker.kullanildi small{display:inline-block!important}
 .onay{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}#panel .onay p{font-size:17px;line-height:1.35;font-weight:600}.onay .sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.onay button{min-height:48px;padding:6px;border-radius:14px;font-size:16px;background:#262e57;border:2px solid #e2b566}.onay .evet{background:#f3cf83;color:#22150a}.onay .vaz{background:none;border-color:#8c93bd}.onay .kisi{max-width:100%;overflow:hidden;gap:4px;padding:3px 8px;font-size:14px}.onay .kisi b{min-width:0;overflow:hidden;text-overflow:ellipsis}.onay .kisi i{flex:none}
 /* Takıma Danış: yalnız bu sırada yazı kutusu */
@@ -115,7 +115,7 @@ details p{padding:8px 0;border-top:1px solid #2b3360;font-size:15px}details p b{
 <!-- avatar.js kendi sayfasının öğelerini bekler; burada görünmez -->
 <div id="duzen"></div>
 <!--KOD--><script type="module">
-globalThis.YARIS='./yaris/yaris.js?v=72dd01cb';
+globalThis.YARIS='./yaris/yaris.js?v=a5ee9377';
 const olmadi=e=>{const y=document.getElementById('yuk');if(document.querySelector('#yaris.hazir')||y.dataset.hata)return;console.error(e);y.dataset.hata=1;const b=document.createElement('button');b.type='button';b.className='ana';b.textContent='Yeniden dene';b.onclick=()=>location.reload();y.replaceChildren('Stüdyo açılamadı, internetini kontrol et',b)};
 addEventListener('unhandledrejection',e=>olmadi(e.reason));addEventListener('error',e=>olmadi(e.error));
 try{const s=await(await fetch('index.html')).text();document.getElementById('duzen').innerHTML=s.split('<body>')[1].split('<script')[0];await import('./avatar.js?z='+Math.floor(Date.now()/6e4))}catch(e){olmadi(e)}
