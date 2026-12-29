@@ -106,11 +106,14 @@ async function yasDurumu(token, email, kayit) {
 
 // Üyelik: kurucu, etkin hoca ya da üyeliği başlamış (ders paketi, hocanın verdiği erişim ya da süresi geçmemiş
 // aylık üyelik), ödemesi beklenmeyen ve dondurulmamış öğrenci. Döner: 'ok' | 'yok' | 'okunamadi'
+// Hediye Gold (doğum günü haftası, misafir bileti): sürerken Gold sayılır
+const hediyeVar = (f) => (Date.parse(f?.hediye_gold?.timestampValue || '') || 0) > Date.now();
 async function uyelikDurumu(token, email, kayit) {
   if (email === KURUCU) return 'ok';
   if (!kayit) return 'okunamadi';
   const f = kayit.fields || {};
   if (!kayit.yok && f.aktif?.booleanValue === false) return 'yok';
+  if (!kayit.yok && hediyeVar(f)) return 'ok';
   if (!kayit.yok && f.kayit_durumu?.stringValue !== 'bekliyor') {
     const bitis = Date.parse(f.dijital_bitis?.timestampValue || '') || 0;
     if (f.gold?.booleanValue === true || f.erisim_acik?.booleanValue === true || bitis > Date.now()) return 'ok';
@@ -274,17 +277,17 @@ export default async function handler(req) {
   {
     const token = (req.headers.get('authorization') || '').slice(7).trim();
     const kayit = await kayitOku(token, `kullanicilar/${encodeURIComponent(user.email)}`,
-        ['dijital_paket', 'dijital_surum', 'dijital_bitis', 'gold', 'erisim_acik', 'dogum_tarihi', 'veliler', 'kayit_durumu', 'aktif']);
+        ['dijital_paket', 'dijital_surum', 'dijital_bitis', 'hediye_gold', 'gold', 'erisim_acik', 'dogum_tarihi', 'veliler', 'kayit_durumu', 'aktif']);
     // Üyelik denetimi (Faz 2 A3): uygulama BurakAI'yi zaten yalnız üyelere gösteriyor; sunucu da aynısını ister
     const uye = await uyelikDurumu(token, user.email, kayit);
     if (uye === 'okunamadi') return json({ error: 'Şu an doğrulanamadı, biraz sonra yeniden dene.' }, 503, headers);
     if (uye !== 'ok') return json({ error: 'BurakAI üyelikle açılır.', uyelik: false }, 403, headers);
-    if (kayit?.fields && bronzMu(kayit.fields)) return json({ error: 'BurakAI Silver ve üstü üyeliklerde açılır.', uyelik: false }, 403, headers);
+    if (kayit?.fields && !hediyeVar(kayit.fields) && bronzMu(kayit.fields)) return json({ error: 'BurakAI Silver ve üstü üyeliklerde açılır.', uyelik: false }, 403, headers);
     const yas = await yasDurumu(token, user.email, kayit);
     if (yas === 'kucuk') return json({ error: 'BurakAI 18 yaş ve üstü içindir.', yas: 'kucuk' }, 403, headers);
     if (yas === 'bilinmiyor') return json({ error: 'BurakAI için önce doğum tarihini girmelisin.', yas: 'bilinmiyor' }, 403, headers);
     if (yas === 'okunamadi') return json({ error: 'Şu an doğrulanamadı, biraz sonra yeniden dene.' }, 503, headers);
-    if (kayit?.fields && silverMi(kayit.fields)) {
+    if (kayit?.fields && !hediyeVar(kayit.fields) && silverMi(kayit.fields)) {
       const bekle = await silverBekle(user.uid);
       if (bekle) return json({ error: `Silver üyelikte dakikada bir soru sorabilirsin. ${bekle} saniye sonra tekrar sor.`, bekle, silver: true }, 429, headers);
     }

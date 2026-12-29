@@ -33,7 +33,7 @@ export async function guncelFiyatlariYaz() {
   const plan: Record<string, { fiyat: number; ders: number }> = {};
   for (const p of PAKETLER) {
     const n = (p as any).ders || 1;
-    const f = p.uyelik === 'premium' ? (ders ? n * ders : p.fiyat) : (aylik(p.uyelik) || p.fiyat);
+    const f = p.uyelik === 'premium' ? (ders ? n * ders : p.fiyat) : (p as any).ay === 12 ? (sayi(d[`yillik_${p.uyelik}`]) || p.fiyat) : (aylik(p.uyelik) || p.fiyat);
     plan[p.id] = { fiyat: f, ders: n };
   }
   const fill = (tpl: string, v: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
@@ -46,6 +46,11 @@ export async function guncelFiyatlariYaz() {
     let text: string | null = null;
     if (f === 'fiyat') text = fill(tpl || '{p}', { p: fiyat(p.fiyat) });
     else if (f === 'dersBasi') text = fill(tpl || '{p}', { p: fiyat(p.fiyat / p.ders) });
+    // Yıllık Gold: y toplam, a ayda, g günde, k aylığa göre kazanç
+    else if (f === 'yil') {
+      const y = p.fiyat;
+      text = fill(tpl || '{y}', { y: fiyat(y), a: fiyat(Math.round(y / 12)), g: fiyat(Math.round(y / 365)), k: fiyat(Math.max(0, Math.round((plan.uye_gold?.fiyat || 0) * 12 - y))) });
+    }
     if (text != null) el.textContent = text;
   });
 }

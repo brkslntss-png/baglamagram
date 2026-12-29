@@ -63,8 +63,9 @@ export const PAKETLER_ACIK = true;
 
 export const PAKETLER = [
   { id: 'uye_bronz', key: 'packages.bronz', uyelik: 'bronz', ay: 1, fiyat: 59.99 },
-  { id: 'uye_silver', key: 'packages.silver', uyelik: 'silver', ay: 1, fiyat: 119.99 },
-  { id: 'uye_gold', key: 'packages.gold', uyelik: 'gold', ay: 1, fiyat: 199.99 },
+  { id: 'uye_silver', key: 'packages.silver', uyelik: 'silver', ay: 1, fiyat: 179 },
+  { id: 'uye_gold', key: 'packages.gold', uyelik: 'gold', ay: 1, fiyat: 279 },
+  { id: 'uye_gold_yil', key: 'packages.gold', uyelik: 'gold', ay: 12, fiyat: 2890 },
   { id: 'gold4', key: 'packages.premium', uyelik: 'premium', ders: 4, fiyat: 4400 },
   { id: 'gold8', key: 'packages.premium', uyelik: 'premium', ders: 8, fiyat: 8800 },
   { id: 'gold12', key: 'packages.premium', uyelik: 'premium', ders: 12, fiyat: 13200 },
