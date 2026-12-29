@@ -1,5 +1,5 @@
 ---
-// Ders paketleri: satış sayfası. Sırayla (Burak, 29 Aralık 2026): üyelikler ve fiyat, Gold'da nasıl çalışılır,
+// Ders paketleri: satış sayfası. Sırayla (Burak, 29 Aralık 2026): üyelikler ve fiyat (dördü yan yana), Gold'da nasıl çalışılır,
 // karşılaştırma, Premium (hocayla ders), dört adım, neden Bağlamagram, hoca, güvence, sık sorulanlar, kayıt çağrısı.
 // Bütün "kayıt ol" bağlantıları portalın kayıt ekranına seçili paketle gider (/portal/?kayit=1&paket=…).
 // Sayfa açılışı ve kayıt tıklaması kişisiz sayılır (scripts/olay.ts → Yönetim › İstatistikler › Kayıt hunisi).
@@ -102,6 +102,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
           <button type="button" data-sure="yil" aria-pressed="true">{t(lang, 'pk5.yearly')}<em data-f="yil" data-p="uye_gold_yil" data-tpl={tpl('pk5.save', { k: '{k}' })}>{t(lang, 'pk5.save', { k: fiyat(kazanc) })}</em></button>
           <button type="button" data-sure="ay" aria-pressed="false">{t(lang, 'pk5.monthly')}</button>
         </div>
+        <a class="link-arrow prem-git" href="#premium">{t(lang, 'pk5.prem.t')}<Icon name="arrow-right" size={16} /></a>
       </div>
       <div class="uyeler" data-secili="yil">
         <article class="card pkg is-gold featured">
@@ -119,6 +120,29 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
           <a class="btn btn-gold s-ay" href={gold.link} data-kayit>{t(lang, 'pk5.goGold')}<Icon name="arrow-right" size={17} /></a>
           <p class="up">{t(lang, 'pk5.up')}</p>
         </article>
+        <article class="card pkg is-premium" id="premium">
+          <div class="pkg-top">
+            <span class="tag premium" lang="en">PREMIUM</span>
+            <span class="badge">{t(lang, 'pk.badge.premium')}</span>
+          </div>
+          <div class="price">
+            <strong class="per-lesson"><span data-f="dersBasi" data-p="gold4" data-tpl={tpl('pk.perLesson', { p: '{p}' })}>{t(lang, 'pk.perLesson', { p: fiyat(dersBasi) })}</span></strong>
+            <span class="muted small-label">{t(lang, 'packages.transfer')}</span>
+          </div>
+          <ul class="pkg-list">
+            {[t(lang, 'pk.g.l2'), t(lang, 'pk.g.l3'), t(lang, 'pk.g.l4')].map((x) => <li><Icon name="check" size={16} class="gold" />{x}</li>)}
+          </ul>
+          <span class="muted small-label">{t(lang, 'pk.prem.pick')}</span>
+          <div class="prem-rows">
+            {premium.map((p) => (
+              <a class="prem-row" href={p.link} data-kayit>
+                <span>{t(lang, 'pk.prem.row', { n: (p as any).ders, w: Math.round((p as any).ders / 4) })}</span>
+                <b data-f="fiyat" data-p={p.id}>{fiyat(p.fiyat)}</b>
+                <Icon name="arrow-right" size={16} />
+              </a>
+            ))}
+          </div>
+        </article>
         {[silver, bronz].map((p) => (
           <article class={`card pkg is-${p.uyelik}`}>
             <div class="pkg-top"><span class={`tag ${p.uyelik}`} lang="en">{p.uyelik === 'bronz' ? BRONZ.toUpperCase() : 'SILVER'}</span><span class="badge">{t(lang, `pk.badge.${p.uyelik}` as any)}</span></div>
@@ -131,7 +155,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
           </article>
         ))}
       </div>
-      <p class="alt-not"><span>{t(lang, 'packages.transfer')}</span> <a class="link-arrow" href="#premium">{t(lang, 'pk5.prem.t')}<Icon name="arrow-right" size={16} /></a></p>
+      <p class="alt-not"><span>{t(lang, 'packages.transfer')}</span></p>
     </div>
   </section>
 
@@ -221,36 +245,13 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
   </section>
 
   <!-- Premium: hocayla canlı ders -->
-  <section class="section-tight" id="premium">
+  <section class="section-tight">
     <div class="container hero-grid">
       <div class="hero-text">
         <span class="eyebrow">{t(lang, 'pk.hero.eyebrow')}</span>
         <h2 class="title-lg">{t(lang, 'pk.hero.title')}</h2>
         <p class="lead">{t(lang, 'pk.hero.lead')}</p>
-        <article class="card pkg is-premium">
-          <div class="pkg-top">
-            <span class="tag premium">PREMIUM</span>
-            <span class="badge">{t(lang, 'pk.badge.premium')}</span>
-          </div>
-          <h3 class="serif">{t(lang, 'packages.premium')}</h3>
-          <div class="price">
-            <span class="muted small-label">{t(lang, 'packages.transfer')}</span>
-            <strong class="per-lesson"><span data-f="dersBasi" data-p="gold4" data-tpl={tpl('pk.perLesson', { p: '{p}' })}>{t(lang, 'pk.perLesson', { p: fiyat(dersBasi) })}</span></strong>
-          </div>
-          <ul class="pkg-list">
-            {[t(lang, 'pk.g.l2'), t(lang, 'pk.g.l3'), t(lang, 'pk.g.l4')].map((x) => <li><Icon name="check" size={16} class="gold" />{x}</li>)}
-          </ul>
-          <span class="muted small-label">{t(lang, 'pk.prem.pick')}</span>
-          <div class="prem-rows">
-            {premium.map((p) => (
-              <a class="prem-row" href={p.link} data-kayit>
-                <span>{t(lang, 'pk.prem.row', { n: (p as any).ders, w: Math.round((p as any).ders / 4) })}</span>
-                <b data-f="fiyat" data-p={p.id}>{fiyat(p.fiyat)}</b>
-                <Icon name="arrow-right" size={16} />
-              </a>
-            ))}
-          </div>
-        </article>
+        <a class="btn btn-ghost" href="#premium">{t(lang, 'pk.prem.pick')}<Icon name="arrow-right" size={17} /></a>
       </div>
       <!-- Çizim: canlı ders ekranı, bağlama ve uçuşan notalar -->
       <div class="hero-art" aria-hidden="true">
@@ -551,9 +552,25 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
   .sure button { font: inherit; font-weight: 700; font-size: 15px; color: var(--text-2); background: none; border: 0; border-radius: 999px; min-height: 42px; padding: 0 18px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
   .sure button em { font-style: normal; font-size: 12.5px; opacity: 0.85; }
   .sure button[aria-pressed='true'] { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #15110a; }
-  .uyeler { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: clamp(14px, 2vw, 20px); align-items: stretch; }
+  /* Dördü yan yana (Burak, 30 Aralık 2026), tablodaki sırayla; tablette ikişer, telefonda Gold başta alt alta */
+  .prem-git { display: none; margin-top: 14px; font-size: 15px; }
+  #premium { scroll-margin-top: 90px; }
+  .uyeler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 18px); align-items: stretch; }
   .uyeler .featured .price strong { font-size: clamp(40px, 5vw, 54px); }
   .uyeler .featured .pkg-list li { font-size: 16px; color: var(--text); }
+  @media (min-width: 1061px) {
+    .uyeler { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .uyeler .is-bronz { order: 1; } .uyeler .is-silver { order: 2; } .uyeler .is-gold { order: 3; } .uyeler .is-premium { order: 4; }
+    .uyeler .pkg { padding: 20px; }
+    .uyeler .featured .price strong { font-size: 42px; }
+    .uyeler .featured .pkg-list li { font-size: 14.5px; }
+    .uyeler .per-lesson { font-size: 26px !important; }
+    .uyeler .price { min-height: 94px; }
+    .uyeler .price strong { min-height: 46px; display: flex; align-items: flex-end; flex-wrap: wrap; column-gap: 6px; }
+    .uyeler .prem-row :global(.icon) { display: none; }
+    .uyeler .prem-row { padding: 10px 11px; gap: 6px; font-size: 13px; }
+    .uyeler .prem-row b { font-size: 15px; white-space: nowrap; }
+  }
   .uyeler[data-secili='yil'] .s-ay, .uyeler[data-secili='ay'] .s-yil { display: none; }
   .up { font-size: 13.5px; color: var(--text-3); text-align: center; }
   .alt-not { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; font-size: 14.5px; color: var(--text-3); }
@@ -629,7 +646,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
   .price small { font-size: 15px; font-weight: 500; color: var(--text-2); }
   .small-label { font-size: 13px; }
   .per { font-size: 14px; color: var(--text-2); font-weight: 600; }
-  .per-lesson { font-size: 26px !important; }
+  .per-lesson { font-size: clamp(30px, 3.4vw, 40px) !important; }
   .tag.premium { background: #7B4BC9; }
   .pkg.is-premium { border-color: rgba(123, 75, 201, 0.55); }
   .is-premium .badge { color: #c7a6f5; }
@@ -703,8 +720,6 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
     .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 900px) {
-    .uyeler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .uyeler .featured { grid-column: 1 / -1; }
     .demo, .demo-uc { grid-template-columns: minmax(0, 1fr); }
     .hero-grid { grid-template-columns: 1fr; }
     .hero-art { max-width: 460px; }
@@ -715,6 +730,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
   }
   @media (max-width: 640px) {
     .uyeler, .features { grid-template-columns: minmax(0, 1fr); }
+    .prem-git { display: inline-flex; }
     .trial { flex-direction: column; align-items: flex-start; }
     .trial .btn { align-self: stretch; justify-content: center; }
     .cmp { font-size: 13px; table-layout: fixed; }
