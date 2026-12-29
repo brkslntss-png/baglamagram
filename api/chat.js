@@ -62,12 +62,20 @@ async function kayitOku(token, yol, alanlar) {
   }
 }
 
-function silverMi(f) {
-  // Ders paketi (Premium) ya da hocanın verdiği erişim varsa sınır yok
-  if (f.gold?.booleanValue === true || f.erisim_acik?.booleanValue === true) return false;
+// Aylık üyeliğin türü (Burak, 29 Aralık 2026: Bronz < Silver < Gold < Premium; uygulamada uyelikVeri.js aynısı):
+// dijital_surum 2 ise dijital_paket olduğu gibi; değilse eski adlandırma ('silver' = bugünkü Bronz, öteki = Silver).
+// Ders paketi (gold) ya da hocanın verdiği erişim varsa Premium. Süresi geçmiş aylık üyelik null.
+function aylikTuru(f) {
+  if (f.gold?.booleanValue === true || f.erisim_acik?.booleanValue === true) return 'premium';
   const bitis = Date.parse(f.dijital_bitis?.timestampValue || '') || 0;
-  return f.dijital_paket?.stringValue === 'silver' && bitis > Date.now();
+  if (bitis <= Date.now()) return null;
+  const v = f.dijital_paket?.stringValue || '';
+  if (Number(f.dijital_surum?.integerValue) === 2 && ['bronz', 'silver', 'gold'].includes(v)) return v;
+  return v === 'silver' ? 'bronz' : 'silver';
 }
+// Silver: dakikada bir soru. Bronz'da BurakAI kapalı.
+const silverMi = (f) => aylikTuru(f) === 'silver';
+const bronzMu = (f) => aylikTuru(f) === 'bronz';
 
 // BurakAI yalnız 18 yaş ve üstüne (Burak, 14 Aralık 2026; Gemini API koşulları 18 yaş altının kullandığı
 // uygulamada kullanımı yasaklıyor). Uygulamadaki features/access/age.js ile aynı hesap: velisi bağlı öğrenci
@@ -266,11 +274,12 @@ export default async function handler(req) {
   {
     const token = (req.headers.get('authorization') || '').slice(7).trim();
     const kayit = await kayitOku(token, `kullanicilar/${encodeURIComponent(user.email)}`,
-        ['dijital_paket', 'dijital_bitis', 'gold', 'erisim_acik', 'dogum_tarihi', 'veliler', 'kayit_durumu', 'aktif']);
+        ['dijital_paket', 'dijital_surum', 'dijital_bitis', 'gold', 'erisim_acik', 'dogum_tarihi', 'veliler', 'kayit_durumu', 'aktif']);
     // Üyelik denetimi (Faz 2 A3): uygulama BurakAI'yi zaten yalnız üyelere gösteriyor; sunucu da aynısını ister
     const uye = await uyelikDurumu(token, user.email, kayit);
     if (uye === 'okunamadi') return json({ error: 'Şu an doğrulanamadı, biraz sonra yeniden dene.' }, 503, headers);
     if (uye !== 'ok') return json({ error: 'BurakAI üyelikle açılır.', uyelik: false }, 403, headers);
+    if (kayit?.fields && bronzMu(kayit.fields)) return json({ error: 'BurakAI Silver ve üstü üyeliklerde açılır.', uyelik: false }, 403, headers);
     const yas = await yasDurumu(token, user.email, kayit);
     if (yas === 'kucuk') return json({ error: 'BurakAI 18 yaş ve üstü içindir.', yas: 'kucuk' }, 403, headers);
     if (yas === 'bilinmiyor') return json({ error: 'BurakAI için önce doğum tarihini girmelisin.', yas: 'bilinmiyor' }, 403, headers);

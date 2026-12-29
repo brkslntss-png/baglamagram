@@ -26,8 +26,9 @@ const fiyat = (n: number) => {
 const pk = (id: string) => PAKETLER.find((x) => x.id === id)!;
 const FIYATLAR = [
   { p: 'gold4', f: 'dersBasi', v: pk('gold4').fiyat / 4, key: 'home.hs.p.premium' },
-  { p: 'gold_ay', f: 'fiyat', v: pk('gold_ay').fiyat, key: 'home.hs.p.gold' },
-  { p: 'silver_ay', f: 'fiyat', v: pk('silver_ay').fiyat, key: 'home.hs.p.silver' },
+  { p: 'uye_gold', f: 'fiyat', v: pk('uye_gold').fiyat, key: 'home.hs.p.gold' },
+  { p: 'uye_silver', f: 'fiyat', v: pk('uye_silver').fiyat, key: 'home.hs.p.silver' },
+  { p: 'uye_bronz', f: 'fiyat', v: pk('uye_bronz').fiyat, key: 'home.hs.p.bronz' },
 ] as const;
 const sonYazi = posts(lang)[0];
 // Tırnak: Farsçada « »

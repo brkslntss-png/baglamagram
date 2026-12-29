@@ -56,14 +56,15 @@ export const SHOPIER = 'https://www.shopier.com/baglamagram';
 export const WHATSAPP = 'https://wa.me/905335060921';
 
 // Satılan üyelikler (uygulamada features/access/plans.js ve functions/index.js → PAKETLER ile aynı).
-// 14 Aralık 2026 (Burak): tek fiyat, vergiler dahil, yalnız havale/EFT (kartla ödeme, Shopier kaldırıldı); Silver ve
-// Gold aylık (Google Play'deki abonelik fiyatıyla aynı), Premium ders paketleri yalnız sitede (Play'de yok), ders başı
-// 1.100 ₺. Satın alma portalda: kayıt → ödeme. Sayfa açılınca güncel fiyatlar Firestore'dan okunur (scripts/fiyatlar.ts).
+// Dört üyelik (Burak, 29 Aralık 2026): Bronz, Silver, Gold aylık; Premium ders paketleri (ders başı ücret × ders
+// sayısı). Tek fiyat, vergiler dahil, yalnız havale/EFT. Satın alma portalda: kayıt → ödeme. Sayfa açılınca güncel
+// fiyatlar Firestore'dan okunur (scripts/fiyatlar.ts; Yönetim → Ders fiyatları).
 export const PAKETLER_ACIK = true;
 
 export const PAKETLER = [
-  { id: 'silver_ay', key: 'packages.silver', uyelik: 'silver', ay: 1, fiyat: 59.99 },
-  { id: 'gold_ay', key: 'packages.gold', uyelik: 'gold', ay: 1, fiyat: 119.99 },
+  { id: 'uye_bronz', key: 'packages.bronz', uyelik: 'bronz', ay: 1, fiyat: 59.99 },
+  { id: 'uye_silver', key: 'packages.silver', uyelik: 'silver', ay: 1, fiyat: 119.99 },
+  { id: 'uye_gold', key: 'packages.gold', uyelik: 'gold', ay: 1, fiyat: 199.99 },
   { id: 'gold4', key: 'packages.premium', uyelik: 'premium', ders: 4, fiyat: 4400 },
   { id: 'gold8', key: 'packages.premium', uyelik: 'premium', ders: 8, fiyat: 8800 },
   { id: 'gold12', key: 'packages.premium', uyelik: 'premium', ders: 12, fiyat: 13200 },
