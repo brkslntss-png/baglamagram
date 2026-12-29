@@ -4,7 +4,7 @@
 // don:  gövdenin dönüşü · esya: 'telefon' · fotoda: false ise fotoğraf modunda görünmez
 // Uygulamadaki kimlikler features/messages/cikartmaListe.js ile aynı olmalı (sınama: node scripts/test-cikartma.mjs).
 import {PREMIUM} from './secenek.js';
-export const CIZIM=1; // çıkartmaların çizimi değişince artır: uygulamadaki CIZIM ile birlikte; herkesinki bir kez yeniden çizilir
+export const CIZIM=2; // çıkartmaların çizimi değişince artır: uygulamadaki CIZIM ile birlikte; herkesinki bir kez yeniden çizilir
 export const POZ={
   dur:{ad:'Düz',ust:'dur'}, sal:{ad:'El sallayan',ust:'sal'}, saz:{ad:'Bağlama çalan',ust:'saz'},
   otur:{ad:'Oturan',isk:{otur:1}},
@@ -29,17 +29,28 @@ export const PAKET={
 };
 export const TEPKI={alkis:{p:'alkis',a:'gulus',yakin:1},gul:{p:'dur',a:'kahkaha',goz:'kisik',yuz:1,yas:1},sasir:{p:'dur',a:'saskin',goz:'iri',yuz:1},kalp:{p:'selam',a:'tebessum',yakin:1},begen:{p:'begeni',a:'gulus',yakin:1}};
 
+// Mesaj içindeki emojiler (Burak, 29 Aralık 2026): kafa büyük, ifade abartılı (yazı içinde çok küçük görünür).
+// if: [ağız köşeleri aşağı, kaş: + çatık, − üzgün] · kapali: [sağ, sol] göz (1 gülen yay, -1 uyuyan) · s: avatar seçimlerinin üstüne yazılanlar
+// Premium olanlar uygulamada (features/messages/emojiListe.js); kimlikler aynı olmalı
+export const EMOJI={
+  kahkaha:{p:'dur',a:'kahkaha',yas:1,kapali:[1,1]}, gulen:{p:'dur',a:'gulus',s:{yanak:1.3}}, kirpma:{p:'dur',a:'gulus',kapali:[1,0],if:[0,-.03]},
+  asik:{p:'dur',a:'kahkaha',s:{kalpgoz:1,gozluk:'yok',cam:'yok'}}, havali:{p:'dur',a:'tebessum',s:{gozluk:'ikon',gozlukrenk:'#15161a',cam:'#0c0d12'}},
+  sasiran:{p:'dur',a:'saskin',goz:'iri',if:[0,-.05]}, dusunen:{p:'dusun',a:'sakin',if:[0,.05],el:1,sus:'soru'}, uzgun:{p:'dur',a:'sakin',goz:'dusuk',if:[.10,-.11]},
+  aglayan:{p:'dur',a:'saskin',kapali:[-1,-1],if:[.09,-.11],yas:2}, kizgin:{p:'dur',a:'sakin',goz:'kisik',if:[.09,.12],kizar:.42}, uykulu:{p:'dur',a:'saskin',kapali:[-1,-1],sus:'zzz'},
+  utanan:{p:'dur',a:'tebessum',goz:'iri',if:[0,-.05],s:{yanak:1.6},kizar:.16}, begen:{p:'begeni',a:'gulus',el:1}, alkis:{p:'alkis',a:'gulus',el:1}, selam:{p:'sal',a:'gulus',el:1}, tesekkur:{p:'selam',a:'tebessum',el:1}
+};
+
 const telefon=T=>{const g=new T.Group(),m=(w,h,d,c,z=0)=>{const q=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:c,roughness:.35,metalness:.2}));q.geometry.gecici=true;q.position.z=z;return q};g.add(m(.36,.62,.05,'#22242c'),m(.31,.56,.01,'#bfe6ff',-.03));return g};
 
 // Gülmekten gelen gözyaşı: gözlerin dış kenarında damlalar (baş ile birlikte döner)
-const gozyasi=(T,g)=>{let bas=null;g.traverse(q=>{if(!bas&&q.isMesh&&/^kafa\.ust/.test(q.name))bas=q.parent});if(!bas)return;
+const gozyasi=(T,g,cok)=>{let bas=null;g.traverse(q=>{if(!bas&&q.isMesh&&/^kafa\.ust/.test(q.name))bas=q.parent});if(!bas)return;
   const G=new T.SphereGeometry(1,20,16),A=G.attributes.position;G.gecici=true;for(let i=0;i<A.count;i++){const y=A.getY(i);if(y>0){const k=Math.sqrt(Math.max(0,1-y))*.9+.0;A.setX(i,A.getX(i)*k);A.setZ(i,A.getZ(i)*k);A.setY(i,y*1.7)}}G.computeVertexNormals();
-  for(const e of[1,-1])for(const[X,Y,Z,b,a]of[[.60,-.10,.66,.105,.55],[.74,-.30,.50,.085,.85]]){const m=new T.Mesh(G,new T.MeshPhysicalMaterial({color:'#4db4ff',emissive:'#1f7fd6',emissiveIntensity:.35,roughness:.08,clearcoat:1}));m.position.set(e*X,Y,Z);m.scale.setScalar(b);m.rotation.z=e*a;bas.add(m)}};
+  for(const e of[1,-1])for(const[X,Y,Z,b,a]of cok?[[.36,-.16,.95,.10,0],[.40,-.40,.90,.13,0],[.42,-.68,.76,.10,0]]:[[.60,-.10,.66,.105,.55],[.74,-.30,.50,.085,.85]]){const m=new T.Mesh(G,new T.MeshPhysicalMaterial({color:'#4db4ff',emissive:'#1f7fd6',emissiveIntensity:.35,roughness:.08,clearcoat:1}));m.position.set(e*X,Y,Z);m.scale.setScalar(b);m.rotation.z=e*a;bas.add(m)}};
 
 /** Avatarı pozuyla kurar: { g: sahneye konacak grup, tepe, alt }. ek: { a: ağız, goz } */
 export async function pozKur({T,kur,S,poz,ek={}}){
-  const P=POZ[poz]||POZ.dur, s={...S,poz:P.ust||'dur'};if(ek.a)s.agiz=ek.a;if(ek.goz&&s.yuztip!='hoca')s.goz=ek.goz;
-  if(P.ust){const g=await kur(s);if(ek.yas)gozyasi(T,g);return{g,tepe:g.userData.tepe,alt:-7.5}}
+  const P=POZ[poz]||POZ.dur, s={...S,poz:P.ust||'dur'};if(ek.a)s.agiz=ek.a;if(ek.goz&&s.yuztip!='hoca')s.goz=ek.goz;Object.assign(s,ek.s);if(ek.kizar)s.ten='#'+new T.Color(s.ten).lerp(new T.Color('#e0301e'),ek.kizar).getHexString();if(ek.if)s.ifade=ek.if;if(ek.kapali)s.kapali=ek.kapali;
+  if(P.ust){const g=await kur(s);if(ek.yas)gozyasi(T,g,ek.yas>1);return{g,tepe:g.userData.tepe,alt:-7.5}}
   // sakla: aynı yüzle arka arkaya çizilen pozlarda (çıkartmalar) iskelet bir kez kurulur; sahibi işi bitince atar
   const yuz=[ek.a,ek.goz,ek.yas].join();let b=ek.sakla?.get(yuz);const ilk=!b;
   if(ilk){const {beden}=await import('./poz-beden.js?v=1');b=await beden({T,kur,S:s,OL:1});b.sifir={...b.poz};ek.sakla?.set(yuz,b)}
@@ -86,23 +97,24 @@ export async function kucukPng(cv,renk=128){const w=cv.width,h=cv.height,D=cv.ge
 const resim=async(c,k=.82)=>{const u=c.toDataURL('image/webp',k);return u.startsWith('data:image/webp')?u:kucukPng(c)};
 
 /** Bir pozu saydam kareye çizer. cek(g, y, yari, n): avatar.js'in çizicisi (merkez yüksekliği, yarım boy, piksel) → tuval */
-async function kare({kurP,at,cek,s,n,kenar,sakla}){const{g,tepe,sakli}=await kurP(s.p,{a:s.a,goz:s.goz,yas:s.yas,sakla}),ev=POZ[s.p];
+async function kare({kurP,at,cek,s,n,kenar,sakla}){const{g,tepe,sakli}=await kurP(s.p,{a:s.a,goz:s.goz,yas:s.yas,s:s.s,if:s.if,kapali:s.kapali,kizar:s.kizar,sakla:s.if||s.s||s.kapali?undefined:sakla}),ev=POZ[s.p];
   g.rotation.y=s.don||0;let ust,alt;
-  if(s.yuz){ust=tepe+.10;alt=-1.75}else{ust=(s.p=='zafer'?Math.max(tepe,1.25):tepe)+.22;alt=ev.isk?.otur?-7.62:s.p=='saz'?-4.35:s.yakin?-3.05:-4.05}
-  const yari=Math.max((ust-alt)/2,s.p=='saz'||s.p=='zafer'||s.p=='kucak'?2.95:s.p=='gel'?3.2:0),b=cek(g,alt+yari,yari,n);if(!sakli)at(g);
+  if(s.emoji){ust=tepe+.08;alt=s.p=='alkis'||s.p=='begeni'||s.p=='selam'?-2.72:s.el?-2.35:-1.38}else if(s.yuz){ust=tepe+.10;alt=-1.75}else{ust=(s.p=='zafer'?Math.max(tepe,1.25):tepe)+.22;alt=ev.isk?.otur?-7.62:s.p=='saz'?-4.35:s.yakin?-3.05:-4.05}
+  const yari=Math.max((ust-alt)/2,s.emoji?(s.p=='sal'?1.9:1.22):0,s.p=='saz'||s.p=='zafer'||s.p=='kucak'?2.95:s.p=='gel'?3.2:0),b=cek(g,alt+yari,yari,n);if(!sakli)at(g);
   const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');
   // çıkartma kenarı: beyaz çevre
   if(kenar){const m=document.createElement('canvas');m.width=m.height=n;const y=m.getContext('2d');y.drawImage(b,0,0);y.globalCompositeOperation='source-in';y.fillStyle='#fff';y.fillRect(0,0,n,n);const r=n*.016;for(let i=0;i<20;i++){const a=i/20*Math.PI*2;x.drawImage(m,r*Math.cos(a),r*Math.sin(a))}}
   if(s.sus){x.save();x.scale(n/512,n/512);SUS[s.sus](x);x.restore()}
   x.drawImage(b,0,0);return c}
 
-/** Bütün çıkartmalar, tepkiler ve yazıyor resmi: { yaz, t, paket: { avatar, ozel } } */
+/** Bütün çıkartmalar, tepkiler ve yazıyor resmi: { yaz, t, paket: { avatar, ozel, emoji } } */
 export async function cikartmalar(o){
   // Portalda bu sayfa uygulamayla aynı iş parçacığındadır: resimler arasında uygulamaya soluk verilir
-  const nefes=()=>new Promise(r=>setTimeout(()=>window.requestIdleCallback?requestIdleCallback(r,{timeout:1500}):r(),160)),t={},paket={avatar:{},ozel:{}};
+  const nefes=()=>new Promise(r=>setTimeout(()=>window.requestIdleCallback?requestIdleCallback(r,{timeout:1500}):r(),160)),t={},paket={avatar:{},ozel:{},emoji:{}};
   o={...o,sakla:new Map()};
   const yaz=await resim(await kare({...o,s:{p:'yaz',a:'tebessum'},n:128,kenar:true}));
   for(const k in TEPKI){t[k]=await resim(await kare({...o,s:TEPKI[k],n:112}));await nefes()}
   for(const p in PAKET)for(const k in PAKET[p]){paket[p][k]=await resim(await kare({...o,s:PAKET[p][k],n:256,kenar:true}));await nefes()}
+  for(const k in EMOJI){paket.emoji[k]=await resim(await kare({...o,s:{...EMOJI[k],emoji:1},n:136,kenar:true}),.7);await nefes()}
   for(const b of o.sakla.values())o.at(b.av);
   return{yaz,t,paket}}

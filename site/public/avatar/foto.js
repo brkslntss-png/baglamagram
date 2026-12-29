@@ -2,7 +2,7 @@
 // yatay resim olarak kaydeder ya da paylaşır. Pozlar poz.js'ten (çıkartmalarla aynı). Premium ve çalışarak açılan
 // parçaların kuralı avatardakiyle aynıdır: herkes dener, açılmamış parça varken resim alınmaz.
 // Sayfa → uygulama: { tur: 'foto', veri: JPEG veri adresi, en, boy }; tarayıcıda tek başına açılınca dosya iner.
-import {POZ,pozKur,premiumPoz} from './poz.js?v=13a';
+import {POZ,pozKur,premiumPoz} from './poz.js?v=13b';
 import {SEK,PREMIUM,ODUL} from './secenek.js';
 const BOY={kare:['Kare',1080,1080],dikey:['Dikey hikâye',1080,1920],yatay:['Yatay',1920,1080]};
 const kis=(v,a,b)=>Math.min(b,Math.max(a,v));
