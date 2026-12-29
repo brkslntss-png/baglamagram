@@ -1490,10 +1490,10 @@ const S={
 "Weiblich",
 "Женский"
 ],
-"Premium parçalar": [
-"Premium items",
-"Premium-Teile",
-"Элементы Premium"
+"Elmaslı parçalar": [
+"Diamond items",
+"Diamant-Teile",
+"Элементы с алмазом"
 ],
 "Paketlere göz at": [
 "See the packages",
@@ -1520,10 +1520,10 @@ const S={
 "Teil konnte nicht geladen werden, bitte neu laden",
 "Не удалось загрузить элемент, обновите страницу"
 ],
-"Premium parça deniyorsun": [
-"You are trying a Premium item",
-"Du probierst ein Premium-Teil",
-"Вы примеряете элемент Premium"
+"Elmaslı parça deniyorsun": [
+"You are trying a diamond item",
+"Du probierst ein Diamant-Teil",
+"Вы примеряете элемент с алмазом"
 ],
 "Adın": [
 "Your name",
@@ -1535,10 +1535,10 @@ const S={
 "Eigene Farbe",
 "Свой цвет"
 ],
-"Bu parçalar Premium üyelere özel:": [
-"These items are for Premium members:",
-"Diese Teile sind für Premium-Mitglieder:",
-"Эти элементы только для Premium:"
+"Bu parçalar Gold ve Premium üyelere özel:": [
+"These items are for Gold and Premium members:",
+"Diese Teile sind für Gold- und Premium-Mitglieder:",
+"Эти элементы для Gold и Premium:"
 ],
 "Kaydediliyor…": [
 "Saving…",
