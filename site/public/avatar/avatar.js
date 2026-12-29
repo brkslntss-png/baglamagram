@@ -592,7 +592,7 @@ $('#cik').onclick=async()=>{pen.close();gecmis.push({...S});const y={...S};for(c
 $('#dene').onclick=()=>{premium=!premium;hepsi=premium;$('#dene').setAttribute('aria-pressed',premium);panel();durum();resimler()};
 // Fotoğraf modu: eski uygulama resmi alamaz, orada düğme görünmez (uygulama foto: true gönderir)
 $('#foto-ac').hidden=!!UY.uyg&&!UY.foto;$('#foto-ac').onclick=async()=>{if(fotoda||!av)return;fotoda=true;ks++;an++;if(!donuk.hidden)donuk.hidden=true;const ac=document.activeElement;
-  try{const m=await import('./foto.js?v='+SURUM+'b');await m.foto({T,kur,at,S,UY,t,gonder,cekim,zeminCiz,kilitli,kazanilmamis,kosul,KILIT,kapat:()=>{fotoda=false;cizAna();resimler();ac?.focus?.({preventScroll:true})}})}catch(e){console.error(e);if(!document.getElementById('foto'))fotoda=false}};
+  try{const m=await import('./foto.js?v='+SURUM+'c');await m.foto({T,kur,at,S,UY,t,gonder,cekim,zeminCiz,kilitli,kazanilmamis,kosul,KILIT,gold:()=>premium,kapat:()=>{fotoda=false;cizAna();resimler();ac?.focus?.({preventScroll:true})}})}catch(e){console.error(e);if(!document.getElementById('foto'))fotoda=false}};
 $('#ben').hidden=!BEN;
 if(UY.uyg){document.body.classList.add('uyg');sahne.style.setProperty('--ust',(+UY.ust||0)+'px');if(UY.s)S=cevir(UY.s);if(BEN&&UY.s?.kilo==null){gecmis.push({...S});$('#geri').disabled=false;S={...ILK.e,...HOCAM}}if(UY.play)$('#pak').remove();$('#dene').remove();if(UY.tema)document.documentElement.dataset.theme=UY.tema}else{$('#kay').remove();$('#pak').remove()}
 for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);document.documentElement.lang=DIL;

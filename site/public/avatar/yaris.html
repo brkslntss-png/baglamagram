@@ -48,6 +48,7 @@ button{font:700 17px system-ui,sans-serif;color:inherit;border:0;cursor:pointer;
 .ekran.orta{display:grid;align-content:start;justify-items:center;text-align:center;padding-top:68px;font-size:38px}.ekran.orta small{font-size:21px;color:#f3cf83;margin-top:14px}.ekran.yazili{padding-top:34px}.ekran.yazili .logo{width:44%}
 .logo{display:block;width:78%;aspect-ratio:1000/173;background:url(yaris/logo.png?v=69c36e77) center/contain no-repeat;filter:drop-shadow(0 0 12px #7fa8ff99);animation:logo 3.6s ease-in-out infinite}@keyframes logo{50%{opacity:.72}}
 #sozler{position:absolute;z-index:100001;left:12px;right:12px;bottom:calc(14px + var(--sb));display:flex;flex-wrap:wrap;gap:6px;justify-content:center}#sozler button{font-size:14px;min-height:40px;padding:0 10px;border-radius:20px;background:#0c1022cc}
+#sozler .tepki{font-size:21px;width:42px;padding:0;line-height:1}.balon.emo{font-size:30px;line-height:1;padding:7px 11px;border-radius:22px 22px 22px 6px;animation:emo .45s cubic-bezier(.3,1.7,.5,1)}@keyframes emo{from{opacity:0;scale:.3}}
 #sozler.sus{display:none}
 [data-asama=lobi] #sozler,[data-asama=son] #sozler{display:none}
 /* yarışmacının masasındaki ekran: altın çerçeveli, geriye yatık konsol */
@@ -115,7 +116,7 @@ details p{padding:8px 0;border-top:1px solid #2b3360;font-size:15px}details p b{
 <!-- avatar.js kendi sayfasının öğelerini bekler; burada görünmez -->
 <div id="duzen"></div>
 <!--KOD--><script type="module">
-globalThis.YARIS='./yaris/yaris.js?v=6b4fd293';
+globalThis.YARIS='./yaris/yaris.js?v=41e84669';
 const olmadi=e=>{const y=document.getElementById('yuk');if(document.querySelector('#yaris.hazir')||y.dataset.hata)return;console.error(e);y.dataset.hata=1;const b=document.createElement('button');b.type='button';b.className='ana';b.textContent='Yeniden dene';b.onclick=()=>location.reload();y.replaceChildren('Stüdyo açılamadı, internetini kontrol et',b)};
 addEventListener('unhandledrejection',e=>olmadi(e.reason));addEventListener('error',e=>olmadi(e.error));
 try{const s=await(await fetch('index.html')).text();document.getElementById('duzen').innerHTML=s.split('<body>')[1].split('<script')[0];await import('./avatar.js?z='+Math.floor(Date.now()/6e4))}catch(e){olmadi(e)}
