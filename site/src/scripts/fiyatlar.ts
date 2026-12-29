@@ -26,12 +26,14 @@ export async function guncelFiyatlariYaz() {
   } catch {
     return;
   }
-  // Tek fiyat (14 Aralık 2026): ders_ucret (Premium ders başı; eski ders_havale de okunur), uye_gold, uye_silver
+  // Dört üyelik (29 Aralık 2026): ders_ucret (Premium ders başı; eski ders_havale de okunur), aylik_bronz,
+  // aylik_silver, aylik_gold (yoksa eski uye_silver = Bronz, uye_gold = Silver)
   const ders = sayi(d.ders_ucret) || sayi(d.ders_havale);
+  const aylik = (u: string) => sayi(d[`aylik_${u}`]) || (u === 'bronz' ? sayi(d.uye_silver) : u === 'silver' ? sayi(d.uye_gold) : null);
   const plan: Record<string, { fiyat: number; ders: number }> = {};
   for (const p of PAKETLER) {
     const n = (p as any).ders || 1;
-    const f = p.uyelik === 'premium' ? (ders ? n * ders : p.fiyat) : (sayi(d[`uye_${p.uyelik}`]) || p.fiyat);
+    const f = p.uyelik === 'premium' ? (ders ? n * ders : p.fiyat) : (aylik(p.uyelik) || p.fiyat);
     plan[p.id] = { fiyat: f, ders: n };
   }
   const fill = (tpl: string, v: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));

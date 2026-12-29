@@ -16,10 +16,18 @@ const fiyat = (n: number) => {
   return `${String(tam).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}${kurus ? `,${String(kurus).padStart(2, '0')}` : ''} ₺`;
 };
 const kayit = (uyelik: string, id: string) => `/portal/?kayit=1&uyelik=${uyelik}&paket=${id}`;
-// Tek fiyat (14 Aralık 2026): Silver, Gold aylık; Premium 4 / 8 / 12 ders (ders başı aynı ücret)
+// Dört üyelik (Burak, 29 Aralık 2026): Bronz, Silver, Gold aylık; Premium 4 / 8 / 12 ders (ders başı aynı ücret)
 const paketler = PAKETLER.map((p) => ({ ...p, link: kayit(p.uyelik, p.id) }));
-const silver = paketler.find((p) => p.id === 'silver_ay')!;
-const gold = paketler.find((p) => p.id === 'gold_ay')!;
+const bronz = paketler.find((p) => p.id === 'uye_bronz')!;
+const silver = paketler.find((p) => p.id === 'uye_silver')!;
+const gold = paketler.find((p) => p.id === 'uye_gold')!;
+const aylik = [bronz, silver, gold];
+const BRONZ = lang === 'tr' ? 'Bronz' : 'Bronze';
+const MADDE: Record<string, string[]> = {
+  bronz: ['pk4.b.l1', 'pk4.b.l2', 'pk4.b.l3', 'pk4.b.l4', 'pk.gl.l5'],
+  silver: ['pk4.s.l1', 'pk4.s.l2', 'pk4.s.l3', 'pk4.s.l4', 'pk4.s.l5'],
+  gold: ['pk4.g.l1', 'pk4.g.l2', 'pk4.g.l3', 'pk4.g.l4', 'pk4.g.l5'],
+};
 const premium = paketler.filter((p) => p.uyelik === 'premium');
 const gold4 = premium[0];
 const dersBasi = gold4.fiyat / (gold4 as any).ders;
@@ -36,23 +44,36 @@ const adimlar = [
   ['video', 'pk.s4'],
 ] as const;
 
-// Karşılaştırma: [özellik, silver, gold, premium]; true var, false yok, metin kısmen (uygulamada membership.js)
+// Karşılaştırma (Burak'ın onayladığı tablo): [özellik, bronz, silver, gold, premium]; true var, false yok, metin kısmen.
+// Uygulamadaki karşılığı features/access/membership.js → KARSILASTIRMA (ikisi birlikte değiştirilir).
 const Y = true;
 const N = false;
-const tablo: [string, boolean | string, boolean | string, boolean | string][] = [
-  [t(lang, 'pk.cmp.r8'), Y, Y, Y],
-  [t(lang, 'pk.cmp.r6'), Y, Y, Y],
-  [t(lang, 'pk.cmp.r9'), Y, Y, Y],
-  [t(lang, 'pk.s.l3'), Y, Y, Y],
-  [t(lang, 'pk.cmp.r7'), t(lang, 'pk.cmp.bati1'), Y, Y],
-  [t(lang, 'pk.cmp.r10'), t(lang, 'pk.cmp.first'), Y, Y],
-  [t(lang, 'pk.cmp.r11'), t(lang, 'pk.cmp.easy'), Y, Y],
-  [t(lang, 'pk.cmp.r12'), N, Y, Y],
-  [t(lang, 'pk.cmp.r13'), N, Y, Y],
-  [t(lang, 'pk.cmp.r5'), t(lang, 'pk.cmp.ai1'), Y, Y],
-  [t(lang, 'pk.cmp.r1'), N, N, Y],
-  [t(lang, 'pk.cmp.r2'), N, N, Y],
-  [t(lang, 'pk.cmp.r4'), N, N, Y],
+const v = (k: string) => t(lang, k as any);
+const tablo: [string, boolean | string, boolean | string, boolean | string, boolean | string][] = [
+  [v('pk4.r1'), N, N, N, Y],
+  [v('pk4.r2'), N, N, N, Y],
+  [v('pk4.r3'), v('pk4.v.makam'), Y, Y, Y],
+  [v('pk4.r4'), Y, Y, Y, Y],
+  [v('pk4.r5'), N, Y, Y, Y],
+  [v('pk4.r6'), N, Y, Y, Y],
+  [v('pk4.r7'), N, Y, Y, Y],
+  [v('pk4.r8'), Y, Y, Y, Y],
+  [v('pk4.r9'), N, Y, Y, Y],
+  [v('pk4.r10'), N, Y, Y, Y],
+  [v('pk4.r11'), v('pk4.v.hafta'), v('pk4.v.hafta'), Y, Y],
+  [v('pk4.r12'), v('pk4.v.zor'), Y, Y, Y],
+  [v('pk4.r13'), 'M1', Y, Y, Y],
+  [v('pk4.r14'), 'K1', Y, Y, Y],
+  [v('pk4.r15'), N, N, Y, Y],
+  [v('pk4.r16'), v('pk4.v.dk'), Y, Y, Y],
+  [v('pk4.r17'), v('pk4.v.minik'), v('pk4.v.bas'), Y, Y],
+  [v('pk4.r18'), Y, Y, Y, Y],
+  [v('pk4.r19'), N, Y, Y, Y],
+  [v('pk4.r20'), N, N, Y, Y],
+  [v('pk4.r21'), N, N, Y, Y],
+  [v('pk4.r22'), Y, Y, Y, Y],
+  [v('pk4.r23'), N, v('pk4.v.ai'), Y, Y],
+  [v('pk4.r24'), '2', '4', '5', '6'],
 ];
 const sorular = [1, 2, 3, 4, 5, 6, 7] as const;
 const guvence = [
@@ -298,6 +319,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
           <thead>
             <tr>
               <th scope="col"><span class="sr-only">{t(lang, 'pk.cmp.feature')}</span></th>
+              <th scope="col" class="c-bronz" lang={lang === 'tr' ? 'tr' : 'en'}>{BRONZ}</th>
               <th scope="col" class="c-silver" lang="en">Silver</th>
               <th scope="col" class="c-gold" lang="en">Gold</th>
               <th scope="col" class="c-premium" lang="en">Premium</th>
@@ -308,7 +330,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
               <tr>
                 <th scope="row">{ad}</th>
                 {v.map((x, j) => (
-                  <td class={j === 1 ? 'c-gold' : ''}>
+                  <td class={j === 2 ? 'c-gold' : ''}>
                     {x === true ? <span class="yes"><Icon name="check" size={18} stroke={2.4} /><span class="sr-only">{t(lang, 'pk.cmp.yes')}</span></span>
                       : x === false ? <span class="no"><Icon name="x" size={16} /><span class="sr-only">{t(lang, 'pk.cmp.no')}</span></span>
                       : <span class="part">{x}</span>}
@@ -318,12 +340,14 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
             ))}
             <tr class="price-row">
               <th scope="row">{t(lang, 'pk.cmp.price')}</th>
-              <td data-f="fiyat" data-p="silver_ay" data-tpl={tpl('pk.cmp.perMonth', { p: '{p}' })}>{t(lang, 'pk.cmp.perMonth', { p: fiyat(silver.fiyat) })}</td>
-              <td class="c-gold" data-f="fiyat" data-p="gold_ay" data-tpl={tpl('pk.cmp.perMonth', { p: '{p}' })}>{t(lang, 'pk.cmp.perMonth', { p: fiyat(gold.fiyat) })}</td>
+              {aylik.map((p) => (
+                <td class={p.uyelik === 'gold' ? 'c-gold' : ''} data-f="fiyat" data-p={p.id} data-tpl={tpl('pk.cmp.perMonth', { p: '{p}' })}>{t(lang, 'pk.cmp.perMonth', { p: fiyat(p.fiyat) })}</td>
+              ))}
               <td data-f="dersBasi" data-p="gold4" data-tpl={tpl('pk.perLesson', { p: '{p}' })}>{t(lang, 'pk.perLesson', { p: fiyat(dersBasi) })}</td>
             </tr>
             <tr class="cta-row">
               <td></td>
+              <td><a class="mini" href={bronz.link} data-kayit>{BRONZ}</a></td>
               <td><a class="mini" href={silver.link} data-kayit>Silver</a></td>
               <td class="c-gold"><a class="mini gold-btn" href={gold.link} data-kayit>Gold</a></td>
               <td><a class="mini" href={gold4.link} data-kayit>Premium</a></td>
@@ -343,10 +367,10 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
         <p class="lead">{t(lang, 'pk.price.lead')}</p>
       </div>
       <div class="prices reveal">
-        {[silver, gold].map((p) => (
+        {aylik.map((p) => (
           <article class={`card pkg is-${p.uyelik}${p.uyelik === 'gold' ? ' featured' : ''}`}>
             <div class="pkg-top">
-              <span class={`tag ${p.uyelik}`}>{p.uyelik.toUpperCase()}</span>
+              <span class={`tag ${p.uyelik}`} lang="en">{p.uyelik === 'bronz' ? BRONZ.toUpperCase() : p.uyelik.toUpperCase()}</span>
               <span class="badge">{t(lang, `pk.badge.${p.uyelik}` as any)}</span>
             </div>
             <h3 class="serif">{t(lang, p.key)}</h3>
@@ -355,10 +379,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
               <strong><span data-f="fiyat" data-p={p.id}>{fiyat(p.fiyat)}</span><small> {t(lang, 'packages.month')}</small></strong>
             </div>
             <ul class="pkg-list">
-              {(p.uyelik === 'gold'
-                ? [t(lang, 'pk.gl.l1'), t(lang, 'pk.gl.l2'), t(lang, 'pk.gl.l3'), t(lang, 'pk.gl.l4'), t(lang, 'pk.gl.l5')]
-                : [t(lang, 'pk.s.l1'), t(lang, 'pk.s.l2'), t(lang, 'pk.s.l3'), t(lang, 'pk.s.l4')]
-              ).map((x) => <li><Icon name="check" size={16} class="gold" />{x}</li>)}
+              {MADDE[p.uyelik].map((k) => <li><Icon name="check" size={16} class="gold" />{v(k)}</li>)}
             </ul>
             <a class={`btn ${p.uyelik === 'gold' ? 'btn-gold' : 'btn-ghost'}`} href={p.link} data-kayit><Icon name="user-plus" size={17} />{t(lang, 'pk.choose')}</a>
           </article>
@@ -515,7 +536,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
   .feat p { font-size: 15px; color: var(--text-2); }
 
   /* Fiyatlar */
-  .prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 20px); align-items: stretch; }
+  .prices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 20px); align-items: stretch; }
   .pkg { padding: 22px; display: flex; flex-direction: column; gap: 14px; position: relative; }
   .pkg.is-gold { border-color: var(--gold-line); }
   .pkg.featured { background: radial-gradient(120% 80% at 50% 0%, rgba(210, 172, 99, 0.16), transparent 70%), linear-gradient(180deg, var(--surface), var(--bg-2)); box-shadow: 0 30px 70px -40px rgba(210, 172, 99, 0.7); border-color: var(--gold); }
@@ -524,6 +545,8 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
   .tag { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; color: #fff; }
   .tag.gold { background: #C9A227; color: #15110a; }
   .tag.silver { background: #8E9AAF; }
+  .tag.bronz { background: #A86B3C; }
+  .is-bronz .badge { color: #e2b48c; }
   .badge { font-size: 12px; font-weight: 600; color: var(--gold-2); text-align: end; line-height: 1.3; }
   .is-silver .badge { color: var(--text-3); }
   .featured .badge { color: #15110a; background: var(--gold-2); padding: 3px 9px; border-radius: 999px; }
@@ -558,6 +581,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
   .cmp tbody th { text-align: start; font-weight: 500; color: var(--text-2); }
   .cmp thead th { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); padding-top: 18px; }
   .cmp thead th.c-silver { color: #b9c2d3; }
+  .cmp thead th.c-bronz { color: #e2b48c; }
   .cmp thead th.c-gold { color: var(--gold-2); }
   .cmp .c-gold { background: rgba(210, 172, 99, 0.07); }
   .cmp th:first-child { width: 46%; }
@@ -602,7 +626,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
   .final-note a { color: var(--gold-2); }
 
   @media (max-width: 1060px) {
-    .prices { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
+    .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; margin-inline: auto; }
     .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 900px) {
