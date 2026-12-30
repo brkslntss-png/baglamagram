@@ -24,7 +24,7 @@ const EMO0=30, HAR0=60;
 const HAZIR=k=>k<EMO0?t(SOZ[k]):k<HAR0?EMOJI[k-EMO0]:'';
 
 const CSS=`#ev{position:fixed;inset:0;overflow:hidden;background:#0d0a10;color:#fff7e8;font:16px/1.4 Figtree,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-#ev canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ev canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#0d0a10!important}
 #ev button{font:700 15px Figtree,system-ui,sans-serif;color:inherit;min-height:44px;border-radius:22px;padding:0 16px;background:#fff2;border:0;cursor:pointer;touch-action:manipulation}
 #ev button:disabled{opacity:.5}#ev .ana{background:#f0c65a;color:#2a1606}
 #ev .ust{position:absolute;left:12px;right:12px;top:calc(10px + var(--ust));display:flex;gap:8px;align-items:center;pointer-events:none;z-index:4}#ev .ust>*{pointer-events:auto}
@@ -126,7 +126,7 @@ export async function ev({T,kur,R,sc,UY,gonder,golgeDoku,ILK,cevir}){
 
   // ── Kamera: avatarın çevresinde ──
   const K={yaw:Math.PI+.35,egim:.36,uz:3.6,x:0,z:0,y:1.05};let W=1,H=1;
-  const boyutla=()=>{W=kok.clientWidth;H=kok.clientHeight;R.setPixelRatio(oran);R.setSize(W,H,false);cam.aspect=W/H;cam.fov=W<H?58:44;cam.updateProjectionMatrix()};new ResizeObserver(boyutla).observe(kok);boyutla();
+  const boyutla=()=>{W=kok.clientWidth;H=kok.clientHeight;R.setPixelRatio(oran);R.setSize(W,H,false);cam.aspect=W/H;cam.fov=W<H?58:44;cam.updateProjectionMatrix()};new ResizeObserver(()=>{boyutla();R.render(sc,cam)}).observe(kok);boyutla();
   K.x=ben.x;K.z=ben.z;K.yaw=.42;
   const kamera=dt=>{const f=Math.min(1,6*dt),hy=ben.yer>=0?.85:1.15;K.x+=(ben.x-K.x)*f;K.z+=(ben.z-K.z)*f;K.y+=(hy-K.y)*f;const c=Math.cos(K.egim);cam.position.set(K.x+Math.sin(K.yaw)*c*K.uz,K.y+Math.sin(K.egim)*K.uz,K.z+Math.cos(K.yaw)*c*K.uz);cam.lookAt(K.x,K.y,K.z)};
 
@@ -235,7 +235,7 @@ export async function ev({T,kur,R,sc,UY,gonder,golgeDoku,ILK,cevir}){
     let s=0;if(ana&&calan){ana.getByteTimeDomainData(vr);for(const v of vr){const d=(v-128)/128;s+=d*d}s=Math.min(1,Math.sqrt(s/vr.length)*5)}duz+=(s-duz)*.25;
     for(const k of KISI.values())pozla(k,sn);kamera(dt);O.kare(sn,cam);if(izi.material.opacity>0)izi.material.opacity=Math.max(0,izi.material.opacity-dt*.9);R.render(sc,cam);
     for(const k of KISI.values()){const[x,y,z]=ekranda(k,k.yer>=0?(YER[k.yer].tur=='minder'?1.25:1.5):1.95);k.d.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translateY(-100%)`;k.d.style.visibility=z<1?'':'hidden'}
-    topS+=performance.now()-ms;if(++kareS==60){if(topS/60>30&&oran>.8){oran=Math.max(.8,oran*.82);boyutla()}kareS=topS=0}};
+    topS+=performance.now()-ms;if(++kareS==60){if(topS/60>30&&oran>.8){oran=Math.max(.8,oran*.82);boyutla();R.render(sc,cam)}kareS=topS=0}};
   await ben.hazir;O.sazKur().then(()=>{R.shadowMap.needsUpdate=true}).catch(e=>console.error(e));kamera(1);requestAnimationFrame(kare);
   if(UY.sinama)window.__ev={ben,KISI,K,git,otur,elim,cal,sazAl,cayAl,O,goster,kisiEkle,cam,R,kartKapat,evim:()=>evim,oran:()=>oran,uzakKisi,YER};
   haberci('hazir');await yenile().catch(e=>{if(e?.message)hataYaz(e)});
