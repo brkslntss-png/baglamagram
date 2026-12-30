@@ -49,7 +49,7 @@ const yil = bul('uye_gold_yil');
         {u === 'premium'
           ? <a class="btn btn-gold" href="#premium" data-pt-kapat>{m.git[u]}</a>
           : <a class="btn btn-gold" href={`/portal/?kayit=1&uyelik=${u}&paket=${ID[u]}`} data-kayit>{m.git[u]}</a>}
-        {<a class="btn btn-ghost" data-deneme={u} hidden={u !== 'premium'} href={href(lang, 'online-egitim.html') + '#basvuru'}>{m.deneme}</a>}
+        {u === 'premium' && <a class="btn btn-ghost" href={href(lang, 'online-egitim.html') + '#basvuru'}>{m.deneme}</a>}
         {u === 'gold' && <a class="pt-link" href="/portal/?kayit=1&uyelik=gold&paket=uye_gold_yil" data-kayit data-f="yil" data-p="uye_gold_yil" data-tpl={m.yil}>{m.yil.replace('{y}', fiyat(yil)).replace('{k}', fiyat(Math.round(bul('uye_gold') * 12 - yil)))}</a>}
         <div class="pt-alt">
           <button type="button" class="pt-link" data-pt-bastan>{m.bastan}</button>
@@ -57,6 +57,18 @@ const yil = bul('uye_gold_yil');
         </div>
       </div>
     ))}
+    <div class="pt-sonuc" data-sonuc="deneme" hidden>
+      <p class="pt-adim">{m.dd.ust}</p>
+      <h3 tabindex="-1">{m.dd.baslik}</h3>
+      <p>{m.dd.metin}</p>
+      <p>{m.dd.kolay}</p>
+      <a class="btn btn-gold" href={href(lang, 'online-egitim.html') + '#basvuru'}>{m.dd.git}<Icon name="arrow-right" size={17} /></a>
+      <p class="pt-not" data-f="dersBasi" data-p="gold4" data-tpl={m.dd.sonra.replace('{p}', dersBasi)}>{m.dd.sonra.replace('{p}', dersBasi.replace('{p}', fiyat(bul('gold4') / 4)))}</p>
+      <div class="pt-alt">
+        <button type="button" class="pt-link" data-pt-bastan>{m.bastan}</button>
+        <button type="button" class="pt-link" data-pt-kapat>{m.hepsi}</button>
+      </div>
+    </div>
   </dialog>
 )}
 
@@ -79,13 +91,13 @@ const yil = bul('uye_gold_yil');
   @media (hover: hover) { .pt-cevaplar button:hover { border-color: var(--gold-line); } }
   .pt-sonuc:not([hidden]) { display: flex; flex-direction: column; gap: 14px; }
   .pt-sonuc h3 { font-family: var(--serif); font-size: 40px; }
+  .pt-sonuc[data-sonuc='deneme'] h3 { font-size: 34px; }
   .pt-fiyat strong { font-size: 24px; }
   .pt-sonuc ul { margin: 8px 0 0; padding-inline-start: 20px; }
   .pt-sonuc ul :global(li) { margin: 4px 0; }
   .pt-not { font-size: 15px; color: var(--text-2); }
   .pt-not:empty { display: none; }
   .pt-sonuc .btn { justify-content: center; }
-  .pt-sonuc .btn[hidden] { display: none; }
   .pt-link { font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0; background: none; border: 0; color: var(--gold-2); cursor: pointer; text-align: start; }
   .pt-alt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; }
 </style>
@@ -111,7 +123,8 @@ const yil = bul('uye_gold_yil');
       // Son soruda "hayır" diyene Premium önerilmez: hoca isteyen önceki cevaplar düşer
       const son = cevap[cevap.length - 1].r;
       const gecerli = son === 'hayir' ? cevap.filter((c) => c.d < 4) : cevap;
-      d.querySelectorAll<HTMLElement>('[data-deneme]').forEach((a) => { a.hidden = a.dataset.deneme !== 'premium' && son !== 'deneme'; });
+      // "Önce deneme dersi" diyen paket değil, deneme dersi ekranını görür
+      if (son === 'deneme') { goster(d.querySelector<HTMLElement>('[data-sonuc="deneme"]')!); return; }
       const duzey = Math.max(1, ...gecerli.map((c) => c.d));
       const el = sonuclar[duzey - 1];
       const hepsi = gecerli.filter((c) => c.i);
