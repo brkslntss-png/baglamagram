@@ -5,6 +5,7 @@
 // Sayfa açılışı ve kayıt tıklaması kişisiz sayılır (scripts/olay.ts → Yönetim › İstatistikler › Kayıt hunisi).
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
+import PaketTesti from '../PaketTesti.astro';
 import { href, t, type Lang } from '../../i18n';
 import { IMG, PAKETLER, WHATSAPP } from '../../data/site';
 interface Props { lang: Lang }
@@ -99,6 +100,7 @@ const ozellikler = ['live', 'games', 'feedback', 'theory'] as const;
       <div class="hero-top">
         <h1 class="title-xl">{t(lang, 'pk5.title')}</h1>
         <p class="lead" data-f="yil" data-p="uye_gold_yil" data-tpl={tpl('pk5.lead', { g: '{g}' })}>{t(lang, 'pk5.lead', { g: fiyat(Math.round(yil.fiyat / 365)) })}</p>
+        <PaketTesti lang={lang} />
         <div class="sure" role="group" aria-label={`${t(lang, 'pk5.monthly')} / ${t(lang, 'pk5.yearly')}`}>
           <button type="button" data-sure="yil" aria-pressed="true">{t(lang, 'pk5.yearly')}<em data-f="yil" data-p="uye_gold_yil" data-tpl={tpl('pk5.save', { k: '{k}' })}>{t(lang, 'pk5.save', { k: fiyat(kazanc) })}</em></button>
           <button type="button" data-sure="ay" aria-pressed="false">{t(lang, 'pk5.monthly')}</button>

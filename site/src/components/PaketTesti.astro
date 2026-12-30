@@ -1,0 +1,143 @@
+---
+// "8 soruda paketini bul": düğme ve açılan pencere. Sorular src/data/paketTesti.ts. Cevaplar hiçbir yere gönderilmez.
+import Icon from './Icon.astro';
+import { href, type Lang } from '../i18n';
+import { PAKETLER } from '../data/site';
+import { PAKET_TESTI } from '../data/paketTesti';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const m = PAKET_TESTI[lang];
+const SIRA = ['bronz', 'silver', 'gold', 'premium'] as const;
+const AD = { bronz: lang === 'tr' ? 'Bronz' : 'Bronze', silver: 'Silver', gold: 'Gold', premium: 'Premium' };
+const ID = { bronz: 'uye_bronz', silver: 'uye_silver', gold: 'uye_gold', premium: 'gold4' };
+const fiyat = (n: number) => `${n.toFixed(2).replace(/\.00$/, '').replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.')} ₺`;
+const bul = (id: string) => PAKETLER.find((p) => p.id === id)!.fiyat;
+const ay = lang === 'tr' ? '/ ay' : '/ month';
+const dersBasi = lang === 'tr' ? 'ders başı {p}' : '{p} per lesson';
+const yil = bul('uye_gold_yil');
+---
+{m && (
+  <button type="button" class="btn btn-ghost" data-pt-ac>{m.ac}<Icon name="arrow-right" size={17} /></button>
+  <dialog class="pt" aria-labelledby="pt-baslik" data-alt={m.alt}>
+    <div class="pt-ust">
+      <h2 id="pt-baslik">{m.baslik}</h2>
+      <button type="button" class="pt-x" data-pt-kapat aria-label={m.kapat}>×</button>
+    </div>
+    {m.sorular.map((q, i) => (
+      <div class="pt-soru" data-soru hidden>
+        <p class="pt-adim">{m.adim.replace('{n}', String(i + 1))}</p>
+        <progress max={m.sorular.length} value={i + 1} aria-hidden="true"></progress>
+        <h3 tabindex="-1">{q.s}</h3>
+        <div class="pt-cevaplar">
+          {q.c.map((c) => <button type="button" data-d={c.d} data-i={c.i} aria-pressed="false">{c.m}</button>)}
+        </div>
+        {i > 0 && <button type="button" class="pt-link" data-pt-geri>{m.geri}</button>}
+      </div>
+    ))}
+    {SIRA.map((u) => (
+      <div class="pt-sonuc" data-sonuc={u} data-ad={AD[u]} hidden>
+        <p class="pt-adim">{m.oneri}</p>
+        <h3 tabindex="-1">{AD[u]}</h3>
+        <p class="pt-fiyat">
+          {u === 'premium'
+            ? <strong data-f="dersBasi" data-p="gold4" data-tpl={dersBasi}>{dersBasi.replace('{p}', fiyat(bul('gold4') / 4))}</strong>
+            : <><strong data-f="fiyat" data-p={ID[u]}>{fiyat(bul(ID[u]))}</strong> {ay}</>}
+        </p>
+        <div data-neden><p>{m.neden}</p><ul></ul></div>
+        {u === 'bronz' && <p data-temel>{m.temel}</p>}
+        <p class="pt-not" data-altnot></p>
+        {u === 'premium'
+          ? <a class="btn btn-gold" href="#premium" data-pt-kapat>{m.git[u]}</a>
+          : <a class="btn btn-gold" href={`/portal/?kayit=1&uyelik=${u}&paket=${ID[u]}`} data-kayit>{m.git[u]}</a>}
+        {u === 'premium' && <a class="btn btn-ghost" href={href(lang, 'online-egitim.html') + '#basvuru'}>{m.deneme}</a>}
+        {u === 'gold' && <a class="pt-link" href="/portal/?kayit=1&uyelik=gold&paket=uye_gold_yil" data-kayit data-f="yil" data-p="uye_gold_yil" data-tpl={m.yil}>{m.yil.replace('{y}', fiyat(yil)).replace('{k}', fiyat(Math.round(bul('uye_gold') * 12 - yil)))}</a>}
+        <div class="pt-alt">
+          <button type="button" class="pt-link" data-pt-bastan>{m.bastan}</button>
+          <button type="button" class="pt-link" data-pt-kapat>{m.hepsi}</button>
+        </div>
+      </div>
+    ))}
+  </dialog>
+)}
+
+<style>
+  .pt { margin: auto; width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: clamp(18px, 4vw, 30px); border: 1px solid var(--gold-line); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); text-align: start; }
+  .pt::backdrop { background: rgba(0, 0, 0, 0.72); }
+  .pt-ust { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .pt-ust h2 { font-size: 16px; color: var(--text-2); }
+  .pt-x { width: 44px; height: 44px; margin: -8px; font-size: 28px; line-height: 1; color: var(--text-2); background: none; border: 0; cursor: pointer; }
+  .pt-adim { font-size: 14px; font-weight: 600; color: var(--gold-2); }
+  progress { appearance: none; display: block; width: 100%; height: 4px; margin: 8px 0 20px; border: 0; border-radius: 4px; overflow: hidden; background: var(--surface-3); }
+  progress::-webkit-progress-bar { background: var(--surface-3); }
+  progress::-webkit-progress-value { background: var(--gold); }
+  progress::-moz-progress-bar { background: var(--gold); }
+  h3 { font-size: 23px; line-height: 1.25; outline: none; }
+  .pt-cevaplar { display: grid; gap: 10px; margin: 18px 0 10px; }
+  .pt-cevaplar button { font: inherit; text-align: start; min-height: 52px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text); cursor: pointer; }
+  .pt-cevaplar button[aria-pressed='true'] { border-color: var(--gold); background: var(--gold-soft); }
+  /* Dokunmatikte üstüne gelme rengi sonraki soruda takılı kalmasın */
+  @media (hover: hover) { .pt-cevaplar button:hover { border-color: var(--gold-line); } }
+  .pt-sonuc:not([hidden]) { display: flex; flex-direction: column; gap: 14px; }
+  .pt-sonuc h3 { font-family: var(--serif); font-size: 40px; }
+  .pt-fiyat strong { font-size: 24px; }
+  .pt-sonuc ul { margin: 8px 0 0; padding-inline-start: 20px; }
+  .pt-sonuc ul :global(li) { margin: 4px 0; }
+  .pt-not { font-size: 15px; color: var(--text-2); }
+  .pt-not:empty { display: none; }
+  .pt-sonuc .btn { justify-content: center; }
+  .pt-link { font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0; background: none; border: 0; color: var(--gold-2); cursor: pointer; text-align: start; }
+  .pt-alt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; }
+</style>
+
+<script>
+  const d = document.querySelector<HTMLDialogElement>('dialog.pt');
+  if (d) {
+    const sorular = [...d.querySelectorAll<HTMLElement>('[data-soru]')];
+    const sonuclar = [...d.querySelectorAll<HTMLElement>('[data-sonuc]')];
+    let cevap: { d: number; i?: string }[] = [];
+    let n = 0;
+    const goster = (el: HTMLElement) => {
+      [...sorular, ...sonuclar].forEach((x) => { x.hidden = x !== el; });
+      d.scrollTop = 0;
+      el.querySelector<HTMLElement>('h3')!.focus();
+    };
+    const bastan = () => {
+      cevap = []; n = 0;
+      d.querySelectorAll('[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      goster(sorular[0]);
+    };
+    const bitir = () => {
+      const duzey = Math.max(1, ...cevap.map((c) => c.d));
+      const el = sonuclar[duzey - 1];
+      const hepsi = cevap.filter((c) => c.i);
+      const ul = el.querySelector('ul')!;
+      ul.replaceChildren(...hepsi.map((c) => Object.assign(document.createElement('li'), { textContent: c.i })));
+      el.querySelector<HTMLElement>('[data-neden]')!.hidden = !hepsi.length;
+      // Bir ucuz seçenek: en üst düzeydeki istekler çıkınca kalanları açan üyelik
+      const eksik = cevap.filter((c) => c.d === duzey && c.i).map((c) => c.i);
+      const alt = Math.max(1, ...cevap.filter((c) => c.d < duzey).map((c) => c.d));
+      el.querySelector('[data-altnot]')!.textContent = duzey > 1
+        ? d.dataset.alt!.replace('{p}', sonuclar[alt - 1].dataset.ad!).replace('{l}', eksik.join(', ')) : '';
+      goster(el);
+    };
+    document.querySelector('[data-pt-ac]')!.addEventListener('click', () => { d.showModal(); bastan(); });
+    d.addEventListener('click', (e) => {
+      const h = e.target as HTMLElement;
+      if (h === d) {
+        const r = d.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+        return;
+      }
+      const b = h.closest<HTMLElement>('button, a');
+      if (!b) return;
+      if (b.dataset.d) {
+        b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        cevap[n] = { d: Number(b.dataset.d), i: b.dataset.i };
+        n += 1;
+        if (n < sorular.length) goster(sorular[n]); else bitir();
+      } else if ('ptGeri' in b.dataset) { n -= 1; goster(sorular[n]); }
+      else if ('ptBastan' in b.dataset) bastan();
+      else if ('ptKapat' in b.dataset) d.close();
+    });
+  }
+</script>
