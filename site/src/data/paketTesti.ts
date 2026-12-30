@@ -37,7 +37,7 @@ const tr = {
       { d: 1, m: 'Oyunlar ve kayıtlı sorularla' },
       { d: 2, m: 'Duyduğumu yazarak ve tekrar ederek', i: 'pratik dikte ve denetimli tekrar' },
       { d: 3, m: 'En zor seviyelere kadar çıkarak', i: 'dikte ve tekrarın en zor seviyeleri' },
-      { d: 3, m: 'Hepsi', i: 'kulak eğitiminin tamamı: oyunlar, dikte, tekrar ve en zor seviyeler' },
+      { d: 3, m: 'Hepsi', i: 'en zor seviyeler dahil kulak eğitiminin tamamı' },
       { d: 0, m: 'Benim için önemli değil' }] },
     { s: 'Armonide ne kadar derine inmek istersin?', c: [
       { d: 1, m: 'Temelini bileyim, yeter' },
@@ -93,7 +93,7 @@ const en: typeof tr = {
       { d: 1, m: 'With games and recorded questions' },
       { d: 2, m: 'By writing down and repeating what I hear', i: 'dictation and checked repetition' },
       { d: 3, m: 'All the way to the hardest levels', i: 'the hardest dictation and repetition levels' },
-      { d: 3, m: 'All of these', i: 'all ear training: games, dictation, repetition and the hardest levels' },
+      { d: 3, m: 'All of these', i: 'the full ear training, hardest levels included' },
       { d: 0, m: 'Not important to me' }] },
     { s: 'How deep do you want to go in harmony?', c: [
       { d: 1, m: 'Just the basics' },
