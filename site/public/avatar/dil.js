@@ -1935,7 +1935,7 @@ const S={
 "Fotoğraf modu": ["Photo mode", "Fotomodus", "Фоторежим"],
 "Konser ver": ["Give a concert", "Konzert geben", "Дать концерт"],
 "Konser": ["Concert", "Konzert", "Концерт"],
-"Konseri başlat": ["Start the concert", "Konzert starten", "Начать концерт"],
+"Başlat": ["Start", "Start", "Начать"],
 "Durdur": ["Stop", "Stopp", "Стоп"],
 "Sazıyla": ["With the saz", "Mit der Saz", "С сазом"],
 "Mikrofonla": ["With a microphone", "Mit Mikrofon", "С микрофоном"],
