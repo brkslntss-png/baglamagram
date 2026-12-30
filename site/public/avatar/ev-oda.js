@@ -15,7 +15,7 @@ export const YER=[
 export const KAPI={x:1.5,z:BOY-.55,y:Math.PI};
 export const SEMAVER={x:2.95,z:-2.35}, SAZLIK={x:-1.9,z:-BOY+.55};
 // Çarpışma: [x0, z0, x1, z1] dikdörtgenler ve [x, z, r] daireler
-const DOLU=[[-EN,-2.3,-EN+.88,1.6],[EN-.88,-1.97,EN,.95],[-.85,-BOY,.85,-BOY+.72],[.8,-BOY,2.6,-BOY+.42],[2.55,-BOY,EN,-1.9]], YUV=[[0,-.35,.62]];
+const DOLU=[[-EN,-2.3,-EN+.88,1.6],[EN-.88,-BOY,EN,.95],[-.85,-BOY,.85,-BOY+.72],[.8,-BOY,2.6,-BOY+.42],[2.55,-BOY,EN,-1.9]], YUV=[[0,-.35,.62]];
 const PAY=.24;let ek=0; // ek: yol ararken eşyadan biraz daha uzak durulur
 /** Yürünecek noktayı duvar ve eşyadan dışarı iter */
 export function it(x,z){const P_=.24+ek;
