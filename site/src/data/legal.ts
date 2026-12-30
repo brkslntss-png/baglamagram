@@ -1,6 +1,6 @@
 // Yasal metinler: uygulamadaki features/legal/texts.js'in kopyası (mobil depo). Birini değiştirince ötekini de güncelle
 // ve SURUM'u artır. Sitede sipariş alanları "Sipariş sırasında belirtilir" olarak görünür.
-export const SURUM = '2026-12-30';
+export const SURUM = '2026-12-30.2';
 
 export const SATICI = {
   unvan: 'Mahmut Burak Aslantaş (Bağlamagram)',
@@ -223,7 +223,7 @@ E-posta: ${SATICI.eposta} · Telefon: ${SATICI.telefon}
 Kimlik ve iletişim: ad, soyad, e-posta, telefon, profil fotoğrafı. Deneme dersi başvurusunda formda yazılan ad, telefon ve not. Sitedeki blog yazılarına yorum yazarsan yorumda yazdığın ad ve yorum (onaylandıktan sonra herkese açık yayımlanır).
 Eğitim: ders, paket ve devam bilgileri; ders saati tercihleri; ödevler, ödev ses ve video kayıtları; alıştırma ödevlerinin sonuçları ve cevapların ayrıntısı (ör. söylenen notaların sapması, yazılan dikte); canlı ders kayıtlarının bağlantıları; pratik, oyun ve test sonuçları; saz ilerlemesi; hocanın notları, geri bildirimleri ve gönderdiği notalar; aylık gelişim raporları; sertifika sınavlarının sonuçları ve hocanın puanlaması; verilen sertifikalar (ad, program, tarih, sertifika numarası).
 Mesajlaşma: mesaj içerikleri ve mesajlarda gönderilen fotoğraflar, kiminle ve ne zaman yazışıldığı, okundu ve yazıyor bilgisi, arkadaşlık istekleri, engelleme kayıtları ve bildirilen (şikâyet edilen) sohbetler.
-Yapay zekâ hoca: BurakAI Hoca'ya yazılan sorular ve gönderilen görseller; BurakAI yalnız 18 yaş ve üstüne açık olduğundan bunu açmak isteyenin doğum tarihi. Doğum günü hediyesi almak isteyen de doğum tarihini kendi isteğiyle ekleyebilir. Misafir biletinde: biletin kodu, veren ve kullanan kişi.
+Yapay zekâ hoca: BurakAI Hoca'ya yazılan sorular ve gönderilen görseller; BurakAI yalnız 18 yaş ve üstüne açık olduğundan bunu açmak isteyenin doğum tarihi. Doğum günü hediyesi almak isteyen de doğum tarihini kendi isteğiyle ekleyebilir. Misafir biletinde: biletin kodu, veren ve kullanan kişi, bileti verenin yazdığı arkadaşının e-posta adresi (kullanılmayan bilet ay bitince silinir).
 Ödeme: ödeme bildirimleri, tutar, ödeme yöntemi, sipariş numaraları ve sözleşme onay kayıtları. Kart bilgileri Bağlamagram tarafından işlenmez; Google Play aboneliğinde ödeme Google Play'de yapılır. Daha önce Shopier ile yapılmış kartlı ödemelerin kayıtları yasal süre boyunca saklanır.
 Veli bilgileri: 18 yaşından küçük öğrencilerde velinin adı ve e-postası.
 Hesap güvenliği: iki adımlı doğrulama yöntemi, doğrulama kodları ve doğrulayıcı uygulama anahtarı, doğrulanmış oturumların giriş zamanları, uygulamanın son açıldığı zaman.
