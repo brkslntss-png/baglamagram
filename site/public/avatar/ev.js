@@ -47,6 +47,9 @@ const CSS=`#ev{position:fixed;inset:0;overflow:hidden;background:#0d0a10;color:#
 #ev .iki{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ev .sec{display:flex;gap:8px;flex-wrap:wrap}#ev .sec button[aria-pressed=true]{background:#f0c65a;color:#2a1606}#ev .sec .renk{width:44px;padding:0;border:3px solid #0000}#ev .sec .renk[aria-pressed=true]{border-color:#f0c65a}
 #ev :focus-visible{outline:3px solid #f0c65a;outline-offset:2px}`;
 
+// Uzaktan görünen eşya için: yakın noktaları birleştirip üçgen sayısını düşürür (duvardaki sazlar)
+const seyrelt=(T,g,b=.035)=>{const p=g.attributes.position,I=g.index,M=new Map(),K=new Uint32Array(p.count);for(let i=0;i<p.count;i++){const k=Math.round(p.getX(i)/b)+','+Math.round(p.getY(i)/b)+','+Math.round(p.getZ(i)/b);if(!M.has(k))M.set(k,i);K[i]=M.get(k)}const L=[];for(let i=0;i<I.count;i+=3){const a=K[I.getX(i)],c=K[I.getX(i+1)],d=K[I.getX(i+2)];if(a!=c&&c!=d&&a!=d)L.push(a,c,d)}const y=new T.BufferGeometry();for(const n in g.attributes)y.setAttribute(n,g.attributes[n]);y.setIndex(L);return y};
+
 // ── Köprü ──
 function kopru(UY,gonder){
   if(!UY.uyg||!UY.uid)return null;let n=0;const yanit=new Map(),dinleyen=new Map(),yolla=m=>gonder({tur:'ev',...m});
@@ -74,7 +77,7 @@ export async function ev({T,kur,R,sc,UY,gonder,golgeDoku,ILK,cevir}){
   R.setClearColor('#0b0a12',1);R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.setScissorTest(false);sc.fog=null;sc.environmentIntensity=.3;
   let oran=Math.min(mobil?1.6:2,devicePixelRatio||1);R.setPixelRatio(oran);
   const cam=new T.PerspectiveCamera(50,1,.08,40);
-  const kurParca=async renkler=>{const L=[];for(const r of renkler){const g=await kur({...cevir(null),poz:'saz',sazrenk:r}),u=new T.Group();g.updateMatrixWorld(true);const p=[];g.traverse(q=>{if(q.isMesh&&q.name=='saz')p.push(q)});for(const q of p){const m=q.clone();q.matrixWorld.decompose(m.position,m.quaternion,m.scale);u.add(m)}const d=new T.Group();u.rotation.z=1.02;d.add(u);L.push(d)}return L};
+  const kurParca=async renkler=>{const L=[];for(const r of renkler){const g=await kur({...cevir(null),poz:'saz',sazrenk:r}),u=new T.Group();g.updateMatrixWorld(true);const p=[];g.traverse(q=>{if(q.isMesh&&q.name=='saz')p.push(q)});for(const q of p){const m=q.clone();m.geometry=seyrelt(T,q.geometry);q.matrixWorld.decompose(m.position,m.quaternion,m.scale);u.add(m)}const d=new T.Group();u.rotation.z=1.02;d.add(u);L.push(d)}return L};
   const O=oda({T,sc,R,kurParca,mobil});O.duzenle(UY.duzen||{});
 
   // ── Kişiler ──
