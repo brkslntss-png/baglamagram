@@ -1,15 +1,17 @@
-// "8 soruda paketini bul" (Burak, 30 Aralık 2026): ders paketleri sayfasındaki paket testi.
+// "9 soruda paketini bul" (Burak, 30 Aralık 2026): ders paketleri sayfasındaki paket testi.
 // Her cevap uygulamadaki bir özelliğe bağlıdır; d = o özelliği açan en düşük üyelik
 // (0 önemli değil, 1 Bronz, 2 Silver, 3 Gold, 4 Premium). Öneri, seçilenlerin hepsini açan en ucuz üyeliktir.
 // Üyelik kapsamı değişirse PackagesPage.astro → tablo ile birlikte güncellenir.
+// r: son sorudaki kesin cevap. 'hayir' = hoca isteyen önceki cevaplar sayılmaz (Premium önerilmez),
+// 'deneme' = sonuçta ücretsiz deneme dersi düğmesi de çıkar.
 // i: sonuç ekranında yazılan özellik adı. Çevirisi olmayan dillerde test gösterilmez.
-export type Secenek = { d: 0 | 1 | 2 | 3 | 4; m: string; i?: string };
+export type Secenek = { d: 0 | 1 | 2 | 3 | 4; m: string; i?: string; r?: 'hayir' | 'deneme' };
 export type Soru = { s: string; c: Secenek[] };
 
 const tr = {
-  ac: '8 soruda paketini bul',
+  ac: '9 soruda paketini bul',
   baslik: 'Sana uygun paketi bulalım',
-  adim: 'Soru {n} / 8',
+  adim: 'Soru {n} / 9',
   geri: 'Geri', kapat: 'Kapat', bastan: 'Baştan başla', hepsi: 'Bütün paketleri gör',
   oneri: 'Sana uygun paket',
   neden: 'İstediklerinden bu üyelikte açılanlar:',
@@ -59,13 +61,17 @@ const tr = {
       { d: 2, m: 'Ara sıra BurakAI Hoca’ya', i: 'BurakAI Hoca' },
       { d: 3, m: 'Sınırsız BurakAI’ye, gerekirse Burak Hoca’ya yazayım', i: 'sınırsız BurakAI ve Burak Hoca’ya mesaj' },
       { d: 4, m: 'Hocama, canlı derste', i: 'canlı derste hocana sormak' }] },
+    { s: 'Hocayla birebir bağlama dersi almak istiyor musun?', c: [
+      { d: 4, m: 'Evet, canlı ders almak istiyorum', i: 'birebir bağlama dersi' },
+      { d: 0, m: 'Önce ücretsiz deneme dersini göreyim', r: 'deneme' },
+      { d: 0, m: 'Hayır, kendi başıma çalışacağım', r: 'hayir' }] },
   ] as Soru[],
 };
 
 const en: typeof tr = {
-  ac: 'Find your plan in 8 questions',
+  ac: 'Find your plan in 9 questions',
   baslik: 'Let’s find the right plan for you',
-  adim: 'Question {n} / 8',
+  adim: 'Question {n} / 9',
   geri: 'Back', kapat: 'Close', bastan: 'Start over', hepsi: 'See all plans',
   oneri: 'The right plan for you',
   neden: 'What you asked for that this plan unlocks:',
@@ -115,6 +121,10 @@ const en: typeof tr = {
       { d: 2, m: 'BurakAI now and then', i: 'the BurakAI tutor' },
       { d: 3, m: 'Unlimited BurakAI, and message Burak if needed', i: 'unlimited BurakAI and messages to Burak' },
       { d: 4, m: 'My teacher, in a live lesson', i: 'asking your teacher in live lessons' }] },
+    { s: 'Do you want one-to-one bağlama lessons with a teacher?', c: [
+      { d: 4, m: 'Yes, I want live lessons', i: 'one-to-one bağlama lessons' },
+      { d: 0, m: 'I’d like the free trial lesson first', r: 'deneme' },
+      { d: 0, m: 'No, I’ll study on my own', r: 'hayir' }] },
   ],
 };
 

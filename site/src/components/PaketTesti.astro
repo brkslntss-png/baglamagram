@@ -1,5 +1,5 @@
 ---
-// "8 soruda paketini bul": düğme ve açılan pencere. Sorular src/data/paketTesti.ts. Cevaplar hiçbir yere gönderilmez.
+// "9 soruda paketini bul": düğme ve açılan pencere. Sorular src/data/paketTesti.ts. Cevaplar hiçbir yere gönderilmez.
 import Icon from './Icon.astro';
 import { href, type Lang } from '../i18n';
 import { PAKETLER } from '../data/site';
@@ -29,7 +29,7 @@ const yil = bul('uye_gold_yil');
         <progress max={m.sorular.length} value={i + 1} aria-hidden="true"></progress>
         <h3 tabindex="-1">{q.s}</h3>
         <div class="pt-cevaplar">
-          {q.c.map((c) => <button type="button" data-d={c.d} data-i={c.i} aria-pressed="false">{c.m}</button>)}
+          {q.c.map((c) => <button type="button" data-d={c.d} data-i={c.i} data-r={c.r} aria-pressed="false">{c.m}</button>)}
         </div>
         {i > 0 && <button type="button" class="pt-link" data-pt-geri>{m.geri}</button>}
       </div>
@@ -49,7 +49,7 @@ const yil = bul('uye_gold_yil');
         {u === 'premium'
           ? <a class="btn btn-gold" href="#premium" data-pt-kapat>{m.git[u]}</a>
           : <a class="btn btn-gold" href={`/portal/?kayit=1&uyelik=${u}&paket=${ID[u]}`} data-kayit>{m.git[u]}</a>}
-        {u === 'premium' && <a class="btn btn-ghost" href={href(lang, 'online-egitim.html') + '#basvuru'}>{m.deneme}</a>}
+        {<a class="btn btn-ghost" data-deneme={u} hidden={u !== 'premium'} href={href(lang, 'online-egitim.html') + '#basvuru'}>{m.deneme}</a>}
         {u === 'gold' && <a class="pt-link" href="/portal/?kayit=1&uyelik=gold&paket=uye_gold_yil" data-kayit data-f="yil" data-p="uye_gold_yil" data-tpl={m.yil}>{m.yil.replace('{y}', fiyat(yil)).replace('{k}', fiyat(Math.round(bul('uye_gold') * 12 - yil)))}</a>}
         <div class="pt-alt">
           <button type="button" class="pt-link" data-pt-bastan>{m.bastan}</button>
@@ -85,6 +85,7 @@ const yil = bul('uye_gold_yil');
   .pt-not { font-size: 15px; color: var(--text-2); }
   .pt-not:empty { display: none; }
   .pt-sonuc .btn { justify-content: center; }
+  .pt-sonuc .btn[hidden] { display: none; }
   .pt-link { font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0; background: none; border: 0; color: var(--gold-2); cursor: pointer; text-align: start; }
   .pt-alt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; }
 </style>
@@ -94,7 +95,7 @@ const yil = bul('uye_gold_yil');
   if (d) {
     const sorular = [...d.querySelectorAll<HTMLElement>('[data-soru]')];
     const sonuclar = [...d.querySelectorAll<HTMLElement>('[data-sonuc]')];
-    let cevap: { d: number; i?: string }[] = [];
+    let cevap: { d: number; i?: string; r?: string }[] = [];
     let n = 0;
     const goster = (el: HTMLElement) => {
       [...sorular, ...sonuclar].forEach((x) => { x.hidden = x !== el; });
@@ -107,15 +108,19 @@ const yil = bul('uye_gold_yil');
       goster(sorular[0]);
     };
     const bitir = () => {
-      const duzey = Math.max(1, ...cevap.map((c) => c.d));
+      // Son soruda "hayır" diyene Premium önerilmez: hoca isteyen önceki cevaplar düşer
+      const son = cevap[cevap.length - 1].r;
+      const gecerli = son === 'hayir' ? cevap.filter((c) => c.d < 4) : cevap;
+      d.querySelectorAll<HTMLElement>('[data-deneme]').forEach((a) => { a.hidden = a.dataset.deneme !== 'premium' && son !== 'deneme'; });
+      const duzey = Math.max(1, ...gecerli.map((c) => c.d));
       const el = sonuclar[duzey - 1];
-      const hepsi = cevap.filter((c) => c.i);
+      const hepsi = gecerli.filter((c) => c.i);
       const ul = el.querySelector('ul')!;
       ul.replaceChildren(...hepsi.map((c) => Object.assign(document.createElement('li'), { textContent: c.i })));
       el.querySelector<HTMLElement>('[data-neden]')!.hidden = !hepsi.length;
       // Bir ucuz seçenek: en üst düzeydeki istekler çıkınca kalanları açan üyelik
-      const eksik = cevap.filter((c) => c.d === duzey && c.i).map((c) => c.i);
-      const alt = Math.max(1, ...cevap.filter((c) => c.d < duzey).map((c) => c.d));
+      const eksik = gecerli.filter((c) => c.d === duzey && c.i).map((c) => c.i);
+      const alt = Math.max(1, ...gecerli.filter((c) => c.d < duzey).map((c) => c.d));
       el.querySelector('[data-altnot]')!.textContent = duzey > 1
         ? d.dataset.alt!.replace('{p}', sonuclar[alt - 1].dataset.ad!).replace('{l}', eksik.join(', ')) : '';
       goster(el);
@@ -132,7 +137,7 @@ const yil = bul('uye_gold_yil');
       if (!b) return;
       if (b.dataset.d) {
         b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        cevap[n] = { d: Number(b.dataset.d), i: b.dataset.i };
+        cevap[n] = { d: Number(b.dataset.d), i: b.dataset.i, r: b.dataset.r };
         n += 1;
         if (n < sorular.length) goster(sorular[n]); else bitir();
       } else if ('ptGeri' in b.dataset) { n -= 1; goster(sorular[n]); }
