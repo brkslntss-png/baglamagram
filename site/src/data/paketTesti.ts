@@ -3,7 +3,7 @@
 // (0 önemli değil, 1 Bronz, 2 Silver, 3 Gold, 4 Premium). Öneri, seçilenlerin hepsini açan en ucuz üyeliktir.
 // Üyelik kapsamı değişirse PackagesPage.astro → tablo ile birlikte güncellenir.
 // r: son sorudaki kesin cevap. 'hayir' = hoca isteyen önceki cevaplar sayılmaz (Premium önerilmez),
-// 'deneme' = sonuçta ücretsiz deneme dersi düğmesi de çıkar.
+// 'deneme' = paket yerine ücretsiz deneme dersi ekranı açılır (Premium orada yalnız bilgi olarak yazar).
 // i: sonuç ekranında yazılan özellik adı. Çevirisi olmayan dillerde test gösterilmez.
 export type Secenek = { d: 0 | 1 | 2 | 3 | 4; m: string; i?: string; r?: 'hayir' | 'deneme' };
 export type Soru = { s: string; c: Secenek[] };
@@ -19,6 +19,13 @@ const tr = {
   alt: '{p} alırsan bunlar olmaz: {l}.',
   yil: 'Yıllık alırsan {y}, kazancın {k}.',
   deneme: 'Önce ücretsiz deneme dersi',
+  dd: {
+    ust: 'Sana önerimiz', baslik: 'Ücretsiz deneme dersi',
+    metin: 'En doğrusu önce tanışmak. Seviyeni görelim, hedefini konuşalım, sana uygun planı birlikte çıkaralım.',
+    kolay: 'Ücretsiz. Yalnız formu doldurman yeterli.',
+    git: 'Ücretsiz deneme dersine başvur',
+    sonra: 'Dersi beğenirsen devam edeceğin paket Premium: hocayla birebir canlı ders, {p}.',
+  },
   git: { bronz: 'Bronz ile başla', silver: 'Silver ile başla', gold: 'Gold ile başla', premium: 'Ders sayısını seç' },
   sorular: [
     { s: 'Çalarken yanlışını nasıl fark etmek istersin?', c: [
@@ -79,6 +86,13 @@ const en: typeof tr = {
   alt: 'With {p} you would not get: {l}.',
   yil: 'Yearly is {y}, saving you {k}.',
   deneme: 'Free trial lesson first',
+  dd: {
+    ust: 'Our suggestion for you', baslik: 'Free trial lesson',
+    metin: 'The best first step is to meet. We’ll see your level, talk about your goal and work out a plan together.',
+    kolay: 'It’s free. All you need to do is fill in the form.',
+    git: 'Apply for a free trial lesson',
+    sonra: 'If you like the lesson, the plan to continue with is Premium: one-to-one live lessons, {p}.',
+  },
   git: { bronz: 'Start with Bronze', silver: 'Start with Silver', gold: 'Start with Gold', premium: 'Choose number of lessons' },
   sorular: [
     { s: 'How do you want to catch your mistakes?', c: [
