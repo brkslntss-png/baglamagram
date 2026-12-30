@@ -565,6 +565,9 @@ const tr = {
   'pk4.r25': "Soprano ve bas armonizasyonu",
   'pk4.r26': "Gelişim haritası",
   'pk4.r27': "Avatarın elmaslı parçaları",
+  'pk4.r29': "Kendi saz evin (3D)",
+  'pk4.v.tek': "Tek başına",
+  'pk4.v.misafir': "Misafirli",
   'pk4.v.d4': "Seviye 4'e kadar",
   'pk4.v.ust': "Üst seviyeler hariç",
 } as const;
@@ -1125,6 +1128,9 @@ const en: Dict = {
   'pk4.r25': "Soprano and bass harmonisation",
   'pk4.r26': "Progress map",
   'pk4.r27': "Avatar diamond items",
+  'pk4.r29': "Your own 3D saz house",
+  'pk4.v.tek': "On your own",
+  'pk4.v.misafir': "With guests",
   'pk4.v.d4': "Up to level 4",
   'pk4.v.ust': "Except top levels",
 };
@@ -1682,6 +1688,9 @@ const de: Dict = {
   'pk4.r25': "Sopran- und Bassharmonisierung",
   'pk4.r26': "Fortschrittskarte",
   'pk4.r27': "Diamant-Teile für den Avatar",
+  'pk4.r29': "Dein eigenes 3D-Saz-Haus",
+  'pk4.v.tek': "Allein",
+  'pk4.v.misafir': "Mit Gästen",
   'pk4.v.d4': "Bis Stufe 4",
   'pk4.v.ust': "Ohne obere Stufen",
 };
@@ -2239,6 +2248,9 @@ const ru: Dict = {
   'pk4.r25': "Гармонизация сопрано и баса",
   'pk4.r26': "Карта прогресса",
   'pk4.r27': "Элементы аватара с алмазом",
+  'pk4.r29': "Свой 3D-дом саза",
+  'pk4.v.tek': "Без гостей",
+  'pk4.v.misafir': "С гостями",
   'pk4.v.d4': "До уровня 4",
   'pk4.v.ust': "Кроме высших уровней",
 };
@@ -2796,6 +2808,9 @@ const ja: Dict = {
   'pk4.r25': "ソプラノとバスの和声づけ",
   'pk4.r26': "上達マップ",
   'pk4.r27': "アバターのダイヤパーツ",
+  'pk4.r29': "自分の3Dサズの家",
+  'pk4.v.tek': "ひとりで",
+  'pk4.v.misafir': "ゲストと",
   'pk4.v.d4': "レベル4まで",
   'pk4.v.ust': "上級を除く",
 };
@@ -3351,6 +3366,9 @@ const fa: Dict = {
   'pk4.r25': "هارمونی برای سوپرانو و باس",
   'pk4.r26': "نقشه پیشرفت",
   'pk4.r27': "قطعات الماس‌دار آواتار",
+  'pk4.r29': "خانهٔ سه‌بعدی ساز خودت",
+  'pk4.v.tek': "تنها",
+  'pk4.v.misafir': "با مهمان",
   'pk4.v.d4': "تا سطح ۴",
   'pk4.v.ust': "به‌جز سطح‌های بالا",
 };
