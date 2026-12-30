@@ -4,7 +4,7 @@
 //   uygulamadan: {n, v} ya da {n, hata:{code, message}}
 // Uygulamasız ya da Gold'suz: ev tek başına gezilir, kimse çağrılamaz.
 import {beden} from './poz-beden.js?v=2';
-import {oda,it,YER,KAPI,SEMAVER,SAZLIK,DUZEN,EN,BOY} from './ev-oda.js?v=1';
+import {oda,it,yol,YER,KAPI,SEMAVER,SAZLIK,DUZEN,EN,BOY} from './ev-oda.js?v=4';
 import {t} from './dil.js';
 const OL=1/5.1, HIZ=1.35, DON=9, kis=(v,a,b)=>Math.min(b,Math.max(a,v)), aci=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const TUT={dirsek:[-1.5,-2.42,0],el:[-.5,-2.72,1]};
@@ -103,7 +103,7 @@ export async function ev({T,kur,R,sc,UY,gonder,golgeDoku,ILK,cevir}){
   const otur=i=>{if(ben.yer==i)return;if(doluMu(i)){soyle(t('Burası dolu.'));return}const y=YER[i];git(y.x+Math.sin(y.y)*.3,y.z+Math.cos(y.y)*.3,()=>{if(doluMu(i))return;oturt(ben,i);yolla();ciz()})};
   const elim=h=>{if(ben.el==h)h=0;if(ben.el==1&&h!=1&&ben.cal>=0)cal(-1);ben.el=h;if(h==1)sazli(ben);yolla();ciz()};
   const adimla=(k,dt)=>{ // hedefe doğru, eşyanın kenarından kayarak
-    let hiz=0;if(k.hedef&&k.yer<0){const dx=k.hedef[0]-k.x,dz=k.hedef[1]-k.z,u=Math.hypot(dx,dz);if(u<.05){k.hedef=null;if(k===ben&&sonra){const f=sonra;sonra=null;f()}else if(k===ben)yolla();if(k!==ben&&k.gy!=null)k.yon=k.gy}
+    let hiz=0;if(k.hedef&&k.yer<0){if(k.yh!==k.hedef){k.yh=k.hedef;k.yL=k===ben&&kolYolda?[k.hedef]:yol(k.x,k.z,...k.hedef)}while(k.yL.length>1&&Math.hypot(k.yL[0][0]-k.x,k.yL[0][1]-k.z)<.07)k.yL.shift();const H=k.yL[0],dx=H[0]-k.x,dz=H[1]-k.z,u=Math.hypot(dx,dz);if(u<.05&&k.yL.length<2){k.hedef=null;if(k===ben&&sonra){const f=sonra;sonra=null;f()}else if(k===ben)yolla();if(k!==ben&&k.gy!=null)k.yon=k.gy}
       else{const a=Math.min(u,HIZ*(k!==ben&&u>2?1.5:1)*dt),ox=k.x,oz=k.z;let[x,z]=it(k.x+dx/u*a,k.z+dz/u*a);
         if(Math.hypot(x-ox,z-oz)<a*.35){k.taraf=k.taraf||(Math.random()<.5?1:-1);[x,z]=it(ox+(dx/u*.3-dz/u*k.taraf)*a,oz+(dz/u*.3+dx/u*k.taraf)*a);k.sikis=(k.sikis||0)+dt;if(k.sikis>1.6){k.sikis=0;k.taraf=-(k.taraf||1);if(k===ben&&!sonra)k.hedef=null}}else if(k.sikis){k.sikis=Math.max(0,k.sikis-dt*.4);if(!k.sikis)k.taraf=0}
         hiz=Math.hypot(x-ox,z-oz)/dt;if(hiz>.05)k.yon=Math.atan2(x-ox,z-oz);k.x=x;k.z=z}}
@@ -210,7 +210,7 @@ export async function ev({T,kur,R,sc,UY,gonder,golgeDoku,ILK,cevir}){
       ...(L.arkadas.length?[yap('h2',null,t('Mesajlaştıkların')),...L.arkadas.map(d=>{const c=dug(t('Çağır'),()=>gonder(c,{sid:d.sid}));return satir(d.ad,'',c)})]:[]),
       ...(L.engelli.length?[yap('h2',null,t('Engellediklerin')),...L.engelli.map(d=>{const c=dug(t('Engeli kaldır'),()=>mesgul(c,async()=>{await bag.iste('engelKaldir',{kim:d.uid});davetEkrani()}));return satir(d.ad,'',c)})]:[])])};
 
-  const duzenEkrani=()=>{const gold=!!(liste?.gold??UY.gold),d={duvar:0,hali:0,vakit:0,sazlar:0,ocak:1,...(E?.duzen||GD||liste?.duzen||{})};const L=[];
+  const duzenEkrani=()=>{const gold=!!(liste?.gold??UY.gold),d={duvar:0,hali:0,vakit:0,sazlar:2,ocak:1,...(E?.duzen||GD||liste?.duzen||{})};const L=[];
     const bol=(ad,k,o,renk)=>{const s=yap('div','sec');o.forEach((x,i)=>{const b=dug(renk?'':String(x),()=>{d[k]=i;O.duzenle(d);for(const q of s.children)q.setAttribute('aria-pressed',q==b)},renk?'renk':'');if(renk){b.style.background=x[1];b.setAttribute('aria-label',t(x[0]))}b.setAttribute('aria-pressed',d[k]==i);s.append(b)});L.push(yap('h2',null,ad),s)};
     bol(t('Duvar'),'duvar',DUZEN.duvar,1);bol(t('Kilim'),'hali',DUZEN.hali,1);bol(t('Pencereden'),'vakit',DUZEN.vakit.map(x=>t(x)));bol(t('Duvardaki saz'),'sazlar',DUZEN.sazlar);bol(t('Ocak'),'ocak',DUZEN.ocak.map(x=>t(x)));
     const kd=dug(t('Kaydet'),()=>{GD={...d};if(!bag||!gold){kartKapat();soyle(t('Düzenin kalıcı olması Gold ve Premium üyelerde.'));return}mesgul(kd,async()=>{const r=await bag.iste('duzen',{duzen:d});if(liste)liste.duzen=r.duzen;kartKapat()})},'ana');L.push(kd);kart(t('Evini düzenle'),L).parentNode.style.background='none'};
@@ -227,7 +227,7 @@ export async function ev({T,kur,R,sc,UY,gonder,golgeDoku,ILK,cevir}){
     if(evim==BEN)s.prepend(dug(t('Çağır'),davetEkrani,'ana'));if(!evim||evim==BEN)b(t('Evi düzenle'),duzenEkrani);L.push(s);const kay=alt.querySelector('.sira:last-child')?.scrollLeft||0;alt.replaceChildren(...L);s.scrollLeft=kay};
 
   // ── Döngü: en çok 30 kare; zorlanırsa piksel düşer ──
-  let son=0,kareS=0,topS=0;const kare=ms=>{requestAnimationFrame(kare);if(document.hidden||ms-son<30)return;const dt=Math.min(.1,(ms-son)/1000);son=ms;const sn=ms/1000;
+  let son=0,kareS=0,topS=0;const kare=ms=>{requestAnimationFrame(kare);if(document.hidden||ms-son<(UY.kare||30))return;const dt=Math.min(.1,(ms-son)/1000);son=ms;const sn=ms/1000;
     kolSur();for(const k of KISI.values()){adimla(k,dt);if(k!==ben&&k.varinca!=null&&!k.hedef){oturt(k,k.varinca);k.varinca=null}}
     let s=0;if(ana&&calan){ana.getByteTimeDomainData(vr);for(const v of vr){const d=(v-128)/128;s+=d*d}s=Math.min(1,Math.sqrt(s/vr.length)*5)}duz+=(s-duz)*.25;
     for(const k of KISI.values())pozla(k,sn);kamera(dt);O.kare(sn,cam);if(izi.material.opacity>0)izi.material.opacity=Math.max(0,izi.material.opacity-dt*.9);R.render(sc,cam);
