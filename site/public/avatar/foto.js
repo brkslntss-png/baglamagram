@@ -16,7 +16,7 @@ const EK={
 // Gold ve Premium üyelerin sahneleri (Burak, 30 Aralık 2026): hazır resimler (foto/{ad}.webp, üreten uygulama deposunda
 // scripts/avatar/foto-sahne.py; sıra kartlar.webp ile aynı). [ad, odağın yeri x, y (0–1), ayak gölgesinin koyuluğu]
 const GOLD={studyo:['Yarış stüdyosu',.5,.6,.5],konser:['Konser salonu',.5,.42,.5],sahne:['Büyük sahne',.5,.42,.45],konak:['Eski konak',.5,.5,.5],kars:['Kars Kalesi',.55,.5,.28],orman:['Sedir ormanı',.5,.5,.42],gol:['Donmuş göl',.62,.5,.26],gar:['Eski gar',.45,.5,.36]};
-const RESIM=new Map(),resim=k=>{if(!RESIM.has(k)){const m=new Image();m.src=new URL('foto/'+k+'.webp?v=1',import.meta.url).href;RESIM.set(k,m.decode().then(()=>m));RESIM.get(k).then(q=>RESIM.set(k,q),()=>RESIM.delete(k))}return RESIM.get(k)};
+const RESIM=new Map(),resim=k=>{if(!RESIM.has(k)){const m=new Image();m.src=new URL('foto/'+k+'.webp?v=2',import.meta.url).href;RESIM.set(k,m.decode().then(()=>m));RESIM.get(k).then(q=>RESIM.set(k,q),()=>RESIM.delete(k))}return RESIM.get(k)};
 const kapla=(x,w,h,m,[,ox,oy])=>{const k=Math.max(w/m.width,h/m.height),W=w/k,H=h/k;x.drawImage(m,kis(m.width*ox-W/2,0,m.width-W),kis(m.height*oy-H/2,0,m.height-H),W,H,0,0,w,h)};
 const ELMAS='<svg class="elmas" viewBox="0 0 24 20" role="img" aria-label="Premium"><path d="M6 1h12l5 6.5L12 19 1 7.5z" fill="#e0b040"/><path d="M6 1l-5 6.5h22L18 1l-2.6 6.5L12 1 8.6 7.5z" fill="#f7dc8c"/></svg>';
 const CSS=`#foto{position:fixed;inset:0;z-index:20;background:var(--bg);color:var(--ink);display:grid;grid-template-rows:minmax(0,56dvh) minmax(0,1fr)}

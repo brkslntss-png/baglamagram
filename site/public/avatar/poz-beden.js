@@ -2,9 +2,9 @@
 // scripts/yaris/deneme/beden.js'in kopyasıdır; eklenenler: `poz.kol` (kolların yönü elle verilir) ve `poz.basZ` (baş yana eğilir).
 // Üçgen sırası düzeltmesi yoktur: renk ve ışık hazır duruşlarla aynı kalsın.
 const kis=(v,a,b)=>Math.min(b,Math.max(a,v)), yk=(a,b,x)=>{const t=kis((x-a)/(b-a),0,1);return t*t*(3-2*t)}, ara=(a,b,t)=>a+(b-a)*t;
-export async function beden({T,kur,S,OL,agizlar=[]}){
+export async function beden({T,kur,S,OL,agizlar=[],tut=false}){
   const V=(x,y,z)=>new T.Vector3(x,y,z);
-  const s={...S,poz:'dur',efekt:'yok',sahne:'yok',canta:'yok',nota:'yok',agiz:S.agiz};
+  const s={...S,poz:tut?'saz':'dur',efekt:'yok',sahne:'yok',canta:'yok',nota:'yok',agiz:S.agiz};
   const av=await kur(s), g0=av.children[0], bd=g0.children[0], bs=g0.children[1];av.scale.setScalar(OL);
   // konuşan (sunucu): öteki ağız hâlleri de başa takılır, `agiz(n)` yalnız birini gösterir
   const AGIZ=[bs.children.filter(q=>q.name.startsWith('kafa.alt.'))];for(const a of agizlar.slice(1)){const d=(await kur({...s,agiz:a})).children[0].children[1],L=d.children.filter(q=>q.name.startsWith('kafa.alt.'));for(const q of L){q.visible=false;bs.add(q)}AGIZ.push(L)}
@@ -13,17 +13,21 @@ export async function beden({T,kur,S,OL,agizlar=[]}){
   const K={};const kemik=(ad,p,x,w,z)=>{const b=new T.Bone();b.userData.y=V(x,w,z);if(p)b.position.copy(b.userData.y).sub(p.userData.y),p.add(b);else b.position.copy(b.userData.y);K[ad]=b;return b};
   const kok=kemik('kok',null,0,-3.75,-.17),gog=kemik('gog',kok,0,-3.0,-.17);
   for(const e of[1,-1]){const n=e>0?'L':'R';const k=kemik('kal'+n,kok,e*.36,-3.85,-.17),d=kemik('diz'+n,k,e*.37,-5.45,-.14);kemik('bil'+n,d,e*.385,-7.05,-.2);const o=kemik('omz'+n,gog,e*.80,-1.72,-.22);kemik('dir'+n,o,e*1.0,-2.74,-.27)}
-  const SIRA=['kok','gog','kalL','dizL','bilL','omzL','dirL','kalR','dizR','bilR','omzR','dirR'];bd.add(kok);av.updateMatrixWorld(true);
+  if(tut){kemik('mizrap',gog,...tut.dirsek);}
+  const SIRA=['kok','gog','kalL','dizL','bilL','omzL','dirL','kalR','dizR','bilR','omzR','dirR'];if(tut)SIRA.push('mizrap');bd.add(kok);av.updateMatrixWorld(true);
   const isk=new T.Skeleton(SIRA.map(k=>K[k]));
   const ETEK=/^(alt\.(etek|uzunetek|kalemetek|salvar)|giy\.(palto|elbise|uzunelbise|abiye|tunik))$/;
   const agirlik=(ad,x,w,z,o)=>{const t=(i,a)=>{if(a>.004)o.push([i,a])}, sol=x>0, b=sol?2:7;
+    // saz tutan (konserdeki heyet): kollar ve saz göğüsle gider; sağ ön kol ve el 'mizrap' kemiğiyle teller üstünde oynar
+    if(tut&&/^(kol|kol2|bilek|saz|sazim)(\.|$)/.test(ad)){let c=0;if(x<0&&/^(kol|kol2|bilek)\./.test(ad)){const[ex,ey,ez]=tut.dirsek,[hx,hy,hz]=tut.el,ax=hx-ex,ay=hy-ey,az=hz-ez,u=kis(((x-ex)*ax+(w-ey)*ay+(z-ez)*az)/(ax*ax+ay*ay+az*az),0,1.25),d=Math.hypot(x-ex-ax*u,w-ey-ay*u,z-ez-az*u);c=yk(.05,.45,u)*(1-yk(.45,.75,d))}t(12,c);t(1,1-c);return}
     if(/^(kol|kol2|bilek)\./.test(ad)){const u=yk(-1.30,-1.95,w)*yk(.52,.86,Math.abs(x)+Math.max(0,-1.7-w)*.5),d=yk(-2.50,-2.98,w);t(1,1-u);t(b+3,u*(1-d));t(b+4,u*d);return}
     const alt=/^(alt|bacak|ayak)/.test(ad), etek=ETEK.test(ad);
     if(alt||etek){const kal=1-yk(-4.35,-3.45,w); // kalçanın altı bacağa bağlı
       const yan2=etek?yk(-.75,.75,x):yk(-.10,.10,x), d=yk(-5.15,-5.75,w)*(etek?.85:1), bi=/^ayak/.test(ad)?1:yk(-6.75,-7.2,w)*(etek?0:1);
       const g=etek&&/^giy/.test(ad)?1-yk(-3.7,-2.9,w):1; t(1,1-g);t(0,g*(1-kal));for(const[q,p]of[[2,yan2],[7,1-yan2]]){const a=g*kal*p;t(q,a*(1-d));t(q+1,a*d*(1-bi));t(q+2,a*d*bi)}return}
     const g=yk(-3.9,-2.7,w);t(0,1-g);t(1,g)};
-  const deri=[];bd.traverse(q=>{if(q.isMesh)deri.push(q)});
+  const deri=[],tel=[];bd.traverse(q=>{if(q.isMesh)(tut&&!q.name?tel:deri).push(q)});
+  for(const q of tel)gog.attach(q); // sazın telleri (ayrı çubuklar): derilenmez, göğse asılır
   g0.traverse(q=>{if(q.isMesh){q.material.fog=false;q.material.needsUpdate=true}}); // kapıda da yüzü seçilsin
   for(const m of deri){const g=m.geometry.clone(),p=g.attributes.position,N=p.count,I=new Uint8Array(N*4),A=new Float32Array(N*4),v=V();m.updateMatrix();
     for(let i=0;i<N;i++){v.fromBufferAttribute(p,i);const o=[];agirlik(m.name,v.x,v.y,v.z,o);o.sort((a,b)=>b[1]-a[1]);let n=0;for(let j=0;j<4&&j<o.length;j++)n+=o[j][1];for(let j=0;j<4&&j<o.length;j++){I[i*4+j]=o[j][0];A[i*4+j]=o[j][1]/n}}
