@@ -31,7 +31,7 @@ const BRONZ = lang === 'tr' ? 'Bronz' : 'Bronze';
 const MADDE: Record<string, string[]> = {
   bronz: ['pk4.b.l1', 'pk4.b.l2', 'pk4.b.l3', 'pk4.b.l4', 'pk.gl.l5'],
   silver: ['pk4.s.l1', 'pk4.s.l2', 'pk4.s.l3', 'pk4.s.l4', 'pk4.s.l5'],
-  gold: ['pk4.g.l1', 'pk4.g.l2', 'pk4.g.l3', 'pk4.g.l4', 'pk4.g.l5', 'pk4.g.l6'],
+  gold: ['pk4.g.l1', 'pk4.g.l2', 'pk4.g.l3', 'pk4.g.l7', 'pk4.g.l4', 'pk4.g.l5', 'pk4.g.l6'],
 };
 const premium = paketler.filter((p) => p.uyelik === 'premium');
 const gold4 = premium[0];
@@ -77,6 +77,7 @@ const tablo: [string, boolean | string, boolean | string, boolean | string, bool
   [v('pk4.r18'), Y, Y, Y, Y],
   [v('pk4.r19'), N, Y, Y, Y],
   [v('pk4.r20'), N, N, Y, Y],
+  [v('pk4.r30'), N, N, Y, Y],
   [v('pk4.r21'), N, N, Y, Y],
   [v('pk4.r26'), N, N, Y, Y],
   [v('pk4.r22'), Y, Y, Y, Y],
