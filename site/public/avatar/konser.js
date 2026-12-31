@@ -14,7 +14,7 @@ const TUT={dirsek:[-1.5,-2.42,0],el:[-.5,-2.72,1]}; // saz duruşunda sağ dirse
 const CSS=`#konser{position:fixed;inset:0;z-index:20;background:#12090a;color:#fff;overflow:hidden}
 #konser .k-sah{position:absolute;inset:0}#konser canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #konser .k-geri{position:absolute;right:12px;top:calc(var(--ust,0px) + 12px);background:#fff;color:#201a17;font-weight:700;border-radius:22px;min-height:44px;padding:0 16px;font-size:14px}
-#konser h2{position:absolute;left:16px;right:150px;top:calc(var(--ust,0px) + 22px);margin:0;font-size:18px;font-weight:800;text-shadow:0 2px 8px #000}
+#konser h2{position:absolute;left:16px;right:150px;top:calc(var(--ust,0px) + 22px);margin:0;font-size:18px;font-weight:800;text-shadow:0 2px 8px #000}.uyg #konser h2{left:72px}.konserde #konser h2{right:16px}
 #konser .k-pan{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#12090acc 18%,#12090a);display:grid;gap:10px}
 #konser .k-es{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 #konser .k-es button,#konser .k-es label,#konser .k-rol button{flex:none;min-height:44px;border-radius:22px;padding:0 16px;background:#ffffff1f;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -29,12 +29,12 @@ const CSS=`#konser{position:fixed;inset:0;z-index:20;background:#12090a;color:#f
 
 let SES=null; // kişinin burada kaydettiği ses (Blob): yalnız bu sayfa açıkken bellekte durur, yüklenmez
 
-/** o: { T, kur, at, S, UY, t, gonder, R, sc, golge, gold, kapat } */
+/** o: { T, kur, at, S, UY, t, gonder, R, sc, golge, gold, kapat, tek } · tek: Profil'den açıldı, arkasında avatar düzenleyicisi yok */
 export async function konser(o){
   const{T,kur,at,UY,t,gonder,R,sc,ILK}=o, S0={...o.S,efekt:'yok',sahne:'yok',canta:'yok'};
   if(!document.getElementById('konser-css')){const c=document.createElement('style');c.id='konser-css';c.textContent=CSS;document.head.append(c)}
   const el=document.createElement('div');el.id='konser';el.setAttribute('role','dialog');el.setAttribute('aria-label',t('Konser'));el.style.setProperty('--ust',(+UY.ust||0)+'px');
-  el.innerHTML=`<div class="k-sah"><canvas></canvas></div><h2></h2><button class="k-geri">${t('Avatara dön')}</button><div class="k-pan"><p role="status"></p><button class="k-pak" hidden>${t('Paketlere göz at')}</button><div class="k-es"><button class="k-mik">${t('Sesini kaydet')}</button><button data-e="-2" aria-pressed="false" hidden>${t('Senin sesin')}</button>${ESER.map(([a],i)=>`<button data-e="${i}" aria-pressed="${!i}">${t(a)}</button>`).join('')}<label><input type="file" accept="audio/*">${t('Ses dosyası seç')}</label></div><div class="k-alt"><div class="k-rol"><button data-r="cal" aria-pressed="true">${t('Sazıyla')}</button><button data-r="soyle" aria-pressed="false">${t('Mikrofonla')}</button></div><button class="k-bas" disabled>${t('Başlat')}</button></div></div>`;
+  el.innerHTML=`<div class="k-sah"><canvas></canvas></div><h2></h2>${o.tek?'':`<button class="k-geri">${t('Avatara dön')}</button>`}<div class="k-pan"><p role="status"></p><button class="k-pak" hidden>${t('Paketlere göz at')}</button><div class="k-es"><button class="k-mik">${t('Sesini kaydet')}</button><button data-e="-2" aria-pressed="false" hidden>${t('Senin sesin')}</button>${ESER.map(([a],i)=>`<button data-e="${i}" aria-pressed="${!i}">${t(a)}</button>`).join('')}<label><input type="file" accept="audio/*">${t('Ses dosyası seç')}</label></div><div class="k-alt"><div class="k-rol"><button data-r="cal" aria-pressed="true">${t('Sazıyla')}</button><button data-r="soyle" aria-pressed="false">${t('Mikrofonla')}</button></div><button class="k-bas" disabled>${t('Başlat')}</button></div></div>`;
   document.body.append(el);const $=s=>el.querySelector(s),sah=$('.k-sah'),cv=$('canvas'),not=$('p'),bas=$('.k-bas'),pan=$('.k-pan'),gl=R.domElement;
   const eski={ana:gl.parentNode,once:gl.nextSibling,oran:R.getPixelRatio()};sah.append(gl);
   R.setPixelRatio(Math.min(1.5,devicePixelRatio)); // beş kişi birden çizilir: telefonu yormasın
@@ -136,7 +136,7 @@ export async function konser(o){
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
     if(d.e){eser=+d.e;sec();yaz('')}else if(d.r)rolSec(d.r);else if(b==bas){if(kyt)kayitBitir(true);else baslat()}else if(b.classList.contains('k-mik'))kaydet();else if(b.classList.contains('k-pak'))gonder({tur:'paket'});else if(b.classList.contains('k-geri'))kapat()});
   $('input').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>SINIR){yaz(t('Dosya çok büyük (en çok 15 MB).'));return}kendi=f;eser=-1;sec();yaz(t('Kaydın yalnız bu cihazda çalınır.'))});
-  const tus=e=>{if(e.key=='Escape')kapat()},gizli=()=>{if(document.hidden){if(kyt){kayitBitir(false);yaz('')}if(basladi)dur()}};document.addEventListener('keydown',tus);document.addEventListener('visibilitychange',gizli);
+  const tus=e=>{if(e.key=='Escape'&&!o.tek)kapat()},gizli=()=>{if(document.hidden){if(kyt){kayitBitir(false);yaz('')}if(basladi)dur()}};document.addEventListener('keydown',tus);document.addEventListener('visibilitychange',gizli);
   const go=new ResizeObserver(()=>boyutla());
   const kapat=()=>{if(kapandi)return;kapandi=true;sira++;kayitBitir(false);dur();cancelAnimationFrame(raf);go.disconnect();document.removeEventListener('keydown',tus);document.removeEventListener('visibilitychange',gizli);ac?.close().catch(()=>{});if(K){sc.remove(K.g);at(K.g)}for(const m of UYE)at(m.b.av);sc.remove(dk);parke.dispose();R.setPixelRatio(eski.oran);eski.ana.insertBefore(gl,eski.once);el.remove();o.kapat()};
-  if(SES)el.querySelector('[data-e="-2"]').hidden=false;sec();go.observe(el);$('.k-geri').focus({preventScroll:true});raf=requestAnimationFrame(dongu);await kurAv();kurHeyet()}
+  if(SES)el.querySelector('[data-e="-2"]').hidden=false;sec();go.observe(el);$('.k-geri')?.focus({preventScroll:true});raf=requestAnimationFrame(dongu);await kurAv();kurHeyet()}
