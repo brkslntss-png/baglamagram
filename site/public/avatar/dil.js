@@ -2061,6 +2061,7 @@ const S={
 "Kaydın yalnız bu cihazda çalınır.": ["Your recording is only played on this device.", "Deine Aufnahme wird nur auf diesem Gerät abgespielt.", "Запись проигрывается только на этом устройстве."],
 "Konserin tamamı Gold ve Premium üyelerde.": ["The full concert is for Gold and Premium members.", "Das ganze Konzert gibt es für Gold- und Premium-Mitglieder.", "Весь концерт — для участников Gold и Premium."],
 "Bu ses açılamadı. Başka bir dosya dene.": ["This audio could not be opened. Try another file.", "Diese Audiodatei ließ sich nicht öffnen. Versuche eine andere.", "Не удалось открыть звук. Попробуй другой файл."],
+"Konser açılamadı. Kapatıp tekrar dene.": ["The concert could not be opened. Close it and try again.", "Das Konzert ließ sich nicht öffnen. Schließe es und versuche es erneut.", "Концерт не открылся. Закрой и попробуй снова."],
 "Dosya çok büyük (en çok 15 MB).": ["The file is too large (15 MB at most).", "Die Datei ist zu groß (höchstens 15 MB).", "Файл слишком большой (не более 15 МБ)."],
 "Alkış!": ["Applause!", "Applaus!", "Аплодисменты!"],
 "Urfa Divan Ayağı": ["Urfa Divan Ayağı", "Urfa Divan Ayağı", "Урфа диван аягы"],
