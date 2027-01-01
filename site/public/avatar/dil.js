@@ -64,6 +64,7 @@ const S={
 "Döşeme": ["Floor", "Boden", "Пол"],
 "Sazının ağacı": ["Your saz wood", "Holz deines Saz", "Дерево саза"],
 "Tablolar": ["Pictures", "Bilder", "Картины"],
+"Hibrit": ["Mixed", "Gemischt", "Разные"],
 "Çiçekler": ["Flowers", "Blumen", "Цветы"],
 "Kehribar": ["Amber", "Bernstein", "Янтарный"],
 "Loş": ["Dim", "Gedämpft", "Приглушённый"],

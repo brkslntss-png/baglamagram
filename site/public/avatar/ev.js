@@ -4,7 +4,7 @@
 //   uygulamadan: {n, v} ya da {n, hata:{code, message}}
 // Uygulamasız ya da Gold'suz: ev tek başına gezilir, kimse çağrılamaz.
 import {beden} from './poz-beden.js?v=3';
-import {oda,it,yol,YER,KAPI,SEMAVER,SAZLIK,DUZEN,SOFRA,MASALAR,onu,EN,BOY} from './ev-oda.js?v=5';
+import {oda,it,yol,YER,KAPI,SEMAVER,SAZLIK,DUZEN,SOFRA,MASALAR,onu,EN,BOY} from './ev-oda.js?v=6';
 import {ADET} from './ev-sofra.js?v=1';
 import {bagla,kucak,sazda,SAP_YON} from './ev-saz.js?v=1';
 import {oyunMasasi,zemin as tahtaZemin,basla} from './ev-oyun.js?v=1';
@@ -231,7 +231,7 @@ export async function ev({T,kur,R,sc,UY,gonder,golgeDoku,ILK,cevir}){
 
   // ── Ev: içeridekiler ──
   // Sunucu yeni düzen alanlarını henüz tanımıyorsa onlar bu cihazda durur
-  const EK='bg_ev_ek_'+BEN,evD=d=>{let e={};try{e=JSON.parse(localStorage.getItem(EK))||{}}catch{}return{...e,...d}};
+  const EK='bg_ev_ek_'+BEN,evD=d=>{let e={};try{e=JSON.parse(localStorage.getItem(EK))||{}}catch{}const s={...e,...d};for(const k in e)if(!s[k])s[k]=e[k];return s}; // EK: sunucunun henüz tanımadığı seçimler (bilmediği değeri 0 yapar)
   let E=null,birakL=[],GD=null,liste=null;const ilkler=new Map();
   const uzakKisi=(uid,v)=>{const k=KISI.get(uid);if(!k||!v||uid==BEN)return;const e=ilkler.get(uid);ilkler.set(uid,v);const yeni=!e;
     k.ky=v.k;k.oy=agOku(v);k.el=v.h;if(v.h==1)sazli(k);k.gy=v.y;
@@ -272,12 +272,12 @@ export async function ev({T,kur,R,sc,UY,gonder,golgeDoku,ILK,cevir}){
       ...(L.engelli.length?[yap('h2',null,t('Engellediklerin')),...L.engelli.map(d=>{const c=dug(t('Engeli kaldır'),()=>mesgul(c,async()=>{await bag.iste('engelKaldir',{kim:d.uid});davetEkrani()}));return satir(d.ad,'',c)})]:[])])};
 
   const duzenSimdi=()=>({duvar:0,hali:0,vakit:0,sazlar:2,ocak:1,isik:0,guc:0,zemin:0,perde:0,tablo:0,cicek:0,tv:0,saz:0,muzik:0,...evD(E?.duzen||GD||liste?.duzen||{})});
-  const duzenYaz=async d=>{const r=await bag.iste('duzen',{duzen:d});try{localStorage.setItem(EK,JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k])=>!(k in r.duzen)))))}catch{}if(liste)liste.duzen=r.duzen};
+  const duzenYaz=async d=>{const r=await bag.iste('duzen',{duzen:d});try{localStorage.setItem(EK,JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k,v])=>r.duzen[k]!==v))))}catch{}if(liste)liste.duzen=r.duzen};
   // Müzik düğmesi: hemen uygulanır, üyeliği varsa kaydedilir ve misafirler de duyar
   const muzikDegis=()=>{const d={...duzenSimdi(),muzik:fonN?0:1};GD=d;duzenle(d);if(bag&&(liste?.gold??UY.gold))duzenYaz(d).catch(hataYaz)};
   const duzenEkrani=()=>{const gold=!!(liste?.gold??UY.gold),d=duzenSimdi();const L=[];
-    const bol=(ad,k,o,renk)=>{const s=yap('div','sec');o.forEach((x,i)=>{const b=dug(renk?'':String(x),()=>{d[k]=i;duzenle(d);for(const q of s.children)q.setAttribute('aria-pressed',q==b)},renk?'renk':'');if(renk){b.style.background=x[1];b.setAttribute('aria-label',t(x[0]))}b.setAttribute('aria-pressed',d[k]==i);s.append(b)});L.push(yap('h2',null,ad),s)};
-    const ad=x=>x.map(q=>t(q));bol(t('Işık rengi'),'isik',DUZEN.isik,1);bol(t('Işık gücü'),'guc',ad(DUZEN.guc));bol(t('Duvar'),'duvar',DUZEN.duvar,1);bol(t('Perde·kumaş').split('·')[0],'perde',DUZEN.perde,1);bol(t('Döşeme'),'zemin',DUZEN.zemin.map(([a,b],i)=>[a,i?b:'#6b3d22']),1);bol(t('Kilim'),'hali',DUZEN.hali,1);bol(t('Pencereden'),'vakit',DUZEN.vakit.map(x=>t(x)));bol(t('Duvardaki saz'),'sazlar',DUZEN.sazlar);bol(t('Sazının ağacı'),'saz',ad(DUZEN.saz));bol(t('Tablolar'),'tablo',ad(DUZEN.tablo));bol(t('Çiçekler'),'cicek',ad(DUZEN.cicek));bol(t('Televizyon'),'tv',ad(DUZEN.tv));bol(t('Ocak'),'ocak',ad(DUZEN.ocak));bol(t('Oda müziği'),'muzik',ad(['Kapalı','Açık']));
+    const bol=(ad,k,o,renk,sira)=>{const s=yap('div','sec');(sira||o.map((_,i)=>i)).forEach(i=>{const x=o[i];const b=dug(renk?'':String(x),()=>{d[k]=i;duzenle(d);for(const q of s.children)q.setAttribute('aria-pressed',q==b)},renk?'renk':'');if(renk){b.style.background=x[1];b.setAttribute('aria-label',t(x[0]))}b.setAttribute('aria-pressed',d[k]==i);s.append(b)});L.push(yap('h2',null,ad),s)};
+    const ad=x=>x.map(q=>t(q));bol(t('Işık rengi'),'isik',DUZEN.isik,1);bol(t('Işık gücü'),'guc',ad(DUZEN.guc));bol(t('Duvar'),'duvar',DUZEN.duvar,1);bol(t('Perde·kumaş').split('·')[0],'perde',DUZEN.perde,1);bol(t('Döşeme'),'zemin',DUZEN.zemin.map(([a,b],i)=>[a,i?b:'#6b3d22']),1);bol(t('Kilim'),'hali',DUZEN.hali,1);bol(t('Pencereden'),'vakit',DUZEN.vakit.map(x=>t(x)));bol(t('Duvardaki saz'),'sazlar',DUZEN.sazlar);bol(t('Sazının ağacı'),'saz',ad(DUZEN.saz));bol(t('Tablolar'),'tablo',ad(DUZEN.tablo),0,[4,0,1,2,3]);bol(t('Çiçekler'),'cicek',ad(DUZEN.cicek));bol(t('Televizyon'),'tv',ad(DUZEN.tv));bol(t('Ocak'),'ocak',ad(DUZEN.ocak));bol(t('Oda müziği'),'muzik',ad(['Kapalı','Açık']));
     const kd=dug(t('Kaydet'),()=>{GD={...d};if(!bag||!gold){kartKapat();soyle(t('Düzenin kalıcı olması Gold ve Premium üyelerde.'));return}mesgul(kd,async()=>{await duzenYaz(d);kartKapat()})},'ana');L.push(kd);const q=kart(t('Evini düzenle'),L);q.style.maxHeight='52vh';q.parentNode.style.background='none'};
 
   // ── Televizyon ve oyun kartları ──
