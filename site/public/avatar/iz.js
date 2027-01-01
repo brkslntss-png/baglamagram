@@ -3,9 +3,9 @@
 // olduğu için telefon yalnız avatarın durduğu küçük kareyi çizer; yakın plan açıkken o da durur.
 // Uygulama ile: → { tur:'iz', durum:'hazir' | 'kayit' | 'bitti' | 'kapat', kayit?, sonuc? };  ← UY.kayit (kalınan yer)
 // Sürüm (?v=) ve avatar.js'teki UY.v birlikte artırılır: eski parça önbellekte kalırsa oyun açılmaz
-import {beden} from './beden.js?v=y';
-import * as Q from './iz-ses.js?v=y';
-import {tusPorte,sure,olcu,konak,kosesaz,NAGME,dizi,kumas,cekicis,ISTASYON,TORBA,sapSvg,sapX,SAP_Y,SAP_K} from './iz-cizim.js?v=y';
+import {beden} from './beden.js?v=z';
+import * as Q from './iz-ses.js?v=z';
+import {tusPorte,sure,olcu,konak,kosesaz,NAGME,dizi,kumas,cekicis,ISTASYON,TORBA,sapSvg,sapX,SAP_Y,SAP_K} from './iz-cizim.js?v=z';
 
 const OL=1/5.1, EN=1200, BOY=800;
 const kis=(v,a,b)=>Math.min(b,Math.max(a,v)), bekle=ms=>new Promise(r=>setTimeout(r,ms));
