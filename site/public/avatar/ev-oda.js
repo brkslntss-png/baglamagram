@@ -1,7 +1,7 @@
 // Saz evinin odası (Burak, 30 Aralık 2026: "gerçek 3D olsun, yalnız x ekseninde gidip gelinmesin"). Ölçüler metre; y yukarı.
 // Duvarlar tek yüzlüdür: kamera duvarın dışına çıkınca duvar ve üstündekiler görünmez, oda hep açık kalır.
 // Gölgeler bir kez hesaplanır (ışık ve eşya kımıldamaz); avatarların altında yumuşak leke vardır.
-import {sofraKur} from './ev-sofra.js?v=1';
+import {sofraKur} from './ev-sofra.js?v=2';
 export const EN=5.5, BOY=4.6, TAV=3.25; // yarı genişlik, yarı derinlik, tavan
 export const DUZEN={
   duvar:[['Kireç','#ece0c8'],['Toprak','#c98f62'],['Çini mavisi','#4f86a3'],['Zeytin','#8b9868'],['Gül kurusu','#c0807d'],['Lacivert','#36476e']],
@@ -10,7 +10,7 @@ export const DUZEN={
   isik:[['Kehribar','#ffc27a'],['Beyaz','#fff1dc'],['Kırmızı','#ff6a55'],['Mavi','#6aa4ff'],['Mor','#b583ff'],['Yeşil','#7fe08c'],['Pembe','#ff8cc4']], guc:['Normal','Loş','Parlak'],
   zemin:[['Ceviz','#fff'],['Meşe','#ffe0ac'],['Kızıl','#ff9d80'],['Gri','#c3cddb']],
   perde:[['Kilimle aynı','#9a8f84'],['Bordo','#7d1f2b'],['Lacivert','#22376b'],['Yeşil','#2f6a49'],['Krem','#e6d7b6'],['Mor','#5b2f66']],
-  tablo:['Nota','Manzara','Kilim','Yok'], cicek:['Sardunya','Lale','Yok'], tv:['Var','Yok'], saz:['Ardıç','Dut','Ceviz','Maun']};
+  tablo:['Nota','Manzara','Kilim','Yok','Hibrit'], cicek:['Sardunya','Lale','Yok'], tv:['Var','Yok'], saz:['Ardıç','Dut','Ceviz','Maun']};
 // Çiğköfte sofrası ve oyun masaları (ortadaki siniden ayrı)
 export const SOFRA={x:-2.5,z:3}, MASA={x:-4,z:-3.3}, MASALAR={tavla:MASA,dama:{x:2.95,z:-2.55}};
 const TABURE=.66, taburede=(M,yer)=>[1,-1].map(e=>['koltuk',M.x+e*(TABURE-.29),M.z,-e*Math.PI/2,yer,[M.x+e*TABURE,M.z+.56]]); // koltuk duruşunda kalça .29 m geridedir; son ikili önünde durulan yer
@@ -192,7 +192,12 @@ export function oda({T,sc,R,kurParca,mobil}){
   const tvDoku=c=>{const d=new T.CanvasTexture(c);d.colorSpace=T.SRGBColorSpace;d.generateMipmaps=false;d.minFilter=T.LinearFilter;ekrM.map=d;ekrM.needsUpdate=true;return()=>{d.needsUpdate=true}};
 
   // ── Tablolar ve çiçekler ──
-  const tabM=new T.MeshBasicMaterial({color:'#d8cfc4'}),TABLO=new T.Group(),tabL=[];for(const[G,X,Y,w,h]of[[sol,0,1.62,.62,.8],[sag,-1.45,1.62,.95,.7],[arka,-4.1,1.65,.95,.7],[arka,3.15,1.65,.62,.8]]){const g=new T.Group();g.position.set(X,Y,.03);G.add(g);kutu(w+.1,h+.1,.035,koyu,0,0,0,g);kutu(w+.03,h+.03,.01,pirinc,0,0,.018,g).castShadow=false;ekle(new T.PlaneGeometry(w,h),tabM,0,0,.025,g).castShadow=false;tabL.push(g)}
+  const tabM=new T.MeshBasicMaterial({color:'#d8cfc4'}),tabL=[];for(const[G,X,Y,w,h,ad]of[[sol,0,1.62,.62,.8,'portre1'],[sag,-1.45,1.68,1.2,.84,'birecik'],[arka,3.15,1.65,.62,.8,'portre2']]){const g=new T.Group();g.position.set(X,Y,.03);G.add(g);kutu(w+.1,h+.1,.035,koyu,0,0,0,g);kutu(w+.03,h+.03,.01,pirinc,0,0,.018,g).castShadow=false;const m=ekle(new T.PlaneGeometry(w,h),tabM,0,0,.025,g);m.castShadow=false;tabL.push({g,m,ad})}
+  const resim=ad=>{const d=new T.TextureLoader().load(new URL(`ev-resim/${ad}.webp`,import.meta.url).href);d.colorSpace=T.SRGBColorSpace;d.anisotropy=8;return d};
+  // Hibrit: her çerçevenin kendi resmi (iki dik, bir yatay); resimler ilk seçilince iner
+  const hibrit=t=>t.hm||(t.hm=new T.MeshBasicMaterial({color:'#d8cfc4',map:resim(t.ad)}));
+  // Bağlamaların solundaki geyikli duvar halısı: üstten iki çiviyle asılı, ortası hafif bombeli
+  {const g=new T.PlaneGeometry(1.8,1.323,16,10),p=g.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i)/.9,Y=p.getY(i)/.66;p.setZ(i,.012*Math.cos(X*7)*(1-Y)/2+.02*(1-X*X))}g.computeVertexNormals();const h=ekle(g,mat('#ffffff',{map:resim('geyik-hali'),alphaTest:.5,roughness:1}),-4.14,1.66,.03,arka);h.castShadow=false;for(const e of[-1,1])ekle(new T.SphereGeometry(.014,12,8),pirinc,-4.14+e*.80,2.30,.045,arka).castShadow=false}
   const notaD=doku(512,512,(x,w)=>{x.fillStyle='#f3e7cc';x.fillRect(0,0,w,w);x.strokeStyle='#5a4630';x.lineWidth=2;for(let j=0;j<4;j++)for(let i=0;i<5;i++){x.beginPath();x.moveTo(36,64+j*112+i*13);x.lineTo(w-36,64+j*112+i*13);x.stroke()}x.fillStyle='#2a1a10';for(let j=0;j<4;j++)for(let i=0;i<9;i++){const X=66+i*46,Y=64+j*112+((i*3+j*5)%7)*7;x.beginPath();x.ellipse(X,Y+5,9,6.5,-.4,0,7);x.fill();x.fillRect(X+7,Y-34,2.5,38)}});
   const saksi=new T.Group();kok.add(saksi);const yap=new T.IcosahedronGeometry(1,1),yesil=mat('#3f8a3f'),cicM=mat('#d8343c',{roughness:.6});let bitki=[];
   const cicekKur=n=>{for(const g of bitki)g.parent.remove(g);bitki=[];if(n>1)return;let q=7;const R=()=>(q=q*16807%2147483647)/2147483647;const bir=(u,X,Y,Z,o)=>{const g=new T.Group();g.position.set(X,Y,Z);g.scale.setScalar(o);u.add(g);bitki.push(g);torna([[0,0],[.11,0],[.15,.2],[.165,.2],[.165,.24],[.14,.24],[.13,.2],[0,.2]],mat('#b5623a',{roughness:.8}),0,0,0,g,20);
@@ -213,7 +218,7 @@ export function oda({T,sc,R,kurParca,mobil}){
   let D={duvar:0,hali:0,vakit:0,sazlar:2,ocak:1,isik:0,guc:0,zemin:0,perde:0,tablo:0,cicek:0,tv:0,saz:0},cicekN=-1;const eskiD=[];
   const duzenle=d=>{D={...D,...d};for(const k in DUZEN)if(!(D[k]>=0&&D[k]<DUZEN[k].length))D[k]=0;siva.color.set(DUZEN.duvar[D.duvar][1]);const h=DUZEN.hali[D.hali];while(eskiD.length)eskiD.pop().dispose();
     const hd=haliD(h),kd=kilimD(h),k2=kilimD([0,h[2],h[1],h[3],h[4]],2);kd.repeat.set(1,1);eskiD.push(hd,kd,k2);haliM.map=hd;minderM.map=kd;yasM.map=k2;for(const m of[haliM,minderM,yasM])m.needsUpdate=true;if(D.perde)perde.color.set(DUZEN.perde[D.perde][1]);else perde.color.set(h[1]).lerp(new T.Color('#6b1f28'),.35);zemM.color.set(DUZEN.zemin[D.zemin][1]);if(D.zemin==1)zemM.color.multiplyScalar(1.7);if(D.zemin>1)zemM.color.multiplyScalar(1.25);
-    for(const g of tabL)g.visible=D.tablo<3;tabM.map=[notaD,manzara[2],kd][D.tablo]||null;tabM.needsUpdate=true;if(cicekN!=D.cicek)cicekKur(cicekN=D.cicek);cicM.color.set(D.cicek?'#e8b32e':'#d8343c');tvG.visible=!D.tv;
+    for(const t of tabL){t.g.visible=D.tablo!=3;t.m.material=D.tablo==4?hibrit(t):tabM}tabM.map=[notaD,manzara[2],kd][D.tablo]||null;tabM.needsUpdate=true;if(cicekN!=D.cicek)cicekKur(cicekN=D.cicek);cicM.color.set(D.cicek?'#e8b32e':'#d8343c');tvG.visible=!D.tv;
     dis.map=manzara[D.vakit];dis.color.set(D.vakit==1?'#ffffff':'#e8ecff');dis.needsUpdate=true;
     const v=D.vakit;hemi.intensity=[1.05,1.9,1.35][v];hemi.color.set(['#ffe3c0','#fff6e6','#ffd9b8'][v]);gun.intensity=[.35,2.0,1.4][v];gun.color.set(['#8fa9ff','#fff3da','#ff9d5c'][v]);const gc=[1,.5,1.5][D.guc],ren=new T.Color(DUZEN.isik[D.isik][1]);kan.intensity=[38,22,32][v]*gc;dolgu.intensity=[.55,.7,.6][v]*(D.guc==1?.6:1);if(D.guc==1)hemi.intensity*=.62;if(D.guc==2)hemi.intensity*=1.15;
     kan.color.copy(ren);dolgu.color.set('#ffe2c0').lerp(ren,D.isik?.55:0);if(D.isik)hemi.color.lerp(ren,.45);kanM.emissive.copy(ren).lerp(new T.Color('#ffb24a'),D.isik?0:1);kanM.color.set('#ffd58c').lerp(ren,D.isik?.7:0);for(const k of KAN)k.s.material.color.set(D.isik?ren:'#fff');
