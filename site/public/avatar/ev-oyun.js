@@ -5,9 +5,11 @@ import {t} from './dil.js';
 export const BOY=720;
 
 // ── Türk daması: 8×8; taş ileri ve yana bir kare gider, yakınındaki taşı atlayarak alır. Almak zorunlu, en çok taş alan yol oynanır.
-// Dama (son sıraya varan taş) dört yöne uzun gider. +1/+2 ben (yukarı), -1/-2 rakip (aşağı).
+// Dama (son sıraya varan ya da tek kalan taş) dört yöne dilediği kadar gider; arası boş taşı uzaktan alır, ardındaki boş karelerden dilediğine konar. +1/+2 ben (yukarı), -1/-2 rakip (aşağı).
 const DY=[[0,-1],[0,1],[-1,0],[1,0]];
 export const damaKur=()=>Array.from({length:64},(_,i)=>{const y=i>>3;return y==1||y==2?-1:y==5||y==6?1:0});
+// Tek taşı kalan tarafın taşı, nerede olursa olsun dama olur (Burak, 2 Ocak 2027)
+const sonTas=h=>{for(const s of[1,-1]){let n=0,y=0;h.son.forEach((v,i)=>{if(v*s>0){n++;y=i}});if(n==1&&Math.abs(h.son[y])==1){h.son=h.son.slice();h.son[y]=2*s}}};
 export function damaHamle(b,s){
   const al=[],duz=[];const ic=(x,y)=>x>=0&&y>=0&&x<8&&y<8;
   const ara=(b,x,y,yol,alinan,gel)=>{const p=b[y*8+x],d=Math.abs(p)==2;let var_=false;
@@ -17,10 +19,11 @@ export function damaHamle(b,s){
   for(let i=0;i<64;i++)if(b[i]*s>0){const x=i%8,y=i>>3;ara(b,x,y,[i],0,null);
     for(const[dx,dy]of DY){const d=Math.abs(b[i])==2;if(!d&&dy==s)continue;let X=x+dx,Y=y+dy;while(ic(X,Y)&&!b[Y*8+X]){const c=b.slice();c[i]=0;c[Y*8+X]=b[i];duz.push({yol:[i,Y*8+X],alinan:0,son:c});if(!d)break;X+=dx;Y+=dy}}}
   let L=duz;if(al.length){const m=Math.max(...al.map(a=>a.alinan));L=al.filter(a=>a.alinan==m)}
-  for(const h of L){const i=h.yol.at(-1);if(Math.abs(h.son[i])==1&&(i>>3)==(s>0?0:7)){h.son=h.son.slice();h.son[i]=2*s}}return L}
+  for(const h of L){const i=h.yol.at(-1);if(Math.abs(h.son[i])==1&&(i>>3)==(s>0?0:7)){h.son=h.son.slice();h.son[i]=2*s}if(h.alinan)sonTas(h)}return L}
 const damaPuan=b=>{let p=0;for(let i=0;i<64;i++)if(b[i]){const s=Math.sign(b[i]);p+=s*(Math.abs(b[i])==2?5:1+.04*(s>0?6-(i>>3):(i>>3)-1))}return p};
-export function damaAkil(b,s,der=4){const ara=(b,s,d,a,c)=>{if(!d)return s*damaPuan(b);const L=damaHamle(b,s);if(!L.length)return-100-d;for(const h of L){const v=-ara(h.son,-s,d-1,-c,-a);if(v>a)a=v;if(a>=c)break}return a};
-  let en=-1e9,S=[];for(const h of damaHamle(b,s)){const v=-ara(h.son,-s,der-1,-1e9,1e9)+Math.random()*.06;if(v>en){en=v;S=h}}return S}
+/** Hamleleri tek tek dener; her çağrı birine bakar, bitince hamleyi verir (ekran donmasın diye bölünür) */
+export function damaDusun(b,s,der=4){const ara=(b,s,d,a,c)=>{if(!d)return s*damaPuan(b);const L=damaHamle(b,s);if(!L.length)return-100-d;for(const h of L){const v=-ara(h.son,-s,d-1,-c,-a);if(v>a)a=v;if(a>=c)break}return a};
+  let en=-1e9,S=[],i=0;const L=damaHamle(b,s);if(L.length<2)return()=>L[0];return()=>{const h=L[i++],v=-ara(h.son,-s,der-1,-1e9,.06-en)+Math.random()*.06;if(v>en){en=v;S=h}return i<L.length?null:S}}
 
 // ── Tavla: hane 0–23. Ben 23'ten 0'a yürür, evim 0–5; rakip tersine. b: {h[24], kirik[2], toplanan[2]}; sıra 0 ben, 1 rakip
 export const tavlaKur=()=>{const h=Array(24).fill(0);h[23]=2;h[12]=5;h[7]=3;h[5]=5;h[0]=-2;h[11]=-5;h[16]=-3;h[18]=-5;return{h,kirik:[0,0],top:[0,0]}};
@@ -76,8 +79,9 @@ export function oyunMasasi(){
     const k=m.p%5,zr=Math.floor(m.p/5)%37;let u=Math.floor(m.p/185);if(!zr)return;if(!O.Z.length)zar([Math.floor((zr-1)/6)+1,(zr-1)%6+1]);
     const n=O.n,S=[];for(let i=0;i<k;i++){const q=u%150;u=Math.floor(u/150);S.push([Math.floor(q/6)-1,q%6+1])}
     for(let i=O.adet.length;i<k&&O.n==n&&!O.bitti&&!O.bekle;i++){const h=O.adim.find(a=>a[0]==S[i][0]&&a[2]==S[i][1]);if(!h)return;oynaT(h)}};
-  // dama akışı
-  const siraD=()=>{const s=O.sira?-1:1;O.sec=null;O.L=damaHamle(O.b,s);const B=O.b.filter(v=>v>0),R=O.b.filter(v=>v<0);if(B.length==1&&R.length==1&&B[0]==2&&R[0]==-2)bitir(-1);else if(!O.L.length)bitir(1-O.sira);ciz();if(!O.bitti&&!O.ag&&!benim())sonra(()=>{const h=damaAkil(O.b,-1,O.b.filter(Boolean).length<10?5:4);oynaD(h)},900)};
+  // dama akışı (O.ara: çoklu almada oyuncunun dokunduğu ara kareler)
+  const yolda=()=>O.L.filter(h=>h.yol[0]==O.sec&&O.ara.every((a,j)=>h.yol[j+1]==a));
+  const siraD=()=>{const s=O.sira?-1:1;O.sec=null;O.ara=[];O.L=damaHamle(O.b,s);const B=O.b.filter(v=>v>0),R=O.b.filter(v=>v<0);if(B.length==1&&R.length==1&&!O.L[0]?.alinan)bitir(-1);else if(!O.L.length)bitir(1-O.sira);ciz();if(!O.bitti&&!O.ag&&!benim())sonra(()=>{const f=damaDusun(O.b,-1,O.b.filter(Boolean).length<10?5:4),bir=()=>{const t=performance.now();let h;do h=f();while(!h&&performance.now()-t<6);if(h)oynaD(h);else sonra(bir,0)};bir()},900)};
   const oynaD=h=>{ver(O.L.indexOf(h)+1);O.n++;O.b=h.son;O.iz=h.yol;O.kim=O.sira;O.sira=1-O.sira;siraD()};
   // tavla akışı
   const adimlar=()=>{const L=tavlaYol(O.b,O.sira,O.Z);O.adim=L.map(h=>h.yol[0]);return L.length};
@@ -85,9 +89,12 @@ export function oyunMasasi(){
   const zar=at=>{if(O.Z.length||O.bitti||O.bekle)return;const[a,z]=at||[1+Math.random()*6|0,1+Math.random()*6|0];O.atilan=[a,z];O.zn=(O.zn||0)+1;O.Z=a==z?[a,a,a,a]:[a,z];O.mesaj='';O.sec=null;ver(yukT());if(!adimlar()){O.mesaj=t('Oynayacak yer yok');O.bekle=1;O.Z=[];ciz();sonra(gecT,1500);return}ciz();if(!O.ag&&!benim()){const h=tavlaAkil(O.b,O.sira,O.Z);let i=0;const bir=()=>{O.kim=O.sira;O.b=oyna(O.b,O.sira,h.yol[i++]);if(O.b.top[O.sira]==15){bitir(O.sira);ciz();return}ciz();sonra(i<h.yol.length?bir:gecT,350)};sonra(bir,600)}};
   const oynaT=m=>{O.kim=O.sira;O.adet.push(m);ver(yukT());O.b=oyna(O.b,O.sira,m);O.Z.splice(O.Z.indexOf(m[2]),1);O.sec=null;if(O.b.top[O.sira]==15){bitir(O.sira);ciz();return}if(!O.Z.length||!adimlar())gecT();else{if(O.b.kirik[O.sira]&&benim())O.sec=-1;ciz()}};
   const dokun=(X,Y,ham)=>{if(!O||O.bitti||!benim())return;
-    if(O.tur=='dama'){let i=(Math.floor((Y-K)/D))*8+Math.floor((X-K)/D);if(X<K||Y<K||X>K+8*D||Y>K+8*D)return;if(O.ag?.s&&!ham)i=63-i;const h=O.sec!=null&&O.L.find(h=>h.yol[0]==O.sec&&h.yol.at(-1)==i);if(h)return oynaD(h);O.sec=O.L.some(h=>h.yol[0]==i)?i:null;ciz();return}
+    if(O.tur=='dama'){let i=(Math.floor((Y-K)/D))*8+Math.floor((X-K)/D);if(X<K||Y<K||X>K+8*D||Y>K+8*D)return;if(O.ag?.s&&!ham)i=63-i;const y=yolda(),n=O.ara.length+1,h=O.sec!=null&&y.find(h=>h.yol.length==n+1&&h.yol[n]==i)||O.sec!=null&&y.find(h=>h.yol.at(-1)==i);if(h)return oynaD(h);
+      // çoklu almada aradaki kareye dokununca yol o kareden sürer
+      if(O.sec!=null){const k=y.find(h=>h.yol.indexOf(i,n)>0);if(k){const m=k.yol.indexOf(i,n);O.ara=k.yol.slice(1,m+1);const z=yolda();if(z.length==1)return oynaD(z[0]);ciz();return}}
+      O.ara=[];O.sec=O.L.some(h=>h.yol[0]==i)?i:null;ciz();return}
     if(!O.Z.length)return zar();let n=null;if(X>684)n=99;else if(X>336&&X<384)n=-1;else{const k=X<336?Math.floor((X-44)/48):Math.floor((X-100)/48);if(k>=0&&k<12)n=Y<BOY/2?12+k:11-k;if(n!=null&&O.ag?.s)n=23-n}if(n==null)return;if(O.b.kirik[O.sira])O.sec=-1;
     const m=O.sec!=null&&O.adim.find(m=>m[0]==O.sec&&m[1]==n);if(m)return oynaT(m);const A=O.adim.filter(m=>m[0]==n);O.sec=A.length?n:O.b.kirik[O.sira]?-1:null;if(A.length&&A.every(m=>m[1]==99))return oynaT(A[0]);ciz()};
   const ac=(tur,iki,ag)=>{clearTimeout(zam);O=tur=='dama'?{tur,iki,ag,n:0,b:damaKur(),sira:0,sec:null,L:[],iz:[]}:{tur,iki,ag,n:0,adet:[],b:tavlaKur(),sira:0,sec:null,Z:[],adim:[],atilan:[]};tur=='dama'?siraD():ciz()};
-  const isaret=()=>{if(!O||O.tur!='dama')return{};const B=!O.bitti&&benim(),k=i=>kare8(i);return{iz:O.iz.length?[k(O.iz[0])]:[],secilir:B&&O.sec==null?[...new Set(O.L.map(h=>h.yol[0]))].map(k):[],sec:B&&O.sec!=null?k(O.sec):null,hedef:B&&O.sec!=null?O.L.filter(h=>h.yol[0]==O.sec).map(h=>k(h.yol.at(-1))):[]}};
+  const isaret=()=>{if(!O||O.tur!='dama')return{};const B=!O.bitti&&benim(),k=i=>kare8(i);return{iz:O.iz.length?[k(O.iz[0])]:[],secilir:B&&O.sec==null?[...new Set(O.L.map(h=>h.yol[0]))].map(k):[],sec:B&&O.sec!=null?k(O.ara.at(-1)??O.sec):null,hedef:B&&O.sec!=null?[...new Set(yolda().flatMap(h=>h.yol.slice(O.ara.length+1)))].map(k):[]}};
   return{c,ac,isaret,dur:()=>{clearTimeout(zam);O=null},taslar:()=>taslarOf(O.tur,O.b),yol:()=>O.tur=='dama'&&O.iz.length?O.iz.map(kare8):null,dokun,zar:()=>zar(),de,al,ag:()=>O?.ag,sirada:()=>!!O&&!O.bitti&&benim(),dinle:f=>{degisti=f},hazirsa:f=>{hazir=f},zarVar:()=>O?.tur=='tavla'&&!O.Z.length&&benim()&&!O.bitti&&!O.bekle,tur:()=>O?.tur,iki:()=>!!O?.iki,oyun:()=>O}}

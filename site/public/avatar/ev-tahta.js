@@ -20,11 +20,12 @@ export function tahta({T,kok,x,z,tur,zemin,bas}){
   /** Yeni taş listesi; kim: oynayan taraf, yol: uğradığı noktalar [[X,Y]…], hemen: hareketsiz */
   const kur=(Y,{kim=-1,yol=null,hemen=false}={})=>{const es=(a,b)=>Math.hypot(a.h[0]-b.h[0],a.h[1]-b.h[1],a.h[2]-b.h[2])<1e-4;const yeni=Y.map(t=>({w:t.w,d:t.d,h:yer(t.X,t.Y,yuk(t.k))}));
     if(hemen||!L.length){L=yeni;el=null;kirli=true;return}
-    const eski=L.filter(p=>!p.ol),kalan=[];const son=[...L.filter(p=>p.ol)];for(const n of yeni){const i=eski.findIndex(p=>p.w==n.w&&es(p,n));if(i>=0){const p=eski.splice(i,1)[0];p.d2=n.d;if(!p.yol)p.d=n.d;son.push(p)}else kalan.push(n)}
+    const eski=L.filter(p=>!p.ol),kalan=[];const son=[...L.filter(p=>p.ol)];for(const n of yeni){const i=eski.findIndex(p=>p.w==n.w&&es(p,n));if(i>=0){const p=eski.splice(i,1)[0];p.d2=n.d;if(!p.yol&&p.d!=n.d)p.tac=1;son.push(p)}else kalan.push(n)}
     let bitis=.3;kalan.sort((a,b)=>(a.w!=kim)-(b.w!=kim));
     for(const n of kalan){let i=-1,u=-1;eski.forEach((p,j)=>{if(p.w!=n.w)return;const a=Math.hypot(p.h[0]-n.h[0],p.h[2]-n.h[2]);if(u<0||a<u){u=a;i=j}});if(i<0){son.push(n);continue}
       const p=eski.splice(i,1)[0],b0=p.yol?nerede(p):p.h,ben=n.w==kim;p.yol=ben&&yol&&yol.length>2?[b0,...yol.slice(1,-1).map(a=>yer(...a)),n.h]:[b0,n.h];p.h=n.h;p.d2=n.d;p.t=0;p.sn=ben?.62:.5;p.gec=ben?.34:bitis;if(ben){bitis=Math.max(bitis,sure(p)-.1);el={p,w:n.w,t:0}}son.push(p)}
     for(const p of eski){p.ol=1;p.yol=[p.h,[p.h[0],p.h[1]+.05,p.h[2]]];p.t=0;p.sn=.35;p.gec=bitis;son.push(p)}
+    for(const p of son)if(p.tac)p.tac=kalan.length?bitis+.15:.01; // taç, hamle bitince gelir
     L=son;kirli=true};
   // ── Zarlar ──
   const zD=document.createElement('canvas');zD.width=384;zD.height=64;{const k=zD.getContext('2d');const G={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,1],[-1,1],[1,-1]],5:[[-1,-1],[1,1],[-1,1],[1,-1],[0,0]],6:[[-1,-1],[1,1],[-1,1],[1,-1],[-1,0],[1,0]]};for(let n=1;n<7;n++){k.fillStyle='#fffbee';k.fillRect((n-1)*64,0,64,64);k.fillStyle=n==1?'#b3261e':'#1c1210';for(const[a,b]of G[n]){k.beginPath();k.arc((n-.5)*64+a*17,32+b*17,n==1?10:6.5,0,7);k.fill()}}}
@@ -38,7 +39,7 @@ export function tahta({T,kok,x,z,tur,zemin,bas}){
   const mesgul=()=>L.some(p=>p.yol)||zar.some(e=>e.t<ZS);
   const kare=dt=>{zs+=dt;for(const e of zar)if(e.t<ZS){e.t+=dt;const u=Math.min(1,e.t/ZS),k=1-(1-u)*(1-u);e.q.position.lerpVectors(e.b,e.s,k);e.q.position.y=e.s.y+Math.abs(Math.cos(u*Math.PI*2.5))*.07*(1-u);e.q.quaternion.setFromAxisAngle(e.e,(1-k)*11).multiply(e.son)}
     if(el){el.t+=dt;el.v=el.p.yol?nerede(el.p):el.p.h;if(!el.p.yol){el.b=(el.b||0)+dt;if(el.b>.4)el=null}}
-    let hareket=kirli;for(const p of L)if(p.yol){hareket=true;p.t+=dt;if(p.t>=sure(p)){p.yol=null;if(p.d2!=null)p.d=p.d2}}
+    let hareket=kirli;for(const p of L)if(p.tac&&(p.tac-=dt)<=0){p.tac=0;p.d=p.d2;hareket=true}for(const p of L)if(p.yol){hareket=true;p.t+=dt;if(p.t>=sure(p)){p.yol=null;if(p.d2!=null)p.d=p.d2}}
     if(!hareket)return;L=L.filter(p=>!(p.ol&&!p.yol));let n=0,k=0;for(const p of L){if(n>=N)break;const a=p.yol?nerede(p):p.h,s=p.ol?Math.max(.01,1-Math.max(0,p.t-p.gec)/p.sn):1;m.compose(v.set(...a),q0,o.set(s,s,s));M.setMatrixAt(n,m);M.setColorAt(n++,RENK[p.w]);if(p.d){m.compose(v.set(a[0],a[1]+h*s,a[2]),q0,o);tac.setMatrixAt(k++,m)}}
     M.count=n;tac.count=k;M.instanceMatrix.needsUpdate=tac.instanceMatrix.needsUpdate=true;if(M.instanceColor)M.instanceColor.needsUpdate=true;kirli=false};
   kur(bas,{hemen:true});kare(0);

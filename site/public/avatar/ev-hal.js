@@ -11,3 +11,6 @@ export const yonYaz=(v,p)=>yaz(v,128,p,U39), yonOku=v=>oku(v,128,U39);
 /** Sayaç karşılaştırması: b bitlik sayaç başa sarar. c boşsa (yeni giren) her sayaç yenidir */
 export const yeniMi=(v,c,b)=>{if(!v)return false;if(c==null)return true;const m=2**b,f=(v-c+m)%m;return f>0&&f<m/2};
 export const artir=(c,b)=>{const m=2**b,v=((c||0)+1)%m;return v||1};
+/** Kare süresi (30'da bir saniyeye göre): yumuşatmalar 30 karede de 60 karede de aynı hızda sürsün */
+export const KARE={k:1};
+export const yak=a=>1-Math.pow(1-a,KARE.k);
