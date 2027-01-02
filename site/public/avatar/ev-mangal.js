@@ -1,7 +1,7 @@
 // Avludaki mangal köşesi (Burak, 2 Ocak 2027): odunluk, mangal, yanında şiş tezgâhı, buzdolabı. Yemek masası ev-yemek.js'te. Durumu ev.js verir (W.mangal), burası yalnız gösterir.
 // ates: 0 boş, 1 odun dizili, 2 alev, 3 köz · tur/asama/n: takımdaki kebap, yeri (1 tezgâhta şişlendi, 2 mangalda, 3 pişti) ve şiş sayısı; eldeyken asama 0
-import {MANGAL,TEZGAH,EN,BOY} from './ev-oda.js?v=8';
-import {birlestir} from './ev-avlu.js?v=2';
+import {MANGAL,TEZGAH,EN,BOY} from './ev-oda.js?v=9';
+import {birlestir} from './ev-avlu.js?v=3';
 export const DOLAP={x:-5.75,z:BOY+.5}, ODUNLUK={x:-6.05,z:BOY+4.5}, SIS=6, GRY=.80, MASY=.78;
 export function mangalKur({T,g:av,doku,mat,ekle,kutu,torna,MT,Y}){
   const{koyu,ahsap,pirinc,porse}=MT,sabit=new T.Group();av.add(sabit);const E=Y.E;

@@ -1,7 +1,7 @@
 // Avludaki yemek masası (Burak, 2 Ocak 2027: "herkesin tabağına ayrı servis; bardaklar ve tabaklar masada hazır bekler. 5 kişilik yeter").
 // Tabaktakiler ORT.mangal.p'dedir: beşer bit, et türü (3) + közlenmiş biber (1) + domates (1). Yenen lokmayı oturan kişi taşır.
-import {YEMEK,YEMEKYER} from './ev-oda.js?v=8';
-import {birlestir} from './ev-avlu.js?v=2';
+import {YEMEK,YEMEKYER} from './ev-oda.js?v=9';
+import {birlestir} from './ev-avlu.js?v=3';
 export const ILKYER=27, tabak=v=>({et:v&7,bi:v>>3&1,to:v>>4&1}), tabakYaz=q=>q.et|q.bi<<3|q.to<<4;
 export function yemekKur({T,g:av,doku,mat,kutu,torna,MT,Y,ayran}){
   const{koyu,ahsap,porse}=MT,E=Y.E,g=new T.Group();g.position.set(YEMEK.x,0,YEMEK.z);g.userData.is='yemek';av.add(g);const s=new T.Group();g.add(s);const{en,boy,y}=YEMEK;

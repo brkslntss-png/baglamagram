@@ -1,8 +1,8 @@
 // Saz evinin odası (Burak, 30 Aralık 2026: "gerçek 3D olsun, yalnız x ekseninde gidip gelinmesin"). Ölçüler metre; y yukarı.
 // Duvarlar tek yüzlüdür: kamera duvarın dışına çıkınca duvar ve üstündekiler görünmez, oda hep açık kalır.
 // Gölgeler bir kez hesaplanır (ışık ve eşya kımıldamaz); avatarların altında yumuşak leke vardır.
-import {sofraKur} from './ev-sofra.js?v=4';
-import {avluKur} from './ev-avlu.js?v=2';
+import {sofraKur} from './ev-sofra.js?v=5';
+import {avluKur} from './ev-avlu.js?v=3';
 export const EN=7, BOY=5.8, TAV=3.6; // yarı genişlik, yarı derinlik, tavan (162 m²; kilimin çevresinde halaya yer kalsın)
 // Avlu: ön duvarın arkası, kapıdan çıkılır. Sınırlar [x0,z0,x1,z1]
 export const KAPIX=1.5, AVLU=[-EN,BOY,EN,BOY+11.2], MEYDAN={x:0,z:BOY+6}, MANGAL={x:-4.7,z:BOY+2.5}, TEZGAH={x:-3.45,z:BOY+2.45}, KUYU={x:4.8,z:BOY+2.7}, SALINCAK={x:3.9,z:BOY+7.3}, AGAC={x:3.9,z:BOY+9.4};
@@ -32,7 +32,7 @@ export const YER=[
   ['minder',-1.15,-1.1,.99],['minder',1.15,-1.1,-.99],...taburede(MASALAR.dama,'dama'),
   // okey 17–20 (oyun sırasıyla), ocak başı 21–22, avlu sediri 23–25, salıncak 26
   ...[[1,0],[0,-1],[-1,0],[0,1]].map(([a,b])=>['koltuk',OKEY.x+a*.55,OKEY.z+b*.55,Math.atan2(-a,-b),'okey',[OKEY.x+a*.9+b*.5,OKEY.z+b*.9+a*.5]]),
-  ...[-1,1].map(e=>['minder',e*.62,-BOY+1.18,Math.PI+e*.10,'ocak']),...[0,1,2].map(i=>['koltuk',-EN+.95,BOY+6.3+i*.95,Math.PI/2,'sedir']),['koltuk',SALINCAK.x-.29,SALINCAK.z,-Math.PI/2,'salincak',[SALINCAK.x-.75,SALINCAK.z]],
+  ...[-1,1].map(e=>['minder',e*.62,-BOY+1.18,Math.PI+e*.10,'ocak']),...[0,1,2].map(i=>['koltuk',-EN+.95,BOY+6.3+i*.95,Math.PI/2,'sedir']),['koltuk',SALINCAK.x-.28,SALINCAK.z,-Math.PI/2,'salincak',[SALINCAK.x-.75,SALINCAK.z]],
   // yemek masası 27–31
   ...YEMEKYER.map(q=>['koltuk',YEMEK.x+q.x,YEMEK.z+q.z,q.y,'yemek',[YEMEK.x+q.on[0],YEMEK.z+q.on[1]]])].map(([tur,x,z,y,yer,on])=>({tur,x,z,y,yer:yer||tur,on}));
 /** Oturmadan önce ve kalkınca durulan yer */

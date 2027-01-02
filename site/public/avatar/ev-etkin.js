@@ -1,13 +1,13 @@
 // Saz evinin etkinlikleri (Burak, 2 Ocak 2027): halay, közde mısır, kahve ve fal, mangal, yemek masası (dürüm, çatal, ayran), kedi, kolonya, hediye, salıncak.
 // Herkesin tek bir "elindeki iş"i vardır: k.is=[tür, veri]; ağda 4+11 bit gider (ev-hal.js). Ortak şeyler W'dedir (ev.js), sayaçlıdır.
 import {t} from './dil.js';
-import {it,YER,EN,BOY,MEYDAN,MANGAL,TEZGAH,SALINCAK,OCAK,SACAYAK,SACY,YEMEK,YEMEKYER} from './ev-oda.js?v=8';
-import {esyaKur,KEBAP,HEDIYE} from './ev-esya.js?v=2';
-import {mangalKur,DOLAP,ODUNLUK,SIS,GRY,MASY} from './ev-mangal.js?v=2';
-import {yemekKur,tabak,tabakYaz,ILKYER} from './ev-yemek.js?v=1';
-import {S16,esle} from './ev-ses.js?v=1';
-import {kediKur} from './ev-kedi.js?v=2';
-import {HALAY,vurus,adim,halka} from './ev-halay.js?v=1';
+import {it,YER,EN,BOY,MEYDAN,MANGAL,TEZGAH,SALINCAK,OCAK,SACAYAK,SACY,YEMEK,YEMEKYER} from './ev-oda.js?v=9';
+import {esyaKur,KEBAP,HEDIYE} from './ev-esya.js?v=3';
+import {mangalKur,DOLAP,ODUNLUK,SIS,GRY,MASY} from './ev-mangal.js?v=3';
+import {yemekKur,tabak,tabakYaz,ILKYER} from './ev-yemek.js?v=2';
+import {S16,esle} from './ev-ses.js?v=2';
+import {kediKur} from './ev-kedi.js?v=3';
+import {HALAY,vurus,adim,halka} from './ev-halay.js?v=2';
 export const IS={HALAY:1,MISIR:2,KAHVE:3,DURUM:4,CATAL:5,BARDAK:6,IKRAM:7,MALZEME:8,KEDI:9,KUTU:10,ODUN:11,SIS:12}; // BARDAK (6) artık kullanılmaz: ayran bardağı masada durur
 // Gizli hareketler: ev.js HAREKET dizisinin sonuna bu sırayla eklenir (ağdaki sayı değişmesin, sona eklenir)
 export const EKHAR=[['isir',1.9],['yudum',2.6],['sapla',10.2],['uzan',1.3],['kolonya',4.2],['it',1.1],['sallan',1.2],['sev',3],['kap',1.3],['doldur',3.4],['yelle',4],['koy',1.2]].map(([a,s])=>[a,s,()=>({})]);
@@ -116,7 +116,7 @@ export function etkinKur({T,O,OL,KISI,W,ben,C}){ // C: ev.js'in işleri
     if(hi==IT){const s=Math.sin(Math.min(1,hu/1.0)*Math.PI);p.el={L:[.5,-1.7,1.0+1.0*s],R:[-.5,-1.7,1.0+1.0*s],guc:yum(0,.2,hu)*(1-yum(.8,1.1,hu)),dis:.9};p.egil+=.25*s;return{agz:1,cigne:0,hu:0}}
     if(hi==YELLE){esya(k,'yelpaze','R.sap');const a=Math.sin(sn*9);p.tut={R:{el:'sap',p:[-.35+.18*a,-2.1,1.55],a:[.35*a,.25,.9],guc:yum(0,.3,hu)*(1-yum(3.5,4,hu)),dis:.9}};p.egil+=.14;return{agz:0,cigne:0,hu:0}}
     // salıncak: ipleri tutar
-    if(y?.yer=='salincak'&&o>.5){const sy=salYer(1.18),ip=z=>{const q=dunya(-.29,z,1.18);q.x+=sy.dx;q.y+=sy.dy;return q};p.el={L:ip(.30),R:ip(-.30),dis:1.2,geri:-.5,guc:yum(.5,1,o)};p.egil+=-.10+.16*sal.a;p.basX+=-.10*sal.a;p.bacak=null;return{agz:Math.abs(sal.v)>.7?1:0,cigne:0,hu:0}}
+    if(y?.yer=='salincak'&&o>.5){const sy=salYer(1.18),ip=z=>{const q=dunya(-.28,z,1.18);q.x+=sy.dx;q.y+=sy.dy;return q};p.el={L:ip(.30),R:ip(-.30),dis:1.2,geri:-.5,guc:yum(.5,1,o)};p.egil+=-.10+.16*sal.a;p.basX+=-.10*sal.a;p.bacak=null;return{agz:Math.abs(sal.v)>.7?1:0,cigne:0,hu:0}}
     return R};
   // kolonya dökülenin avucu: dökene doğru, göğsünün önünde
   const avuc=(e,k)=>{const d=e===k?V(Math.sin(e.y),0,Math.cos(e.y)):V(k.x-e.x,0,k.z-e.z).normalize(),t_=e.yer<0?'':YER[e.yer].tur=='minder'?'minder':/^(koltuk|sedir)$/.test(YER[e.yer].yer)?'koltuk':'masa';return V(e.x,t_=='minder'?.58:t_?.80:.90,e.z).addScaledVector(d,t_=='koltuk'?.17:t_=='masa'?.30:t_?.34:.27)};
@@ -128,7 +128,7 @@ export function etkinKur({T,O,OL,KISI,W,ben,C}){ // C: ev.js'in işleri
   const gizle=k=>{for(const a in k.es)k.es[a].visible=!!k.es[a].userData.gor};
 
   // ── Salıncak: sarkaç; itince ya da sallanınca hız alır ──
-  const sal={a:0,v:0,A:.42};/** Salıncaktakinin h yüksekliğindeki noktası (dururken) ne kadar kaydı */const salYer=(h=.42)=>{const L=O.avlu.SY+.42-h;return{a:sal.a,dx:-Math.sin(sal.a)*L,dy:L-Math.cos(sal.a)*L}};
+  const sal={a:0,v:0,A:.42};/** Salıncaktakinin h yüksekliğindeki noktası (dururken) ne kadar kaydı */const salYer=(h=.42,on=0)=>{/* on: noktanın ipin ne kadar önünde olduğu; hesaba katılmazsa oturan önde tahtaya gömülür, arkada havada kalır */const L=O.avlu.SY+.42-h;return{a:sal.a,dx:-Math.sin(sal.a)*L+on*(1-Math.cos(sal.a)),dy:L-Math.cos(sal.a)*L+on*Math.sin(sal.a)}};
   const hareket=(k,n)=>{ // herkeste çalışan hareketler
     if(n==IT||n==SALLAN){const b=[...KISI.values()].some(q=>q.yer>=0&&YER[q.yer].yer=='salincak');if(b)setTimeout(()=>{const y=sal.v>=0?1:-1;sal.v+=y*(n==IT?.9:.6);sal.v=Math.max(-1.5,Math.min(1.5,sal.v));sal.A=Math.min(.68,sal.A+.12)},n==IT?450:150)}
     if(n==AYIC)k.hr.ay0=k.ay||1;
