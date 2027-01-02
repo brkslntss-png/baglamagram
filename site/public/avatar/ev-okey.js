@@ -1,9 +1,9 @@
 // Saz evinde okey: 4 tabure, boş yerlere Dayı, Kalfa, Usta oturur. Kurallar ev-okey-kural.js'te; her telefon aynı eli kendi yürütür.
 // Ağda yalnız dağıtım (sayaç, tohum, oturan insanlar) ve kişinin son hamlesi gider (ev.js: okey taburesinde x ve z'nin artan basamakları).
 import {t} from './dil.js';
-import {OKEY} from './ev-oda.js?v=9';
-import {paket,coz,yerYaz,yeniMi,artir} from './ev-hal.js?v=2';
-import {dagit,renk,sayi,deger,akil,cek,at,biter,istaka} from './ev-okey-kural.js?v=2';
+import {OKEY} from './ev-oda.js?v=10';
+import {paket,coz,yerYaz,yeniMi,artir} from './ev-hal.js?v=3';
+import {dagit,renk,sayi,deger,akil,cek,at,biter,istaka} from './ev-okey-kural.js?v=3';
 const RENK=['#1f4fa8','#c22a22','#1d1d1f','#c98a12'],ILK=17,BX=[4,8,16,4,4],BZ=[8,1,1,7,4,15],IMZA=11,MY=.62;
 const BOT=[['Dayı',{c:'e',ten:'#a86b43',sac:'kisa',sacrenk:'#8e8a86',sakal:'gur',biyik:'pala',sakalrenk:'#e6e3de',kas:'kalin',bas:'kasketduz',basrenk:'#5a5f6b',ust:'yelek',k1:'#3a2c24',altg:'pantolon',yuztip:'uzun',buruntip:'kemerli',goz:'dusuk',gozrenk:'#2e1c10',kilo:.6,agiz:'tebessum',ayak:'cizme'}],['Kalfa',{c:'e',sac:'kisa',bas:'kasket',ust:'gomlek',k1:'#3f6b48',biyik:'dolgun',altg:'pantolon'}],['Usta',{c:'e',sac:'kisa',bas:'fes',ust:'cepken',k1:'#2d3b6f',altg:'potur',biyik:'dolgun',sakal:'kisa'}]];
 export function okeyKur({T,O,KISI,ben,C,kok}){

@@ -4,19 +4,19 @@
 //   uygulamadan: {n, v} ya da {n, hata:{code, message}}
 // Uygulamasız ya da Gold'suz: ev tek başına gezilir, kimse çağrılamaz.
 import {beden} from './poz-beden.js?v=5';
-import {oda,it,yol,yolBoyu,YER,KAPI,SEMAVER,MUSLUK,SAZLIK,DUZEN,SOFRA,MASALAR,onu,EN,BOY,KAPIX,OKEY} from './ev-oda.js?v=9';
-import {ADET,SURE,ETSN} from './ev-sofra.js?v=5';
-import {bagla,kucak,sazda,SAP_YON} from './ev-saz.js?v=2';
-import {oyunMasasi,zemin as tahtaZemin,basla} from './ev-oyun.js?v=2';
-import {tahta,TAHTA_Y} from './ev-tahta.js?v=2';
-import {televizyon,KANAL} from './ev-tv.js?v=2';
+import {oda,it,yol,yolBoyu,YER,KAPI,SEMAVER,MUSLUK,SAZLIK,DUZEN,SOFRA,MASALAR,onu,EN,BOY,KAPIX,OKEY} from './ev-oda.js?v=10';
+import {ADET,SURE,ETSN} from './ev-sofra.js?v=6';
+import {bagla,kucak,sazda,SAP_YON} from './ev-saz.js?v=3';
+import {oyunMasasi,zemin as tahtaZemin,basla} from './ev-oyun.js?v=3';
+import {tahta,TAHTA_Y} from './ev-tahta.js?v=3';
+import {televizyon,KANAL} from './ev-tv.js?v=3';
 import {t} from './dil.js';
-import {paket,coz,yerYaz,yerOku,yonYaz,yonOku,yeniMi,artir} from './ev-hal.js?v=2';
-import {sansur} from './ev-sansur.js?v=2';
-import {S16,esle,sahip} from './ev-ses.js?v=2';
-import {etkinKur,EKHAR,EKHAR2,IS} from './ev-etkin.js?v=3';
-import {yuzukKur} from './ev-yuzuk.js?v=2';
-import {okeyKur} from './ev-okey.js?v=3';
+import {paket,coz,yerYaz,yerOku,yonYaz,yonOku,yeniMi,artir} from './ev-hal.js?v=3';
+import {sansur} from './ev-sansur.js?v=3';
+import {S16,esle,sahip} from './ev-ses.js?v=3';
+import {etkinKur,EKHAR,EKHAR2,IS} from './ev-etkin.js?v=4';
+import {yuzukKur} from './ev-yuzuk.js?v=3';
+import {okeyKur} from './ev-okey.js?v=4';
 const OL=1/5.1, HIZ=1.75, DON=9, kis=(v,a,b)=>Math.min(b,Math.max(a,v)), aci=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const ESER=[['Huma Kuşu','huma-kusu'],['Urfa Divan Ayağı','divan-ayagi'],['Hüzzam taksimi','huzzam-taksim'],['Sessiz çal',null]]; // sonuncusu: ses yok, yalnız eller oynar
 // Numaralar sunucudan geçmez ama iki telefonda aynı olmalı: listelerin sırasını değiştirme, sona ekle. Söz 0+, emoji 30+, hareket 60+

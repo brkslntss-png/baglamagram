@@ -1,13 +1,13 @@
 // Saz evinin etkinlikleri (Burak, 2 Ocak 2027): halay, közde mısır, kahve ve fal, mangal, yemek masası (dürüm, çatal, ayran), kedi, kolonya, hediye, salıncak.
 // Herkesin tek bir "elindeki iş"i vardır: k.is=[tür, veri]; ağda 4+11 bit gider (ev-hal.js). Ortak şeyler W'dedir (ev.js), sayaçlıdır.
 import {t} from './dil.js';
-import {it,YER,EN,BOY,MEYDAN,MANGAL,TEZGAH,SALINCAK,OCAK,SACAYAK,SACY,YEMEK,YEMEKYER} from './ev-oda.js?v=9';
-import {esyaKur,KEBAP,HEDIYE} from './ev-esya.js?v=3';
-import {mangalKur,DOLAP,ODUNLUK,SIS,GRY,MASY} from './ev-mangal.js?v=3';
-import {yemekKur,tabak,tabakYaz,ILKYER} from './ev-yemek.js?v=2';
-import {S16,esle} from './ev-ses.js?v=2';
-import {kediKur} from './ev-kedi.js?v=3';
-import {HALAY,vurus,adim,halka} from './ev-halay.js?v=2';
+import {it,YER,EN,BOY,MEYDAN,MANGAL,TEZGAH,SALINCAK,OCAK,SACAYAK,SACY,YEMEK,YEMEKYER} from './ev-oda.js?v=10';
+import {esyaKur,KEBAP,HEDIYE} from './ev-esya.js?v=4';
+import {mangalKur,DOLAP,ODUNLUK,SIS,GRY,MASY} from './ev-mangal.js?v=4';
+import {yemekKur,tabak,tabakYaz,ILKYER} from './ev-yemek.js?v=3';
+import {S16,esle} from './ev-ses.js?v=3';
+import {kediKur} from './ev-kedi.js?v=4';
+import {HALAY,vurus,adim,halka} from './ev-halay.js?v=3';
 export const IS={HALAY:1,MISIR:2,KAHVE:3,DURUM:4,CATAL:5,BARDAK:6,IKRAM:7,MALZEME:8,KEDI:9,KUTU:10,ODUN:11,SIS:12}; // BARDAK (6) artık kullanılmaz: ayran bardağı masada durur
 // Gizli hareketler: ev.js HAREKET dizisinin sonuna bu sırayla eklenir (ağdaki sayı değişmesin, sona eklenir)
 export const EKHAR=[['isir',1.9],['yudum',2.6],['sapla',10.2],['uzan',1.3],['kolonya',4.2],['it',1.1],['sallan',1.2],['sev',3],['kap',1.3],['doldur',3.4],['yelle',4],['koy',1.2]].map(([a,s])=>[a,s,()=>({})]);
@@ -83,10 +83,10 @@ export function etkinKur({T,O,OL,KISI,W,ben,C}){ // C: ev.js'in işleri
       if(!tu)return don_||{agz:0,cigne:0,hu:0}}else k.dok2=null;
     if((tu==IS.DURUM||tu==IS.IKRAM)&&hi!=AYDOK){const T_=tu==IS.DURUM?v>>3:v&7,n=tu==IS.DURUM?v&7:7,d=esya(k,'durum','R.sap');d.userData.kur(T_,n);const q=isir(),ver=tu==IS.IKRAM?1:0,a2=f_.clone().multiplyScalar(-.80).add(V(0,.58,0)).addScaledVector(l_,.12).normalize(),m=agiz(k).addScaledVector(a2,-d.userData.uc+.012);p.tut={...p.tut,R:{el:'sap',p:ver?[-.15,-1.9,1.75]:DUR,a:ver?[.5,.6,.4]:DURA,p2:m,a2,u:q.ag,dis:.75}};tamla(d,a2,q.ag);if(ver)p.egil+=.10;if(q.on)p.basX+=.05*q.ag;return don_&&!q.on?don_:{...q,bardak:don_?.bardak}}
     if(tu==IS.CATAL&&masada_>=0&&hi!=AYDOK){const c=esya(k,'catal','R.sap'),q=isir(),P=sofra.yer(masada_),dal=q.on?yum(.02,.32,hu)*(1-yum(.42,.62,hu)):0,ag=q.on?yum(.48,.95,hu)*(1-yum(1.25,1.75,hu)):0,a=f_.clone().multiplyScalar(.45).add(V(0,-.85,0)).addScaledVector(l_,.35).normalize(),a2=f_.clone().multiplyScalar(-.93).add(V(0,.30,0)).addScaledVector(l_,.22).normalize(),h=P.clone().addScaledVector(a,-.115).add(V(0,.115-.095*dal,0)).addScaledVector(l_,-.03);k.cE=true;
-      const L=plakaL(masada_),s=L[Math.max(0,(v&15)-(hu>.40&&q.on?1:0))];c.userData.lokma.visible=q.on&&hu>.40&&hu<1.06;if(s)c.userData.lokma.material=s[0]==4?Y.bibM:s[0]==5?Y.domM:Y.etM;tamla(c,a.clone().lerp(a2,ag).normalize(),1);p.tut={...p.tut,R:{el:'sap',p:h,a,p2:agiz(k).addScaledVector(a2,-.118),a2,u:ag,dis:.9}};p.egil+=.06*dal;return don_&&!q.on?don_:{on:q.on,agz:q.on&&hu>.75&&hu<1.1?2:0,cigne:q.on&&hu>1.15?1:0,hu,bardak:don_?.bardak}}
+      const L=plakaL(masada_),s=L[Math.max(0,(v&15)-(hu>.40&&q.on?1:0))];c.userData.lokma.visible=q.on&&hu>.40&&hu<1.06;if(s)c.userData.lokma.material=s[0]==4?Y.bibM:s[0]==5?Y.domM:s[0]==6?Y.kusM:s[0]==1&&s[1]%2==0?Y.patM:Y.etM;tamla(c,a.clone().lerp(a2,ag).normalize(),1);p.tut={...p.tut,R:{el:'sap',p:h,a,p2:agiz(k).addScaledVector(a2,-.118),a2,u:ag,dis:.9}};p.egil+=.06*dal;return don_&&!q.on?don_:{on:q.on,agz:q.on&&hu>.75&&hu<1.1?2:0,cigne:q.on&&hu>1.15?1:0,hu,bardak:don_?.bardak}}
     if(tu==IS.SIS){const T_=v>>4,pi=v>>3&1,n=v&7,mr=Math.ceil(n/2),ml=n-mr;if(hi==CEK){ // bir şiş: ucu tabakta, sol eldeki lavaşla et tutulur, şiş geri çekilir
         const i=servisTabak(k),P=sofra.yer(i).add(V(0,.045,0)),ge=V(k.x,0,k.z).sub(V(P.x,0,P.z));ge.normalize();const ce=yum(1.05,2.0,hu),w=yum(0,.45,hu)*(1-yum(2.6,3,hu)),a=ge.clone().multiplyScalar(-.90).add(V(0,-.43,0)).normalize(),H=P.clone().addScaledVector(a,-.28-.30*ce),s=esya(k,'sisT','R.sap',()=>new T.Group()),key=T_+'/1';if(s.userData.a!=key){s.userData.a=key;s.clear();const q=Y.elSis(T_,1);s.add(q);s.userData.et=q.userData.et;s.userData.z=q.userData.et.position.z}
-        s.userData.et.visible=hu<2.12;tamla(s,(h)=>{const d=P.clone().sub(h),D=d.length();s.userData.et.position.z=s.userData.z-Math.min(.30,Math.max(0,D-.28))*yum(.5,1,hu);return d.normalize()},w);esya(k,'lavas','L.sap');p.tut={R:{el:'sap',p:H,a,guc:w,dis:1.1,geri:-.5},L:{el:'sap',p:P.clone().addScaledVector(a,-.05).add(V(0,.03,0)),a:a.clone().negate(),guc:w*yum(.35,.8,hu)*(1-yum(2.1,2.5,hu)),dis:.9}};p.egil+=.42*w*(1-.35*ce);p.basX+=.16*w;return{agz:0,cigne:0,hu:0}}
+        s.userData.et.visible=hu<2.12;tamla(s,(h)=>{const d=P.clone().sub(h),D=d.length();s.userData.et.position.z=s.userData.z-Math.min(.30,Math.max(0,D-.28))*yum(.5,1,hu);return d.normalize()},w);Y.diz(s.userData.et,T_,yum(1.55,2.05,hu));esya(k,'lavas','L.sap');p.tut={R:{el:'sap',p:H,a,guc:w,dis:1.1,geri:-.5},L:{el:'sap',p:P.clone().addScaledVector(a,-.05).add(V(0,.03,0)),a:a.clone().negate(),guc:w*yum(.35,.8,hu)*(1-yum(2.1,2.5,hu)),dis:.9}};p.egil+=.42*w*(1-.35*ce);p.basX+=.16*w;return{agz:0,cigne:0,hu:0}}
       const ikinci=hi!=SISAL||hu>1.35;sisEl(k,'sisR',T_,pi,mr,'R.sap');if(ml&&ikinci)sisEl(k,'sisL',T_,pi,ml,'L.sap');
       const ko=hi==SISKOY?yum(.1,.7,hu)*(1-yum(1.9,2.2,hu)):0,al=hi==SISAL?1-yum(.85,1.25,hu):0,al2=hi==SISAL?1-yum(1.45,1.9,hu):0,hed=(e,y)=>V(MANGAL.x+e*.20,y,MANGAL.z+.27);p.tut={R:{el:'sap',p:[-.52,-2.30,1.05],a:[.10,.34,.93],p2:hed(1,GRY+.03),a2:V(0,.02,-1),u:Math.max(ko,al*(k.z>MANGAL.z&&Math.abs(k.x-MANGAL.x)<.6?1:0)),dis:.8},L:{el:'sap',p:[.52,-2.30,1.05],a:[-.10,.34,.93],p2:hed(-1,GRY+.03),a2:V(0,.02,-1),u:Math.max(ko,al2*(Math.abs(k.x-MANGAL.x)<.6?1:0)),guc:ml?1:0,dis:.8}};{const a2=V(0,.02,-1).normalize();tamla(k.es.sisR,a2,ko);if(k.es.sisL)tamla(k.es.sisL,a2,ko)}p.egil+=.30*Math.max(ko,al);return{agz:0,cigne:0,hu:0}}
     if(tu==IS.MISIR){const pis=v>>3,n=v&7,s=yanOf(k),K=MISK[s].position.clone().add(V(0,.02,.05));if(!pis){ // ateşin içine atılır, közde döner

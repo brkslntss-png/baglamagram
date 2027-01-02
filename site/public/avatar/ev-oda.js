@@ -1,13 +1,13 @@
 // Saz evinin odası (Burak, 30 Aralık 2026: "gerçek 3D olsun, yalnız x ekseninde gidip gelinmesin"). Ölçüler metre; y yukarı.
 // Duvarlar tek yüzlüdür: kamera duvarın dışına çıkınca duvar ve üstündekiler görünmez, oda hep açık kalır.
 // Gölgeler bir kez hesaplanır (ışık ve eşya kımıldamaz); avatarların altında yumuşak leke vardır.
-import {sofraKur} from './ev-sofra.js?v=5';
-import {avluKur} from './ev-avlu.js?v=3';
+import {sofraKur} from './ev-sofra.js?v=6';
+import {avluKur} from './ev-avlu.js?v=4';
 export const EN=7, BOY=5.8, TAV=3.6; // yarı genişlik, yarı derinlik, tavan (162 m²; kilimin çevresinde halaya yer kalsın)
 // Avlu: ön duvarın arkası, kapıdan çıkılır. Sınırlar [x0,z0,x1,z1]
 export const KAPIX=1.5, AVLU=[-EN,BOY,EN,BOY+11.2], MEYDAN={x:0,z:BOY+6}, MANGAL={x:-4.7,z:BOY+2.5}, TEZGAH={x:-3.45,z:BOY+2.45}, KUYU={x:4.8,z:BOY+2.7}, SALINCAK={x:3.9,z:BOY+7.3}, AGAC={x:3.9,z:BOY+9.4};
-// Avludaki yemek masası: 5 kişilik (iki uzun kenarda ikişer, bir başta bir). en/boy yarı ölçü; YEMEKYER: [x,z,yön] kişinin yeri, tabak ve servis yapanın durduğu yer masaya göre
-export const YEMEK={x:-.75,z:BOY+1.85,en:.95,boy:.38,y:.622}, YEMEKYER=[[-.45,-1],[.45,-1],[-.45,1],[.45,1]].map(([x,e])=>({x,z:e*.37,y:e<0?0:Math.PI,tab:[x,e*.205],dur:[0,e*.70],on:[Math.sign(x)*1.02,e*.78],tbr:[x,e*.66]})).concat({x:.94,z:0,y:-Math.PI/2,tab:[.76,0],dur:[1.24,.47],on:[1.32,.5],tbr:[1.23,0]});
+// Çardak (x: öndeki direkler, boy: yarı derinlik) avlu sedirini ve yemek masasını gölgeler (Burak, 2 Ocak 2027). Yemek masası: 5 kişilik (iki uzun kenarda ikişer, bir başta bir). en/boy yarı ölçü; YEMEKYER: [x,z,yön] kişinin yeri, tabak ve servis yapanın durduğu yer masaya göre
+export const CARDAK={x:-2.85,z:BOY+7.25,boy:1.75}, YEMEK={x:-4.35,z:BOY+7.25,en:.95,boy:.38,y:.622}, YEMEKYER=[[-.45,-1],[.45,-1],[-.45,1],[.45,1]].map(([x,e])=>({x,z:e*.37,y:e<0?0:Math.PI,tab:[x,e*.205],dur:[0,e*.70],on:[Math.sign(x)*1.02,e*.78],tbr:[x,e*.66]})).concat({x:.94,z:0,y:-Math.PI/2,tab:[.76,0],dur:[1.24,.47],on:[1.32,.5],tbr:[1.23,0]});
 export const DUZEN={
   duvar:[['Kireç','#ece0c8'],['Toprak','#c98f62'],['Çini mavisi','#4f86a3'],['Zeytin','#8b9868'],['Gül kurusu','#c0807d'],['Lacivert','#36476e']],
   hali:[['Al','#861c26','#1c2f55','#f0c65a','#f3e6cf'],['Lacivert','#1d3058','#861c26','#f0c65a','#e9dcc2'],['Yeşil','#2f6448','#8f2f2a','#f0c65a','#f1e7d0'],['Kahve','#7a4526','#2d3b4f','#e9b75c','#f3e6cf'],['Mor','#5b2f66','#c0572c','#f0c65a','#f1e3d6'],['Siyah','#2a2527','#a3242f','#e6c169','#efe5d3']],
@@ -40,7 +40,7 @@ export const onu=(y,u=.3)=>y.on||[y.x+Math.sin(y.y)*u,y.z+Math.cos(y.y)*u];
 export const KAPI={x:KAPIX,z:BOY-.55,y:Math.PI};
 export const SEMAVER={x:EN-.8,z:-BOY+1}, MUSLUK={x:EN-.65,y:.93,z:-BOY+.98}, SAZLIK={x:-1.9,z:-BOY+.55};
 // Çarpışma: [x0, z0, x1, z1] dikdörtgenler ve [x, z, r] daireler
-const DOLU=[[-EN,-1.95,-EN+.88,1.95],[EN-.88,-1.75,EN,.95],[EN-.5,1.92,EN,3.78],...Object.values(MASALAR).map(M=>[M.x-.33,M.z-.33,M.x+.33,M.z+.33]),[-.85,-BOY,.85,-BOY+.72],[.8,-BOY,2.6,-BOY+.42],[EN-1.25,-BOY,EN,-BOY+1.2],[YEMEK.x-YEMEK.en,YEMEK.z-YEMEK.boy,YEMEK.x+YEMEK.en,YEMEK.z+YEMEK.boy],[OKEY.x-.45,OKEY.z-.45,OKEY.x+.45,OKEY.z+.45],[MANGAL.x-.55,MANGAL.z-.3,MANGAL.x+.55,MANGAL.z+.3],[TEZGAH.x-.5,TEZGAH.z-.35,TEZGAH.x+.5,TEZGAH.z+.35],[-EN,BOY+5.75,-EN+.88,BOY+8.8],[-6.15,BOY,-5.35,BOY+.85],[-EN,BOY+3.9,-5.8,BOY+5.1]], YUV=[...Object.values(MASALAR).flatMap(M=>[1,-1].map(e=>[M.x+e*TABURE,M.z,.17])),[0,-.35,.62],[SOFRA.x,SOFRA.z,.45],[-EN+.42,BOY-.42,.2],...[[1,0],[0,1],[-1,0],[0,-1]].map(([a,b])=>[OKEY.x+a*.84,OKEY.z+b*.84,.17]),...YEMEKYER.map(q=>[YEMEK.x+q.tbr[0],YEMEK.z+q.tbr[1],.17]),[KUYU.x,KUYU.z,.62],[AGAC.x,AGAC.z,.3],[SALINCAK.x,SALINCAK.z,.35],[-5.6,BOY+10.5,.3],[0,BOY+10.6,.3],[5.7,BOY+.6,.25]];
+const DOLU=[[-EN,-1.95,-EN+.88,1.95],[EN-.88,-1.75,EN,.95],[EN-.5,1.92,EN,3.78],...Object.values(MASALAR).map(M=>[M.x-.33,M.z-.33,M.x+.33,M.z+.33]),[-.85,-BOY,.85,-BOY+.72],[.8,-BOY,2.6,-BOY+.42],[EN-1.25,-BOY,EN,-BOY+1.2],[YEMEK.x-YEMEK.en,YEMEK.z-YEMEK.boy,YEMEK.x+YEMEK.en,YEMEK.z+YEMEK.boy],[OKEY.x-.45,OKEY.z-.45,OKEY.x+.45,OKEY.z+.45],[MANGAL.x-.55,MANGAL.z-.3,MANGAL.x+.55,MANGAL.z+.3],[TEZGAH.x-.5,TEZGAH.z-.35,TEZGAH.x+.5,TEZGAH.z+.35],[-EN,BOY+5.75,-EN+.88,BOY+8.8],[-6.15,BOY,-5.35,BOY+.85],[-EN,BOY+3.9,-5.8,BOY+5.1]], YUV=[...Object.values(MASALAR).flatMap(M=>[1,-1].map(e=>[M.x+e*TABURE,M.z,.17])),[0,-.35,.62],[SOFRA.x,SOFRA.z,.45],[-EN+.42,BOY-.42,.2],...[[1,0],[0,1],[-1,0],[0,-1]].map(([a,b])=>[OKEY.x+a*.84,OKEY.z+b*.84,.17]),...YEMEKYER.map(q=>[YEMEK.x+q.tbr[0],YEMEK.z+q.tbr[1],.17]),[KUYU.x,KUYU.z,.62],[AGAC.x,AGAC.z,.3],[SALINCAK.x,SALINCAK.z,.35],[-5.6,BOY+10.5,.3],[0,BOY+10.6,.3],[5.7,BOY+.6,.25],...[1,-1].map(e=>[CARDAK.x,CARDAK.z+e*CARDAK.boy,.07])];
 let ek=0; // ek: yol ararken eşyadan biraz daha uzak durulur
 const sinir=(x,z,P)=>{if(Math.abs(x-KAPIX)<=.5-P+.01&&z>BOY-P-.1&&z<BOY+P+.1)return[x,z];const[a,b,c,d]=z>BOY?AVLU:[-EN,-BOY,EN,BOY];return[Math.min(c-P,Math.max(a+P,x)),Math.min(d-P,Math.max(b+P,z))]};
 /** Yürünecek noktayı duvar ve eşyadan dışarı iter */
