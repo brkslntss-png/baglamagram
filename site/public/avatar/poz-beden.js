@@ -51,7 +51,7 @@ export async function beden({T,kur,S,OL,agizlar=[],tut=false,eller=false}){
   // alkış: [eller açık, eller birleşik]
   const CIRP={};for(const e of[1,-1])CIRP[e>0?'L':'R']=[uzuv(...kolRest(e),yon(e*.24,-.86,.42),yon(-e*.42,.52,.84)),uzuv(...kolRest(e),yon(e*.20,-.86,.42),yon(-e*.80,.50,.72))];
   const YAP=1.12; // bir tam adım döngüsünde alınan yol (m)
-  const poz={koltuk:0,otur:0,kalp:0,uzan:0,dusun:0,kol:null,el:null,tut:null,basZ:0,alkis:0,vur:0,adim:0,siddet:0,egil:0,basY:0,basX:0};
+  const poz={koltuk:0,otur:0,kalp:0,uzan:0,dusun:0,kol:null,el:null,tut:null,basZ:0,alkis:0,vur:0,bacak:null,adim:0,siddet:0,egil:0,basY:0,basX:0};
   const tmp=Q(),tv=V(),TOPUK=[V(0,-.42,-.28),V(0,-.42,.62)];
   // Koltuk: kalça yüksekliği ve gerisi (avatar birimi), kolların oturuştaki yeri (eller dizin üstünde)
   const KALCA=2.62, GERI=1.50, B1=1.60, B2=1.60;
@@ -81,6 +81,8 @@ export async function beden({T,kur,S,OL,agizlar=[],tut=false,eller=false}){
       K['bil'+n].quaternion.slerpQuaternions(Q().setFromAxisAngle(X,(h-d)*.8+.25*Math.max(0,-sa)*Math.max(0,ca)*g),BAG['a'+n],o);
       const kol=Q().setFromAxisAngle(X,.36*sa*g+.02),dir=Q().setFromAxisAngle(X,-(.16+.20*Math.max(0,-sa))*g-.08);kol.premultiply(Q().setFromAxisAngle(V(0,0,1),e*-.03));
       let A=K['omz'+n].quaternion.slerpQuaternions(kol,BAG['k'+n][0],o),B=K['dir'+n].quaternion.slerpQuaternions(dir,BAG['k'+n][1],o);if(e<0&&poz.kalp){A.slerp(KALP.R[0],poz.kalp);B.slerp(KALP.R[1],poz.kalp)}if(e<0)for(const[g2,P]of[[poz.uzan,UZAN.R],[poz.dusun,DUSUN.R]])if(g2){A.slerp(P[0],g2);B.slerp(P[1],g2)}}
+    // bacak: dans adımı (ev-halay.js). [öne, yana, diz]
+    if(poz.bacak)for(const e of[1,-1]){const n=e>0?'L':'R',[h,yn,d]=poz.bacak[n];K['kal'+n].quaternion.setFromAxisAngle(V(0,0,1),e*yn).multiply(Q().setFromAxisAngle(X,-h));K['diz'+n].quaternion.setFromAxisAngle(X,d);K['bil'+n].quaternion.setFromAxisAngle(X,(h-d)*.85)}
     kok.quaternion.setFromEuler(new T.Euler(.02*g,.07*Math.sin(f)*g,.025*Math.cos(f)*g));gog.quaternion.setFromEuler(new T.Euler(poz.egil+.03*g-.02*o,-.13*Math.sin(f)*g,-.03*Math.cos(f)*g));
     // yere basma: en alçaktaki ayak zeminde; otururken kalça postun üstünde
     kok.position.copy(kok.userData.y);kok.updateMatrixWorld(true);let alt=9;const ters=new T.Matrix4().copy(bd.matrixWorld).invert();for(const n of['L','R'])for(const t of TOPUK){tv.copy(t).applyMatrix4(K['bil'+n].matrixWorld).applyMatrix4(ters);alt=Math.min(alt,tv.y)}

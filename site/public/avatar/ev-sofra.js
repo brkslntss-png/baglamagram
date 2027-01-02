@@ -62,7 +62,8 @@ export function sofraKur({T,kok,doku,mat,ekle,torna,SOFRA,porse}){
   const aySut=mat('#fbfaf3',{roughness:.35}),akis=koy(new T.CylinderGeometry(.0055,.004,1,8),aySut,0,0,0,S);akis.visible=false;
   const EV=new T.Vector3(-.40,.016,.38);testi.position.copy(EV);
   const camM=new T.MeshStandardMaterial({color:'#fff',transparent:true,opacity:.28,roughness:.05,envMapIntensity:1.3,depthWrite:false});
-  const ayran=()=>{const g=new T.Group(),ic=torna([[0,0],[.024,0],[.031,1],[0,1]],aySut,0,.006,0,g,20),kop=torna([[0,0],[.030,0],[.027,.006],[0,.009]],mat('#fff'),0,0,0,g,20),d=torna([[0,0],[.027,0],[.035,.105],[.033,.105],[.025,.005]],camM,0,0,0,g,22);for(const q of[ic,kop,d])q.castShadow=false;d.renderOrder=2;g.userData.dolu=f=>{ic.visible=kop.visible=f>.03;ic.scale.set(.86+.14*f,.088*f,.86+.14*f);kop.position.y=.006+.088*f};g.userData.dolu(0);return g};
+  const agM=mat('#eef6f8',{roughness:.1,transparent:true,opacity:.75});
+  const ayran=()=>{const g=new T.Group(),ic=torna([[0,0],[.024,0],[.031,1],[0,1]],aySut,0,.006,0,g,20),kop=torna([[0,0],[.030,0],[.027,.006],[0,.009]],mat('#fff'),0,0,0,g,20),d=torna([[0,0],[.027,0],[.035,.105],[.033,.105],[.025,.005]],camM,0,0,0,g,22);const ag=ekle(new T.TorusGeometry(.034,.0012,6,26),agM,0,.105,0,g,0,Math.PI/2),tb=ekle(new T.CylinderGeometry(.0265,.0265,.005,20),agM,0,.003,0,g);for(const q of[ic,kop,d,ag,tb])q.castShadow=false;d.renderOrder=2;g.userData.dolu=f=>{ic.visible=kop.visible=f>.03;ic.scale.set(.86+.14*f,.088*f,.86+.14*f);kop.position.y=.006+.088*f};g.userData.dolu(0);return g};
   for(const[x,z]of[[-.24,.53],[-.55,.22]]){const b=ayran();b.position.set(x,.016,z);b.userData.dolu(.85);S.add(b)}
   // elde tutulan lokma: marula sarılı sıkım
   const lokma=()=>{const g=new T.Group();marul(g,0,0,.02,0,.62,0);sikim(g,0,.016,0,0);return g};
