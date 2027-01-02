@@ -1,6 +1,6 @@
 // Saz evinin elde tutulan ve sofraya konan eşyaları: kebap şişleri, dürüm, çatal tabağı, odun, mısır, cezve, fincan, kolonya, hediye kutusu, mendil.
 // Elde tutulanların uzun ekseni yerel z'dir (avucun kavradığı eksen; yukarısı başparmak tarafı).
-import {birlestir} from './ev-avlu.js?v=2';
+import {birlestir} from './ev-avlu.js?v=3';
 // Kimlikler sıralıdır, sona eklenir (ağda 3 bit: 1–6)
 export const KEBAP=['','Patlıcan kebabı','Haşhaş kebabı','Sade kıyma','Biber şiş','Domates şiş','Küşleme'];
 export const HEDIYE=['Nazar boncuğu','Menekşe','Çaydanlık','Gaz lambası','Kelaynak biblosu','Def'];

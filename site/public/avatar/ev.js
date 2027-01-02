@@ -4,19 +4,19 @@
 //   uygulamadan: {n, v} ya da {n, hata:{code, message}}
 // Uygulamasız ya da Gold'suz: ev tek başına gezilir, kimse çağrılamaz.
 import {beden} from './poz-beden.js?v=5';
-import {oda,it,yol,yolBoyu,YER,KAPI,SEMAVER,MUSLUK,SAZLIK,DUZEN,SOFRA,MASALAR,onu,EN,BOY,KAPIX,OKEY} from './ev-oda.js?v=8';
-import {ADET,SURE,ETSN} from './ev-sofra.js?v=4';
-import {bagla,kucak,sazda,SAP_YON} from './ev-saz.js?v=1';
-import {oyunMasasi,zemin as tahtaZemin,basla} from './ev-oyun.js?v=1';
-import {tahta,TAHTA_Y} from './ev-tahta.js?v=1';
-import {televizyon,KANAL} from './ev-tv.js?v=1';
+import {oda,it,yol,yolBoyu,YER,KAPI,SEMAVER,MUSLUK,SAZLIK,DUZEN,SOFRA,MASALAR,onu,EN,BOY,KAPIX,OKEY} from './ev-oda.js?v=9';
+import {ADET,SURE,ETSN} from './ev-sofra.js?v=5';
+import {bagla,kucak,sazda,SAP_YON} from './ev-saz.js?v=2';
+import {oyunMasasi,zemin as tahtaZemin,basla} from './ev-oyun.js?v=2';
+import {tahta,TAHTA_Y} from './ev-tahta.js?v=2';
+import {televizyon,KANAL} from './ev-tv.js?v=2';
 import {t} from './dil.js';
-import {paket,coz,yerYaz,yerOku,yonYaz,yonOku,yeniMi,artir} from './ev-hal.js?v=1';
-import {sansur} from './ev-sansur.js?v=1';
-import {S16,esle,sahip} from './ev-ses.js?v=1';
-import {etkinKur,EKHAR,EKHAR2,IS} from './ev-etkin.js?v=2';
-import {yuzukKur} from './ev-yuzuk.js?v=1';
-import {okeyKur} from './ev-okey.js?v=2';
+import {paket,coz,yerYaz,yerOku,yonYaz,yonOku,yeniMi,artir} from './ev-hal.js?v=2';
+import {sansur} from './ev-sansur.js?v=2';
+import {S16,esle,sahip} from './ev-ses.js?v=2';
+import {etkinKur,EKHAR,EKHAR2,IS} from './ev-etkin.js?v=3';
+import {yuzukKur} from './ev-yuzuk.js?v=2';
+import {okeyKur} from './ev-okey.js?v=3';
 const OL=1/5.1, HIZ=1.75, DON=9, kis=(v,a,b)=>Math.min(b,Math.max(a,v)), aci=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const ESER=[['Huma Kuşu','huma-kusu'],['Urfa Divan Ayağı','divan-ayagi'],['Hüzzam taksimi','huzzam-taksim'],['Sessiz çal',null]]; // sonuncusu: ses yok, yalnız eller oynar
 // Numaralar sunucudan geçmez ama iki telefonda aynı olmalı: listelerin sırasını değiştirme, sona ekle. Söz 0+, emoji 30+, hareket 60+
@@ -32,6 +32,7 @@ const HAREKET=[ // [ad, süre, poz(sn, ilerleme) → iskelete eklenen]
   ['Düşün',3,()=>({dusun:1,basZ:.10,basY:-.12})],
   // çiğköfte sofrasında, düğmeleri ayrı (menüde görünmez); pozları pozla() içinde
   ['ye',5.6,()=>({})],['ayran',8.4,()=>({})],['al',1.2,(s,u)=>({egil:.3*Math.sin(u*Math.PI)})],...EKHAR,['taze',5.2,()=>({})],...EKHAR2];
+const SALH=.035; // salıncakta oturan bu kadar yukarı alınır: ayaklar yerden kesilir, kalça minderin üstüne gelir
 const YE=6, AYRAN=7, AL=8, TAZE=21;
 const EMO0=30, HAR0=60;
 const HAZIR=k=>k<EMO0?t(SOZ[k]):k<HAR0?EMOJI[k-EMO0]:'';
@@ -207,7 +208,7 @@ export async function ev({T,kur,R,sc,UY,gonder,golgeDoku,ILK,cevir}){
     // Oyun masasında: eller masanın kenarında durur, oynayanın sağ eli taşı götürür
     if(k.yer>=0&&masada(k.yer)&&o==1&&!p.kol&&!p.el&&!p.tut&&k.el!=1){const y=YER[k.yer],M=MASALAR[y.yer],X=Math.cos(y.y),Z=-Math.sin(y.y),el=e=>new T.Vector3(M.x-Math.sin(y.y)*.315+X*e*.17,TAHTA_Y+.02,M.z+Z*e*.17),h=tasEli(k);p.el={L:el(1),R:el(-1),dis:.8};p.egil+=.10;p.basX+=.16;
       if(h){const u=Math.hypot(h.p.x-M.x+Math.sin(y.y)*.25,h.p.z-M.z);p.egil+=h.guc*(.26+.75*Math.min(.5,u))*(k===ben&&gorus=='kus'?.45:1);p.tut={R:{el:'sap',p:h.p,a:[0,.5,.85],guc:h.guc,dis:.9}}}}
-    const sl=y?.yer=='salincak'&&k.yer>=0?ET.salYer(0):null;{const il=.18*gec(0,1,k.diz||0);k.g.position.set(k.x+(sl?sl.dx*o:0)+Math.sin(k.y)*il,zip+(k.zipH||0)+(sl?sl.dy*o:0),k.z+Math.cos(k.y)*il)}k.g.rotation.order='ZYX';k.g.rotation.z=sl?-sl.a*o:0;if(sl)k.g.updateMatrixWorld(true);b.uygula();ET.sonra(k);k.g.visible=O.gorunurMu(k.z);k.g.rotation.y=k.y+don;
+    const sl=y?.yer=='salincak'&&k.yer>=0?ET.salYer(SALH,.28):null;{const il=.18*gec(0,1,k.diz||0);k.g.position.set(k.x+(sl?sl.dx*o:0)+Math.sin(k.y)*il,zip+(k.zipH||0)+(sl?(sl.dy+SALH)*o:0),k.z+Math.cos(k.y)*il)}k.g.rotation.order='ZYX';k.g.rotation.z=sl?-sl.a*o:0;if(sl)k.g.updateMatrixWorld(true);b.uygula();ET.sonra(k);k.g.visible=O.gorunurMu(k.z);k.g.rotation.y=k.y+don;
     // oturunca kalça sedirin üstüne gelsin
     b.av.position.set(0,7.5*OL+(y?.tur=='koltuk'?-.035*o:y?.tur=='minder'?(.09-.05*(k.diz||0))*o:0),0);k.leke.visible=o<.5;
     if(k.suD){b.av.updateMatrixWorld(true);const u=k.ibrik.localToWorld(new T.Vector3(-.200,0,-.065));O.cig.suAkis(u,new T.Vector3(k.ham[6][0],.04,k.ham[6][1]))}
