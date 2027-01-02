@@ -1,6 +1,6 @@
 // Saz evinin avlusu (Burak, 2 Ocak 2027): kapıdan çıkılır. Taş döşeme ve duvarlar, kuyu, çardaklı sedir, dut ağacında salıncak.
 // Duvarlar tek yüzlüdür (ev-oda.js gibi). Kımıldamayan parçalar malzemeye göre birleştirilir: telefonda az çizim.
-import {AVLU,MEYDAN,KUYU,SALINCAK,AGAC,KAPIX,EN,BOY} from './ev-oda.js?v=9';
+import {AVLU,CARDAK,MEYDAN,KUYU,SALINCAK,AGAC,KAPIX,EN,BOY} from './ev-oda.js?v=10';
 /** Bir grubun durağan ağlarını malzeme başına tek ağda toplar (userData.ayri olanlar kalır) */
 export function birlestir(T,g){g.updateMatrixWorld(true);const ters=new T.Matrix4().copy(g.matrixWorld).invert(),H=new Map(),sil=[];
   g.traverse(q=>{if(!q.isMesh||q.isInstancedMesh||Array.isArray(q.material))return;for(let p=q;p&&p!==g;p=p.parent)if(p.userData.ayri)return;const k=q.material.uuid+(q.castShadow?1:0)+(q.userData.yer?2:0);if(!H.has(k))H.set(k,{m:q.material,c:q.castShadow,yer:q.userData.yer,L:[]});H.get(k).L.push(q);sil.push(q)});
@@ -42,15 +42,16 @@ export function avluKur({T,dunya,doku,mat,ekle,kutu,torna,yastik,gok,tepe,M}){
   {const g=new T.Group();g.position.set(KUYU.x,0,KUYU.z);sabit.add(g);torna([[.4,.02],[.58,.0],[.58,.7],[.62,.7],[.62,.8],[.4,.8],[.4,.02]],dM,0,0,0,g,20);ekle(new T.CircleGeometry(.41,24),kara,0,.35,0,g,0,-Math.PI/2);for(const e of[-1,1])kutu(.09,1.5,.09,koyu,e*.52,1.4,0,g);ekle(new T.CylinderGeometry(.06,.06,1.16,10),ahsap,0,1.7,0,g,0,0,Math.PI/2);for(const e of[-1,1]){const q=kutu(1.4,.04,.62,ahsap,0,2.27,e*.26,g);q.rotation.x=e*.55}
     ekle(new T.CylinderGeometry(.008,.008,.62,5),M.ip,.1,1.38,0,g);torna([[0,0],[.1,0],[.13,.2],[.12,.2],[.09,.01]],ahsap,.1,.87,0,g,14)}
   // ── Sedir ve çardak ──
+  const DIREK=[]; // kameranın dibine gelen direk görüntüyü kapatmasın diye gizlenir
   {const g=new T.Group();g.position.set(X0+.44,0,BOY+7.25);sabit.add(g);kutu(.84,.2,2.95,dM,0,.1,0,g);yastik(.86,.15,2.95,minderM,0,.285,0,g);for(let i=0;i<5;i++)yastik(.17,.42,.54,i%2?yas2:yasM,-.33,.56,-1.18+i*.59,g,0,0,.16);
-    for(const z of[-1.75,1.75])for(const x of[-.3,1.9])kutu(.09,2.35,.09,koyu,x,1.17,z,g);for(const z of[-1.75,1.75])kutu(2.6,.09,.07,koyu,.8,2.36,z,g);for(let i=0;i<7;i++)kutu(.06,.06,3.9,ahsap,-.35+i*.4,2.44,0,g)}
+    const sx=CARDAK.x-X0-.44,n=Math.round((sx+.55)/.4);for(const z of[-CARDAK.boy,CARDAK.boy]){for(const x of[-.3,sx])DIREK.push(kutu(.10,2.35,.10,koyu,X0+.44+x,1.17,BOY+7.25+z,av));kutu(sx+.7,.10,.08,koyu,(sx-.3)/2,2.36,z,g)}for(let i=0;i<=n;i++)kutu(.06,.06,3.9,ahsap,-.35+i*(sx+.5)/n,2.44,0,g)}
   const yapG=new T.PlaneGeometry(.2,.2,2,2);{const p=yapG.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,-.05*(Math.abs(p.getX(i))+Math.abs(p.getY(i))))}
   const yapD=doku(64,64,x=>{x.clearRect(0,0,64,64);x.fillStyle='#fff';x.beginPath();for(let i=0;i<40;i++){const a=i/40*Math.PI*2,r=24+6*Math.cos(a*5)+(i%2)*2;x.lineTo(32+r*Math.cos(a),32+r*Math.sin(a))}x.fill();x.strokeStyle='#0003';x.lineWidth=2;for(let i=0;i<5;i++){x.beginPath();x.moveTo(32,32);x.lineTo(32+24*Math.cos(i*1.257),32+24*Math.sin(i*1.257));x.stroke()}});
   const yapM=new T.MeshStandardMaterial({map:yapD,alphaTest:.5,side:T.DoubleSide,roughness:.8,envMapIntensity:.4});
   const yaprak=(n,f,a,b)=>{const q=new T.InstancedMesh(yapG,yapM,n),m=new T.Matrix4(),e=new T.Euler(),s=new T.Vector3(),k=new T.Quaternion(),c=new T.Color(),c0=new T.Color(a),c1=new T.Color(b);for(let i=0;i<n;i++){const[x,y,z,o]=f(i);e.set(-1.2+ras()*1.6,ras()*6,ras()*1.2);m.compose(new T.Vector3(x,y,z),k.setFromEuler(e),s.setScalar((o||1)*(.75+ras()*.6)));q.setMatrixAt(i,m);q.setColorAt(i,c.copy(c0).lerp(c1,ras()))}q.castShadow=true;q.receiveShadow=true;av.add(q);return q};
-  const cardak=yaprak(330,()=>[X0+.1+ras()*2.7,2.5+ras()*.12-(ras()<.14?ras()*.5:0),BOY+5.35+ras()*3.8],'#4f8a35','#8fb54a');
+  const cardak=yaprak(330,()=>[X0+.1+ras()*(CARDAK.x-X0+.35),2.5+ras()*.12-(ras()<.14?ras()*.5:0),BOY+5.35+ras()*3.8],'#4f8a35','#8fb54a');
   // salkımlar
-  {const G=new T.IcosahedronGeometry(.028,0),uz=mat('#5a2a5e',{roughness:.35}),L=[];for(let i=0;i<9;i++){const x=X0+.5+ras()*2,z=BOY+5.7+ras()*3.1;for(let k=0;k<20;k++){const y=k/20,r=.06*(1-y*.8);L.push([x+(ras()-.5)*2*r,2.4-y*.24,z+(ras()-.5)*2*r])}}const q=new T.InstancedMesh(G,uz,L.length),m=new T.Matrix4();L.forEach((a,i)=>q.setMatrixAt(i,m.setPosition(...a)));av.add(q)}
+  {const G=new T.IcosahedronGeometry(.028,0),uz=mat('#5a2a5e',{roughness:.35}),L=[];for(let i=0;i<9;i++){const x=X0+.5+ras()*(CARDAK.x-X0-.7),z=BOY+5.7+ras()*3.1;for(let k=0;k<20;k++){const y=k/20,r=.06*(1-y*.8);L.push([x+(ras()-.5)*2*r,2.4-y*.24,z+(ras()-.5)*2*r])}}const q=new T.InstancedMesh(G,uz,L.length),m=new T.Matrix4();L.forEach((a,i)=>q.setMatrixAt(i,m.setPosition(...a)));av.add(q)}
   // ── Dut ağacı ve salıncak ──
   const gvM=mat('#6b4e36',{roughness:1}),dal=(a,b,r0,r1)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),v=B.clone().sub(A),q=ekle(new T.CylinderGeometry(r1,r0,v.length(),9),gvM,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,sabit);q.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())};
   const ax=AGAC.x,az=AGAC.z,sy=2.92;dal([ax,0,az],[ax+.06,1.5,az-.05],.26,.19);dal([ax+.06,1.45,az-.05],[ax,sy,az-.7],.17,.12);dal([ax,sy-.02,az-.6],[ax,sy+.05,SALINCAK.z-.75],.115,.06);dal([ax+.06,1.45,az-.05],[ax+.9,3.1,az+.35],.15,.07);dal([ax+.05,1.5,az],[ax-.8,3.2,az+.5],.14,.06);dal([ax,2.7,az-.4],[ax+.3,3.9,az-.3],.1,.04);
@@ -64,4 +65,4 @@ export function avluKur({T,dunya,doku,mat,ekle,kutu,torna,yastik,gok,tepe,M}){
     const pg=new T.BufferGeometry().setFromPoints(AMP.map(a=>new T.Vector3(a[0],a[1]-.05,a[2])));const ism=new T.PointsMaterial({map:M.isilti,size:.55,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.8});av.add(new T.Points(pg,ism));M.ampulIsi=ism}
   birlestir(T,sabit);
   return{g:av,cephe,sal,SY:sy-.42,vakit:v=>{gokM.map=gokCiz(v);gokM.needsUpdate=true;M.ampulIsi.opacity=[.8,.12,.6][v]},
-    gizle:(p,ic)=>{cephe.visible=p.z>BOY+.1;kubbe.visible=true;tac.visible=Math.hypot(p.x-ax,(p.y-3.5)*1.3,p.z-az+.9)>2.5;cardak.visible=!(p.x<X0+3&&p.y>2.1&&Math.abs(p.z-BOY-7.25)<2.2);DV[0].visible=p.z<Z1;DV[1].visible=p.x>X0;DV[2].visible=p.x<X1}}}
+    gizle:(p,ic)=>{cephe.visible=p.z>BOY+.1;kubbe.visible=true;tac.visible=Math.hypot(p.x-ax,(p.y-3.5)*1.3,p.z-az+.9)>2.5;for(const d of DIREK)d.visible=Math.hypot(p.x-d.position.x,p.z-d.position.z)>2.3;cardak.visible=!(p.x<CARDAK.x+.6&&p.y>2.1&&Math.abs(p.z-BOY-7.25)<2.2);DV[0].visible=p.z<Z1;DV[1].visible=p.x>X0;DV[2].visible=p.x<X1}}}

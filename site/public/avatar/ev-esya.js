@@ -1,6 +1,6 @@
 // Saz evinin elde tutulan ve sofraya konan eşyaları: kebap şişleri, dürüm, çatal tabağı, odun, mısır, cezve, fincan, kolonya, hediye kutusu, mendil.
 // Elde tutulanların uzun ekseni yerel z'dir (avucun kavradığı eksen; yukarısı başparmak tarafı).
-import {birlestir} from './ev-avlu.js?v=3';
+import {birlestir} from './ev-avlu.js?v=4';
 // Kimlikler sıralıdır, sona eklenir (ağda 3 bit: 1–6)
 export const KEBAP=['','Patlıcan kebabı','Haşhaş kebabı','Sade kıyma','Biber şiş','Domates şiş','Küşleme'];
 export const HEDIYE=['Nazar boncuğu','Menekşe','Çaydanlık','Gaz lambası','Kelaynak biblosu','Def'];
@@ -23,7 +23,7 @@ export function esyaKur({T,doku,mat,ekle,torna,MT}){
   const sis=(tur,p)=>{const g=new T.Group();E(new T.BoxGeometry(.007,.003,.62),celik,0,0,.02,g);E(new T.TorusGeometry(.014,.0025,6,14),celik,0,0,.34,g,0,Math.PI/2); // ilk ikisi çelik, kalanı et
     const k=(G,m,z,a,b,c,ry=0)=>{const q=E(G,m,0,0,z,g,ry);q.scale.set(a,b,c);return q};
     if(tur==1)for(let i=0;i<11;i++){const z=-.162+i*.0322;if(i%2){const q=k(sikG,et[p],z,.0365,.035,.0185);q.rotation.z=i}else{const r=.034-(p?.0015*(i%3):0),c=E(patG,patK[p],0,0,z,g,0,Math.PI/2);c.scale.set(r,.0155,r*(p?.93:.96));c.rotation.y=i;for(const e of[-1,1])E(new T.CircleGeometry(r*.93,20),patI[p],0,0,z+e*.0157,g,e<0?Math.PI:0,0).scale.y=p?.93:.96}}
-    if(tur==2)for(let i=0;i<4;i++)k(i%2?topG:top2,et[p],-.14+i*.093,.032,.029,.042,i);
+    if(tur==2)for(let i=0;i<5;i++)k(i%2?topG:top2,et[p],-.145+i*.0725,.032,.029,.037,i);
     if(tur==3)k(kiyG,et[p],0,.031,.029,.185);
     if(tur==4)for(let i=0;i<4;i++){const q=k(bibG,bib[p],-.14+i*.093,.021,.060,.021);q.rotation.z=Math.PI/2+(i%2?.2:-.2)}
     if(tur==5)for(let i=0;i<5;i++)k(topG,dom[p],-.15+i*.075,.034,.031,.034,i);
@@ -43,8 +43,18 @@ export function esyaKur({T,doku,mat,ekle,torna,MT}){
   const tabak=(o=1)=>{const g=new T.Group();torna(tabakG.map(a=>[a[0]*o,a[1]*o]),porse,0,0,0,g,30).castShadow=false;return g};
   /** Tabaktakiler [[tür, sıra]…]: 5 parça et, 2 biber, 2 domates; yeme sırası karışık */
   const SIRA=[[0,0],[4,0],[0,1],[5,0],[0,2],[4,1],[0,3],[5,1],[0,4]], tabakta=(tur,bi,to)=>SIRA.flatMap(([k,i])=>k==0?(tur?[[tur,i]]:[]):k==4?(bi?[[4,i]]:[]):to?[[5,i]]:[]);
-  const lokmalar=(L,yenen,u,kucuk=1)=>{L.forEach(([tur,i],n)=>{if(n<yenen)return;const m=[et,et,et,bib,dom,kus][tur-1]||et;if(tur==4){const q=E(bibG,m[1],-.046,.020+i*.012,-.012+i*.022,u,.3+i*.25);q.scale.set(.011*kucuk,.034*kucuk,.011*kucuk);q.rotation.z=Math.PI/2;return}if(tur==5){E(topG,m[1],.044,.022,-.022+i*.034,u,i).scale.set(.019,.016,.019);return}
-    const X=-.002+(i%2?.021:-.017),Z=-.040+i*.020;if(tur==3||tur==2){const q=E(kiyG,m[1],X,.019+(i%2)*.006,Z,u,Math.PI/2+.15*(i%3-1));q.scale.set(.0155,.0145,.036)}else{E(i%2?topG:top2,m[1],X,.021,Z,u,i*1.9).scale.set(.023,.017,.023);if(tur==1){const q=E(patG,patK[1],X+.018,.019,Z+.006,u,0,Math.PI/2-.3);q.scale.set(.015,.005,.015)}}})};
+  // Tabağa şişteki parçaların kendisi konur (Burak: "tabağa çekilince farklı bir şeye dönüşüyor"): z boyunca dizili parçalar iki sıraya geçer. Kıyma tek parçadır, olduğu gibi yatar
+  const PAR={1:[11,-.162,.0322,6,.0322],2:[5,-.145,.0725,3,.062],6:[7,-.16,.053,4,.050]}, OLCEK=.84;
+  /** Şişteki z → tabaktaki yer {x, z, kaçıncı parça} */
+  const tabakYer=(tur,z)=>{const[n,z0,a,m,b]=PAR[tur],i=Math.max(0,Math.min(n-1,Math.round((z-z0)/a))),r=i<m?0:1,c=r?n-m:m,k=r?n-1-i:i;return{i,x:r?.031:-.031,z:(k-(c-1)/2)*b*OLCEK+(z-z0-i*a)*OLCEK}};
+  /** Şişten çekilen parçalar (elSis'in et grubu) w 0→1 ile tabaktaki dizilişine geçer */
+  const diz=(g,tur,w)=>{for(const q of g.children){const e=q.userData.ilk||(q.userData.ilk={p:q.position.clone(),s:q.scale.clone()});if(tur==3){q.scale.copy(e.s).multiplyScalar(1-w*.34);continue}if(!PAR[tur])continue;const y=tabakYer(tur,e.p.z);q.position.set(e.p.x+(y.x-e.p.x)*w,e.p.y,e.p.z+(y.z-e.p.z)*w);q.scale.copy(e.s).multiplyScalar(1-w*(1-OLCEK))}};
+  const kiyL=[0,1,2,3,4].map(i=>{const a=-1+i*.4,b=a+.4;return bicim(kiyG.clone(),v=>{v.z=Math.max(a+.006,Math.min(b-.006,v.z))})});
+  const LOK={};/** tür, kaç lokması yendi → tabaktaki et (bir kez kurulur) */
+  const etTabak=(tur,yenen)=>{const k=tur*8+yenen;if(!LOK[k]){const g=new T.Group();if(tur==3){for(let i=yenen;i<5;i++)E(kiyL[i],et[1],0,0,0,g).scale.set(.0265,.0265,.122)}else{const h=sis(tur,1);for(const q of h.children.slice(2)){const y=tabakYer(tur,q.position.z),l=Math.min(4,Math.floor(y.i*5/PAR[tur][0]));if(l>=yenen){q.position.x=y.x;q.position.z=y.z;q.scale.multiplyScalar(OLCEK);g.add(q)}}}if(g.children.length)birlestir(T,g);g.traverse(q=>{q.castShadow=false});g.position.y=.008+(tur==3?.019:tur==1?.028:tur==2?.025:.018);LOK[k]=g}return LOK[k].clone()};
+  const lokmalar=(L,yenen,u)=>{const kal=L.slice(yenen),e=L.find(q=>q[0]!=4&&q[0]!=5);if(e){const y=L.slice(0,yenen).filter(q=>q[0]==e[0]).length;if(y<5)u.add(etTabak(e[0],y))}for(const[tur,i]of kal){
+    if(tur==4){const q=E(bibG,bib[1],-.078-i*.021,.024+i*.004,.004-i*.006,u);q.rotation.x=Math.PI/2;q.scale.set(.0125,.042,.0125)}
+    if(tur==5)E(topG,dom[1],.086,.030,-.050+i*.052,u,i).scale.set(.025,.023,.025)}};
   const catal=()=>{const g=new T.Group();E(new T.BoxGeometry(.007,.004,.13),celik,0,0,.0,g);E(new T.BoxGeometry(.022,.003,.022),celik,0,0,.075,g);for(let i=0;i<4;i++)E(new T.BoxGeometry(.0028,.003,.032),celik,-.0095+i*.0063,0,.10,g);const l=E(topG,et[1],0,.006,.112,g);l.scale.setScalar(.014);g.userData.lokma=l;return g};
   // ── Odun ──
   const cakmak=()=>{const g=new T.Group();E(new T.BoxGeometry(.020,.026,.10),mat('#c0212b',{roughness:.3}),0,0,0,g);E(new T.CylinderGeometry(.0045,.0045,.09,10),celik,0,.004,.095,g,0,Math.PI/2);E(new T.BoxGeometry(.008,.014,.018),koyu,0,-.018,.02,g);return g};
@@ -80,4 +90,4 @@ export function esyaKur({T,doku,mat,ekle,torna,MT}){
     if(tur==4){const s=mat('#1d2a26',{roughness:.35,metalness:.3}),k=mat('#b8452e',{roughness:.5});E(topG,s,0,.13,0,g).scale.set(.075,.055,.05);E(new T.CylinderGeometry(.018,.026,.10,10),s,.065,.18,0,g,0,0,-.5);E(topG,k,.095,.235,0,g).scale.set(.026,.022,.02);const q=new T.TorusGeometry(.06,.006,6,16,1.5);E(q,k,.10,.175,0,g,0,0,.35);for(const e of[-1,1])E(new T.CylinderGeometry(.005,.005,.09,6),k,0,.055,e*.018,g);torna([[0,0],[.06,0],[.055,.016],[0,.016]],koyu,0,0,0,g)}
     if(tur==5){const q=new T.Group();q.position.y=.13;q.rotation.x=-.25;g.add(q);E(new T.CylinderGeometry(.12,.12,.045,32,1,true),ahsap,0,0,0,q,0,Math.PI/2).material.side=T.DoubleSide;E(new T.CircleGeometry(.118,32),mat('#f1e4c4',{side:T.DoubleSide}),0,0,.018,q);for(let i=0;i<5;i++)E(new T.CylinderGeometry(.017,.017,.006,12),pirinc,Math.cos(i*1.257)*.12,Math.sin(i*1.257)*.12,0,q,0,Math.PI/2)}
     return g};
-  return{etM:et[1],etM0:et[0],bibM:bib[1],bibM0:bib[0],domM:dom[1],domM0:dom[0],kusM0:kus[0],sisler,elSis,durum,tabak,tabakta,lokmalar,catal,cakmak,tabakG,kiyG,patG,odun,kucakOdun,misir,cezve,fincan,kolonya,mendil,kutuH,malzeme,hediye,celik,topG,et,lavM,E,bicim}}
+  return{diz,patM:patK[1],kusM:kus[1],etM:et[1],etM0:et[0],bibM:bib[1],bibM0:bib[0],domM:dom[1],domM0:dom[0],kusM0:kus[0],sisler,elSis,durum,tabak,tabakta,lokmalar,catal,cakmak,tabakG,kiyG,patG,odun,kucakOdun,misir,cezve,fincan,kolonya,mendil,kutuH,malzeme,hediye,celik,topG,et,lavM,E,bicim}}
