@@ -1,11 +1,11 @@
-// Saz evinde okey: 4 tabure, boş yerlere Çırak, Kalfa, Usta oturur. Kurallar ev-okey-kural.js'te; her telefon aynı eli kendi yürütür.
+// Saz evinde okey: 4 tabure, boş yerlere Dayı, Kalfa, Usta oturur. Kurallar ev-okey-kural.js'te; her telefon aynı eli kendi yürütür.
 // Ağda yalnız dağıtım (sayaç, tohum, oturan insanlar) ve kişinin son hamlesi gider (ev.js: okey taburesinde x ve z'nin artan basamakları).
 import {t} from './dil.js';
-import {OKEY} from './ev-oda.js?v=7';
+import {OKEY} from './ev-oda.js?v=8';
 import {paket,coz,yerYaz,yeniMi,artir} from './ev-hal.js?v=1';
 import {dagit,renk,sayi,deger,akil,cek,at,biter,istaka} from './ev-okey-kural.js?v=1';
-const RENK=['#1f4fa8','#c22a22','#1d1d1f','#c98a12'],ILK=17,BX=[4,8,16,4,4],BZ=[8,1,1,7,4,15],IMZA=10,MY=.62;
-const BOT=[['Çırak',{c:'e',sac:'kivircik',ust:'yelek',k1:'#7a4526',altg:'kot'}],['Kalfa',{c:'e',bas:'kasket',ust:'gomlek',k1:'#3f6b48',biyik:'dolgun',altg:'kumas'}],['Usta',{c:'e',bas:'fes',ust:'cepken',k1:'#2d3b6f',altg:'potur',biyik:'dolgun',sakal:'kisa'}]];
+const RENK=['#1f4fa8','#c22a22','#1d1d1f','#c98a12'],ILK=17,BX=[4,8,16,4,4],BZ=[8,1,1,7,4,15],IMZA=11,MY=.62;
+const BOT=[['Dayı',{c:'e',ten:'#a86b43',sac:'kisa',sacrenk:'#8e8a86',sakal:'gur',biyik:'pala',sakalrenk:'#e6e3de',kas:'kalin',bas:'kasketduz',basrenk:'#5a5f6b',ust:'yelek',k1:'#3a2c24',altg:'pantolon',yuztip:'uzun',buruntip:'kemerli',goz:'dusuk',gozrenk:'#2e1c10',kilo:.6,agiz:'tebessum',ayak:'cizme'}],['Kalfa',{c:'e',sac:'kisa',bas:'kasket',ust:'gomlek',k1:'#3f6b48',biyik:'dolgun',altg:'pantolon'}],['Usta',{c:'e',sac:'kisa',bas:'fes',ust:'cepken',k1:'#2d3b6f',altg:'potur',biyik:'dolgun',sakal:'kisa'}]];
 export function okeyKur({T,O,KISI,ben,C,kok}){
   const g=new T.Group();g.position.set(OKEY.x,0,OKEY.z);O.oda.add(g);g.userData.is='okey';const{koyu,ahsap}=O.MT,yesil=O.mat('#2c6a4a',{roughness:1}),E=(...a)=>{const q=O.ekle(...a);q.castShadow=false;return q};
   O.torna([[0,0],[.26,0],[.26,.02],[.07,.05],[.04,.12],[.06,.3],[.04,.44],[.11,.55],[0,.55]],koyu,0,0,0,g);O.kutu(.96,.04,.96,ahsap,0,.575,0,g);O.kutu(.98,.014,.98,koyu,0,.555,0,g);O.kutu(.86,.006,.86,yesil,0,.598,0,g);

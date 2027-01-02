@@ -1,9 +1,9 @@
-// Avludaki mangal köşesi (Burak, 2 Ocak 2027): odunluk, mangal, yanında masa, buzdolabı. Durumu ev.js verir (W.mangal), burası yalnız gösterir.
-// ates: 0 boş, 1 odun dizili, 2 alev, 3 köz · tur/asama: takımdaki kebap ve yeri (1 masada şişlendi, 2 mangalda, 3 pişti) · t1,n1,t2,n2: servis tabakları
-import {MANGAL,TEZGAH,EN,BOY} from './ev-oda.js?v=7';
-import {birlestir} from './ev-avlu.js?v=1';
-export const DOLAP={x:-5.75,z:BOY+.5}, ODUNLUK={x:-6.05,z:BOY+4.5}, SIS=6, BARDAK5=5, GRY=.80, MASY=.78;
-export function mangalKur({T,g:av,doku,mat,ekle,kutu,torna,MT,Y,ayran,ad}){
+// Avludaki mangal köşesi (Burak, 2 Ocak 2027): odunluk, mangal, yanında şiş tezgâhı, buzdolabı. Yemek masası ev-yemek.js'te. Durumu ev.js verir (W.mangal), burası yalnız gösterir.
+// ates: 0 boş, 1 odun dizili, 2 alev, 3 köz · tur/asama/n: takımdaki kebap, yeri (1 tezgâhta şişlendi, 2 mangalda, 3 pişti) ve şiş sayısı; eldeyken asama 0
+import {MANGAL,TEZGAH,EN,BOY} from './ev-oda.js?v=8';
+import {birlestir} from './ev-avlu.js?v=2';
+export const DOLAP={x:-5.75,z:BOY+.5}, ODUNLUK={x:-6.05,z:BOY+4.5}, SIS=6, GRY=.80, MASY=.78;
+export function mangalKur({T,g:av,doku,mat,ekle,kutu,torna,MT,Y}){
   const{koyu,ahsap,pirinc,porse}=MT,sabit=new T.Group();av.add(sabit);const E=Y.E;
   // ── Odunluk ──
   {const g=new T.Group();g.position.set(ODUNLUK.x,0,ODUNLUK.z);sabit.add(g);for(const e of[-1,1])kutu(.06,.95,.06,koyu,.1,.47,e*.52,g);for(let j=0;j<8;j++)for(let i=0;i<10-(j>5?j-4:0);i++)Y.odun(g,0,.06+j*.095,-.45+i*.1+(j%2)*.03,0,.5+.06*((i*7+j)%3),.046)}
@@ -18,32 +18,30 @@ export function mangalKur({T,g:av,doku,mat,ekle,kutu,torna,MT,Y,ayran,ad}){
   const ms2=new T.Group();ms2.position.set(TEZGAH.x,0,TEZGAH.z);ms2.userData.is='masa';av.add(ms2);const mk=new T.Group();ms2.add(mk);
   kutu(1.06,.04,.72,ahsap,0,.74,0,mk);for(const a of[-1,1])for(const b of[-1,1])kutu(.06,.72,.06,koyu,a*.47,.36,b*.3,mk);kutu(1.0,.03,.05,koyu,0,.25,0,mk);
   E(new T.PlaneGeometry(1.0,.66),mat('#fff',{roughness:1,map:doku(256,170,(x,w,h)=>{x.fillStyle='#f4ecd9';x.fillRect(0,0,w,h);for(let i=0;i<9;i++){x.fillStyle='rgba(40,92,120,.5)';x.fillRect(i*30,0,10,h);x.fillRect(0,i*30,w,10)}})}),0,.763,0,mk,0,-Math.PI/2);
-  kutu(.30,.022,.44,koyu,-.34,.775,0,mk);for(let i=0;i<6;i++)E(new T.CylinderGeometry(.105,.105,.006,24),Y.lavM,.07+(i%2)*.006,.77+i*.007,.22,mk);// şiş tahtası, lavaş
-  {const k=new T.Group();k.position.set(.43,.765,.24);mk.add(k);torna([[0,0],[.035,0],[.04,.09],[.036,.09],[.032,.01]],porse,0,0,0,k);for(let i=0;i<5;i++){const q=E(new T.BoxGeometry(.006,.16,.004),Y.celik,(i-2)*.011,.10,.005*(i%2),k);q.rotation.z=(i-2)*-.1}}birlestir(T,mk);
-  const TAB=[[.05,-.15],[.30,-.15]].map(([x,z])=>{const g=new T.Group();g.position.set(x,.765,z);ms2.add(g);const q=Y.tabak(1.25);g.add(q);const L=new T.Group();g.add(L);return{g,L,k:''}});
-  const BAR=[...Array(BARDAK5)].map((_,i)=>{const b=ayran();b.position.set(.235+(i%3)*.075-(i>2?.0:0),.764,.10+(i/3|0)*.085);ms2.add(b);return b});
-  const testi=new T.Group();testi.rotation.order='YXZ';av.add(testi);torna([[0,0],[.045,0],[.085,.05],[.1,.1],[.085,.15],[.045,.195],[.036,.225],[.048,.26],[.042,.262],[.03,.228]],mat('#b3623a',{roughness:.75}),0,0,0,testi,26).castShadow=false;E(new T.TorusGeometry(.055,.011,8,20,Math.PI*1.1),mat('#a7552f'),-.062,.175,0,testi,0,0,Math.PI*.42);E(new T.ConeGeometry(.02,.045,10,1,true),mat('#a7552f'),.048,.252,0,testi,0,0,-1);const TEV=new T.Vector3(TEZGAH.x+.04,.765,TEZGAH.z+.03);
-  const akis=E(new T.CylinderGeometry(.006,.004,1,8),mat('#fbfaf3'),0,0,0,av);akis.visible=false;
+  kutu(.30,.022,.44,koyu,-.34,.775,0,mk);// şiş tahtası
+  {const k=new T.Group();k.position.set(.43,.765,-.20);mk.add(k);torna([[0,0],[.035,0],[.04,.09],[.036,.09],[.032,.01]],porse,0,0,0,k);for(let i=0;i<5;i++){const q=E(new T.BoxGeometry(.006,.16,.004),Y.celik,(i-2)*.011,.10,.005*(i%2),k);q.rotation.z=(i-2)*-.1}}birlestir(T,mk);
+  const MALZ={};let malzA=null; // şişlenirken tezgâhta duran tepsi
   // ── Buzdolabı ──
   const dg=new T.Group();dg.position.set(DOLAP.x,0,DOLAP.z);dg.userData.is='dolap';av.add(dg);const mint=mat('#7fb8a8',{roughness:.3,envMapIntensity:.8}),ak=mat('#eef1ef',{roughness:.4,emissive:'#cfe6ff',emissiveIntensity:0}),G=new T.Group();dg.add(G);
   kutu(.72,1.62,.03,mint,0,.86,-.3,G);for(const e of[-1,1])kutu(.03,1.62,.6,mint,e*.345,.86,0,G);kutu(.72,.03,.6,mint,0,1.665,0,G);kutu(.72,.03,.6,mint,0,.06,0,G);kutu(.66,1.56,.02,ak,0,.86,-.27,G).castShadow=false;for(const y of[.45,.82,1.2])kutu(.64,.014,.5,ak,0,y,0,G).castShadow=false;for(const a of[-1,1])for(const b of[-1,1])E(new T.CylinderGeometry(.02,.02,.05,8),pirinc,a*.3,.025,b*.24,G);
   for(let i=0;i<6;i++){const q=Y.malzeme(i+1);q.scale.setScalar(.72);q.position.set(i%2?.16:-.16,[.46,.83,1.21][i>>1]+.01,.02);dg.add(q)}
   const kapi=new T.Group();kapi.position.set(-.36,0,.31);dg.add(kapi);kutu(.72,1.62,.05,mint,.36,.86,0,kapi);kutu(.66,1.5,.03,ak,.36,.86,-.03,kapi).castShadow=false;kutu(.03,.34,.04,pirinc,.66,1.0,.05,kapi).castShadow=false;kutu(.2,.045,.01,pirinc,.36,1.5,.03,kapi).castShadow=false;birlestir(T,G);
-  // ── Şiş takımı: aynı nesneler masadan mangala, oradan tabağa ──
-  const TAK=new T.Group();av.add(TAK);let tak='',M={ates:0,tur:0,asama:0,t1:0,n1:0,t2:0,n2:0,testi:0},SL=[],as0=0,asT=0,dolU=0,mU=0;
-  const takKur=()=>{const k=M.asama?M.tur+'/'+(M.asama==3?1:0):'';if(k==tak)return;tak=k;TAK.clear();SL=[];if(!k)return;for(let i=0;i<SIS;i++){const s=Y.sisler(M.tur,M.asama==3?1:0);TAK.add(s);SL.push(s)}};
-  const durum=m=>{if(m.asama!=M.asama){as0=M.asama;asT=0}M={...m};takKur();for(const[i,t,n]of[[0,M.t1,M.n1],[1,M.t2,M.n2]]){const B=TAB[i],k=t+'/'+n;if(B.k==k)continue;B.k=k;B.L.clear();for(let j=0;j<n;j++){const s=Y.sisler(t,1);s.scale.setScalar(.56);s.position.set((j%3-1)*.042,.026+(j/3|0)*.026,0);s.rotation.y=.08*(j%3-1);B.L.add(s)}}testi.visible=!!M.testi;odn.visible=M.ates==1||M.ates==2};
-  const yer=(a,i,t)=>a>=2?[MANGAL.x-.40+i*.16,GRY,MANGAL.z,0,a==2?t*.0:0]:[TEZGAH.x-.44+i*.04,MASY+.02+(i%2)*.004,TEZGAH.z,0,0];
-  /** kare: eli mangal/masa üstünde olan var mı, şişleme ilerlemesi sap (0–1), dolap açık mı, bardak: elde kaç bardak var, dok: testiden döken */
-  const kare=(t,dt,{sap=-1,dolapAc=false,elde=0,dok=null,yelpaze=0})=>{asT+=dt;
+  // ── Şiş takımı ──
+  const TAK=new T.Group();av.add(TAK);let tak='',M={ates:0,tur:0,asama:0,n:0},SL=[],asT=0,dolU=0,mU=0;
+  const kur_=k=>{if(k==tak)return;tak=k;TAK.clear();SL=[];if(!k)return;const[tur,pis,n]=k.split('/').map(Number);for(let i=0;i<n;i++){const s=Y.sisler(tur,pis);TAK.add(s);SL.push(s)}};
+  const durum=m=>{if(m.asama!=M.asama)asT=0;M={...m};odn.visible=M.ates==1||M.ates==2};
+  const yer=(a,i)=>a>=2?[MANGAL.x-.40+i*.16,GRY,MANGAL.z]:[TEZGAH.x-.44+i*.04,MASY+.02+(i%2)*.004,TEZGAH.z];
+  const ODY=odn.children.map(q=>q.position.clone()),yum=(a,b,x)=>{const q=Math.min(1,Math.max(0,(x-a)/(b-a)));return q*q*(3-2*q)};
+  /** kare: sap {u, tur}: şişleme (0–1) · diz: odun dizme (0–1) · dolapAc · yelpaze */
+  const kare=(t,dt,{sap=null,diz=-1,dolapAc=false,yelpaze=0})=>{asT+=dt;
     dolU+=((dolapAc?1:0)-dolU)*Math.min(1,6*dt);kapi.rotation.y=-1.75*dolU;ak.emissiveIntensity=.55*dolU;
-    koz.visible=M.ates>=2;mU+=((M.ates==3?1:M.ates==2?.45:0)-mU)*Math.min(1,1.2*dt);const par=1+.10*Math.sin(t*3)+.5*yelpaze*Math.abs(Math.sin(t*9));kozM.color.setRGB(Math.min(1.7,mU*1.35*par),Math.min(1.5,mU*1.2*par),mU);odn.scale.y=M.ates==2?1:1;
-    for(const q of alev){const u=q.userData,v=M.ates==2?1:M.ates==3?.16+.5*yelpaze*Math.abs(Math.sin(t*9+u.f)):0;u.v=(u.v||0)+(v-(u.v||0))*Math.min(1,2*dt);q.visible=u.v>.03;const b=u.b*u.v*(1+.24*Math.sin(t*9+u.f)+.14*Math.sin(t*17+u.f*2));q.scale.set(.2*(.5+.5*u.v),b,1);q.position.set(u.x+.014*Math.sin(t*5+u.f),.66,.05*Math.sin(u.f*3))}
-    const ds=M.asama==2?1:M.ates==2?.6:M.asama==3?.5:0;for(const q of duman){const u=(t*.22+q.userData.f)%1;q.visible=ds>0;q.position.set(.3*Math.sin(q.userData.f*40)+.12*Math.sin(t+q.userData.f*9),.8+u*1.5,.05*Math.sin(t*1.3+q.userData.f*7));q.scale.setScalar(.14+u*.6);q.material.opacity=ds*.42*Math.sin(u*Math.PI)}
-    SL.forEach((s,i)=>{const a=yer(M.asama,i,t),b=yer(as0||1,i,t),u=Math.min(1,Math.max(0,asT*1.1-i*.10)),e=u*u*(3-2*u);s.position.set(b[0]+(a[0]-b[0])*e,b[1]+(a[1]-b[1])*e+Math.sin(u*Math.PI)*.16*(as0&&as0!=M.asama&&(as0<2)!=(M.asama<2)?1:0),b[2]+(a[2]-b[2])*e);
-      s.rotation.z=M.asama==2?Math.PI*(Math.floor((asT+i*.25)/4)+Math.min(1,((asT+i*.25)%4)/.5)):0});
-    TAK.visible=!!M.asama;BAR.forEach((b,i)=>{b.visible=i>=elde});
-    if(dok){testi.position.lerp(dok.p,.35);testi.rotation.y+=(dok.y-testi.rotation.y);testi.rotation.z+=(-dok.e-testi.rotation.z)*.35;akis.visible=!!dok.b;if(dok.b){const u=testi.localToWorld(new T.Vector3(.075,.262,0)),h=Math.max(.02,u.y-dok.b.y);akis.position.set((u.x+dok.b.x)/2,dok.b.y+h/2,(u.z+dok.b.z)/2);akis.scale.y=h}}else{testi.position.lerp(TEV,.2);testi.rotation.y*=.8;testi.rotation.z*=.7;akis.visible=false}
+    if(diz>=0)odn.visible=true;odn.children.forEach((q,i)=>{const k=diz<0?1:yum(0,1,(diz*8-i)/.62),p=ODY[i];q.visible=k>0;q.position.set(p.x*(.5+.5*k),.96+(p.y-.96)*k+.05*Math.sin(k*Math.PI),.58+(p.z-.58)*k)});
+    koz.visible=M.ates>=2;mU+=((M.ates==3?1:M.ates==2?.45:0)-mU)*Math.min(1,(M.ates==2?.35:1.2)*dt);const par=1+.10*Math.sin(t*3)+.5*yelpaze*Math.abs(Math.sin(t*9));kozM.color.setRGB(Math.min(1.7,mU*1.35*par),Math.min(1.5,mU*1.2*par),mU);
+    for(const q of alev){const u=q.userData,v=M.ates==2?1:M.ates==3?.16+.5*yelpaze*Math.abs(Math.sin(t*9+u.f)):0;u.v=(u.v||0)+(v-(u.v||0))*Math.min(1,(M.ates==2?.22+.5*Math.max(0,1-Math.abs(u.x-.06)*3):2)*dt);q.visible=u.v>.03;const b=u.b*u.v*(1+.24*Math.sin(t*9+u.f)+.14*Math.sin(t*17+u.f*2));q.scale.set(.2*(.5+.5*u.v),b,1);q.position.set(u.x+.014*Math.sin(t*5+u.f),.66,.05*Math.sin(u.f*3))}
+    const ds=M.asama==2?1:M.ates==2?.6*Math.min(1,mU*2.2):M.asama==3?.5:0;for(const q of duman){const u=(t*.22+q.userData.f)%1;q.visible=ds>0;q.position.set(.3*Math.sin(q.userData.f*40)+.12*Math.sin(t+q.userData.f*9),.8+u*1.5,.05*Math.sin(t*1.3+q.userData.f*7));q.scale.setScalar(.14+u*.6);q.material.opacity=ds*.42*Math.sin(u*Math.PI)}
+    for(const k in MALZ)MALZ[k].visible=!!sap&&k==sap.tur;if(sap&&!MALZ[sap.tur]){const q=MALZ[sap.tur]=Y.malzeme(sap.tur);q.scale.setScalar(.8);q.position.set(.25,.772,.12);ms2.add(q)}
+    const a=sap?1:M.asama;kur_(a?sap?`${sap.tur}/0/6`:`${M.tur}/${M.asama==3?1:0}/${M.n}`:'');
+    SL.forEach((s,i)=>{const[x,y,z]=yer(a,i),ine=a==2?yum(0,.35,asT-i*.03):1;s.visible=!sap||i<Math.floor(sap.u*6+.06);s.position.set(x,y+.05*(1-ine),z);s.rotation.z=a==2?Math.PI*(Math.floor((asT+i*.25)/4)+Math.min(1,((asT+i*.25)%4)/.5)):0});
     return mU};
-  birlestir(T,sabit);durum(M);testi.position.copy(TEV);
-  return{durum,kare,isi:()=>mU,testiKulp:()=>{testi.updateMatrixWorld(true);return{p:testi.localToWorld(new T.Vector3(-.115,.17,0)),a:new T.Vector3(0,1,0).transformDirection(testi.matrixWorld)}}}}
+  birlestir(T,sabit);durum(M);
+  return{durum,kare,isi:()=>mU,mangal:mg}}
