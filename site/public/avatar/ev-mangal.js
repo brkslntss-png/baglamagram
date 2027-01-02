@@ -1,7 +1,7 @@
 // Avludaki mangal köşesi (Burak, 2 Ocak 2027): odunluk, mangal, yanında şiş tezgâhı, buzdolabı. Yemek masası ev-yemek.js'te. Durumu ev.js verir (W.mangal), burası yalnız gösterir.
 // ates: 0 boş, 1 odun dizili, 2 alev, 3 köz · tur/asama/n: takımdaki kebap, yeri (1 tezgâhta şişlendi, 2 mangalda, 3 pişti) ve şiş sayısı; eldeyken asama 0
-import {MANGAL,TEZGAH,EN,BOY} from './ev-oda.js?v=10';
-import {birlestir} from './ev-avlu.js?v=4';
+import {MANGAL,TEZGAH,EN,BOY} from './ev-oda.js?v=11';
+import {birlestir,topla} from './ev-avlu.js?v=5';
 export const DOLAP={x:-5.75,z:BOY+.5}, ODUNLUK={x:-6.05,z:BOY+4.5}, SIS=6, GRY=.80, MASY=.78;
 export function mangalKur({T,g:av,doku,mat,ekle,kutu,torna,MT,Y}){
   const{koyu,ahsap,pirinc,porse}=MT,sabit=new T.Group();av.add(sabit);const E=Y.E;
@@ -24,7 +24,8 @@ export function mangalKur({T,g:av,doku,mat,ekle,kutu,torna,MT,Y}){
   // ── Buzdolabı ──
   const dg=new T.Group();dg.position.set(DOLAP.x,0,DOLAP.z);dg.userData.is='dolap';av.add(dg);const mint=mat('#7fb8a8',{roughness:.3,envMapIntensity:.8}),ak=mat('#eef1ef',{roughness:.4,emissive:'#cfe6ff',emissiveIntensity:0}),G=new T.Group();dg.add(G);
   kutu(.72,1.62,.03,mint,0,.86,-.3,G);for(const e of[-1,1])kutu(.03,1.62,.6,mint,e*.345,.86,0,G);kutu(.72,.03,.6,mint,0,1.665,0,G);kutu(.72,.03,.6,mint,0,.06,0,G);kutu(.66,1.56,.02,ak,0,.86,-.27,G).castShadow=false;for(const y of[.45,.82,1.2])kutu(.64,.014,.5,ak,0,y,0,G).castShadow=false;for(const a of[-1,1])for(const b of[-1,1])E(new T.CylinderGeometry(.02,.02,.05,8),pirinc,a*.3,.025,b*.24,G);
-  for(let i=0;i<6;i++){const q=Y.malzeme(i+1);q.scale.setScalar(.72);q.position.set(i%2?.16:-.16,[.46,.83,1.21][i>>1]+.01,.02);dg.add(q)}
+  const RAFT=new T.Group();dg.add(RAFT); // kapak kapalıyken içi çizilmez
+  for(let i=0;i<6;i++){const q=Y.malzeme(i+1);q.scale.setScalar(.72);q.position.set(i%2?.16:-.16,[.46,.83,1.21][i>>1]+.01,.02);RAFT.add(q);topla(T,q)}
   const kapi=new T.Group();kapi.position.set(-.36,0,.31);dg.add(kapi);kutu(.72,1.62,.05,mint,.36,.86,0,kapi);kutu(.66,1.5,.03,ak,.36,.86,-.03,kapi).castShadow=false;kutu(.03,.34,.04,pirinc,.66,1.0,.05,kapi).castShadow=false;kutu(.2,.045,.01,pirinc,.36,1.5,.03,kapi).castShadow=false;birlestir(T,G);
   // ── Şiş takımı ──
   const TAK=new T.Group();av.add(TAK);let tak='',M={ates:0,tur:0,asama:0,n:0},SL=[],asT=0,dolU=0,mU=0;
@@ -34,7 +35,7 @@ export function mangalKur({T,g:av,doku,mat,ekle,kutu,torna,MT,Y}){
   const ODY=odn.children.map(q=>q.position.clone()),yum=(a,b,x)=>{const q=Math.min(1,Math.max(0,(x-a)/(b-a)));return q*q*(3-2*q)};
   /** kare: sap {u, tur}: şişleme (0–1) · diz: odun dizme (0–1) · dolapAc · yelpaze */
   const kare=(t,dt,{sap=null,diz=-1,dolapAc=false,yelpaze=0})=>{asT+=dt;
-    dolU+=((dolapAc?1:0)-dolU)*Math.min(1,6*dt);kapi.rotation.y=-1.75*dolU;ak.emissiveIntensity=.55*dolU;
+    dolU+=((dolapAc?1:0)-dolU)*Math.min(1,6*dt);kapi.rotation.y=-1.75*dolU;RAFT.visible=dolU>.004;ak.emissiveIntensity=.55*dolU;
     if(diz>=0)odn.visible=true;odn.children.forEach((q,i)=>{const k=diz<0?1:yum(0,1,(diz*8-i)/.62),p=ODY[i];q.visible=k>0;q.position.set(p.x*(.5+.5*k),.96+(p.y-.96)*k+.05*Math.sin(k*Math.PI),.58+(p.z-.58)*k)});
     koz.visible=M.ates>=2;mU+=((M.ates==3?1:M.ates==2?.45:0)-mU)*Math.min(1,(M.ates==2?.35:1.2)*dt);const par=1+.10*Math.sin(t*3)+.5*yelpaze*Math.abs(Math.sin(t*9));kozM.color.setRGB(Math.min(1.7,mU*1.35*par),Math.min(1.5,mU*1.2*par),mU);
     for(const q of alev){const u=q.userData,v=M.ates==2?1:M.ates==3?.16+.5*yelpaze*Math.abs(Math.sin(t*9+u.f)):0;u.v=(u.v||0)+(v-(u.v||0))*Math.min(1,(M.ates==2?.22+.5*Math.max(0,1-Math.abs(u.x-.06)*3):2)*dt);q.visible=u.v>.03;const b=u.b*u.v*(1+.24*Math.sin(t*9+u.f)+.14*Math.sin(t*17+u.f*2));q.scale.set(.2*(.5+.5*u.v),b,1);q.position.set(u.x+.014*Math.sin(t*5+u.f),.66,.05*Math.sin(u.f*3))}
@@ -43,5 +44,5 @@ export function mangalKur({T,g:av,doku,mat,ekle,kutu,torna,MT,Y}){
     const a=sap?1:M.asama;kur_(a?sap?`${sap.tur}/0/6`:`${M.tur}/${M.asama==3?1:0}/${M.n}`:'');
     SL.forEach((s,i)=>{const[x,y,z]=yer(a,i),ine=a==2?yum(0,.35,asT-i*.03):1;s.visible=!sap||i<Math.floor(sap.u*6+.06);s.position.set(x,y+.05*(1-ine),z);s.rotation.z=a==2?Math.PI*(Math.floor((asT+i*.25)/4)+Math.min(1,((asT+i*.25)%4)/.5)):0});
     return mU};
-  birlestir(T,sabit);durum(M);
+  birlestir(T,sabit);topla(T,sabit);durum(M);
   return{durum,kare,isi:()=>mU,mangal:mg}}

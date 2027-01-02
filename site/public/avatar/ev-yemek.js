@@ -1,7 +1,8 @@
 // Avludaki yemek masası (Burak, 2 Ocak 2027: "herkesin tabağına ayrı servis; bardaklar ve tabaklar masada hazır bekler. 5 kişilik yeter").
 // Tabaktakiler ORT.mangal.p'dedir: beşer bit, et türü (3) + közlenmiş biber (1) + domates (1). Yenen lokmayı oturan kişi taşır.
-import {YEMEK,YEMEKYER} from './ev-oda.js?v=10';
-import {birlestir} from './ev-avlu.js?v=4';
+import {YEMEK,YEMEKYER} from './ev-oda.js?v=11';
+import {birlestir} from './ev-avlu.js?v=5';
+import {yak} from './ev-hal.js?v=4';
 export const ILKYER=27, tabak=v=>({et:v&7,bi:v>>3&1,to:v>>4&1}), tabakYaz=q=>q.et|q.bi<<3|q.to<<4;
 export function yemekKur({T,g:av,doku,mat,kutu,torna,MT,Y,ayran}){
   const{koyu,ahsap,porse}=MT,E=Y.E,g=new T.Group();g.position.set(YEMEK.x,0,YEMEK.z);g.userData.is='yemek';av.add(g);const s=new T.Group();g.add(s);s.rotation.y=Math.PI/2;/* uzun kenar z boyunca */const ta=new T.Group();g.add(ta);const{en,boy,y}=YEMEK;
@@ -25,6 +26,6 @@ export function yemekKur({T,g:av,doku,mat,kutu,torna,MT,Y,ayran}){
   const dunya=(i,ad)=>TAB[i][ad=='bardak'?'b':'t'].getWorldPosition(new T.Vector3());
   /** L[i]: {yenen, ay (0–5), elde (bardak elde), catal (çatal elde), dol} · dok: testiyi tutan {p,y,e,b} · sis: servis tepsisinde bekleyen [tür, adet] */
   const kare=(P,L,varT,dok,sis)=>{P.forEach((v,i)=>{const B=TAB[i],q=L[i]||{},k=v+'/'+(q.yenen||0);if(B.k!=k){B.k=k;B.L.clear();const a=tabak(v);Y.lokmalar(Y.tabakta(a.et,a.bi,a.to),q.yenen||0,B.L)}B.c.visible=!q.catal;B.b.visible=!q.elde;const d=q.dol??(q.ay||0)/5;if(B.d!==d){B.d=d;B.b.userData.dolu(d)}});
-    testi.visible=varT;if(dok){testi.position.lerp(dok.p,.3);testi.rotation.y+=Math.atan2(Math.sin(dok.y-testi.rotation.y),Math.cos(dok.y-testi.rotation.y))*.5;testi.rotation.z+=(-dok.e-testi.rotation.z)*.3;akis.visible=!!dok.b;if(dok.b){const u=testi.localToWorld(new T.Vector3(.075,.262,0)),h=Math.max(.02,u.y-dok.b.y);akis.position.set((u.x+dok.b.x)/2,dok.b.y+h/2,(u.z+dok.b.z)/2);akis.scale.y=h}}else{testi.position.lerp(TEV,.16);testi.rotation.y*=.85;testi.rotation.z*=.75;akis.visible=false}
+    testi.visible=varT;if(dok){testi.position.lerp(dok.p,yak(.3));testi.rotation.y+=Math.atan2(Math.sin(dok.y-testi.rotation.y),Math.cos(dok.y-testi.rotation.y))*yak(.5);testi.rotation.z+=(-dok.e-testi.rotation.z)*yak(.3);akis.visible=!!dok.b;if(dok.b){const u=testi.localToWorld(new T.Vector3(.075,.262,0)),h=Math.max(.02,u.y-dok.b.y);akis.position.set((u.x+dok.b.x)/2,dok.b.y+h/2,(u.z+dok.b.z)/2);akis.scale.y=h}}else{testi.position.lerp(TEV,yak(.16));testi.rotation.y*=1-yak(.15);testi.rotation.z*=1-yak(.25);akis.visible=false}
     const sk=sis&&sis[1]>0?sis.join():'';tep.visible=!!sk;if(sk!=tsK){tsK=sk;ts.clear();if(sk)for(let i=0;i<sis[1];i++){const q=Y.sisler(sis[0],1);q.rotation.y=Math.PI/2;q.position.set(0,.03+(i/3|0)*.03,-.05+(i%3)*.05);q.scale.setScalar(.8);ts.add(q)}}};
   return{kare,g,yer:dunya,kulp:()=>{testi.updateMatrixWorld(true);return{p:testi.localToWorld(new T.Vector3(-.115,.17,0)),a:new T.Vector3(0,1,0).transformDirection(testi.matrixWorld)}}}}

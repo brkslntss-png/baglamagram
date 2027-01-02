@@ -1,5 +1,6 @@
 // Saz evinin çiğköfte sofrası: bez, yoğurma tepsisi, marullu tabak, ayran testisi, bardak, lokma.
 // Durum: 0 yoğrulacak, 1 yoğruldu (tepside), 2 sofrada (tabakta). Kimin ne yaptığını ev.js bilir.
+import {yak} from './ev-hal.js?v=4';
 export const ADET=18, SURE=120, ETSN=50; // yoğurma süresi ve etin konduğu saniye: 0–4 su, 4–12 salça, isot, baharat, soğan; sonra bulgur azar azar
 export function sofraKur({T,kok,doku,mat,ekle,torna,SOFRA,porse}){
   let to=11;const ras=()=>(to=to*16807%2147483647)/2147483647;
@@ -101,7 +102,7 @@ export function sofraKur({T,kok,doku,mat,ekle,torna,SOFRA,porse}){
     ibrik,
     /** yon: yoğuranın yönü ya da null; u: geçen saniye (0–120). Tepsi ona yaklaşır ve döner. Yerler dünyada: hamur, tepsi, bulgur, et, baharat */
     kare:(yon,t,u=0)=>{if(D==1)u=SURE;const say=`${D},${u|0}`,y01=(a,b)=>{const q=Math.min(1,Math.max(0,(u-a)/(b-a)));return q*q*(3-2*q)};
-      const hx=yon?yon[0]*.20:0,hz=yon?yon[1]*.20:0;tepsi.position.x+=(hx-tepsi.position.x)*.12;tepsi.position.z+=(hz-tepsi.position.z)*.12;if(yon){const h=Math.atan2(yon[0],yon[1]);tepsi.rotation.y+=Math.atan2(Math.sin(h-tepsi.rotation.y),Math.cos(h-tepsi.rotation.y))*.14}
+      const hx=yon?yon[0]*.20:0,hz=yon?yon[1]*.20:0;tepsi.position.x+=(hx-tepsi.position.x)*yak(.12);tepsi.position.z+=(hz-tepsi.position.z)*yak(.12);if(yon){const h=Math.atan2(yon[0],yon[1]);tepsi.rotation.y+=Math.atan2(Math.sin(h-tepsi.rotation.y),Math.cos(h-tepsi.rotation.y))*yak(.14)}
       const ez=y01(4,11),pic=yon&&u>=4?1:0,a=pic?Math.sin(t*5.5):0,bu=1-y01(12,106),bt=Math.pow(bu,.7);
       // malzemeler ezmeye karışır, bulgur azar azar eksilir
       for(const[m,k]of[[SAL,1-y01(4,9)],[BAH,1-y01(4,8)],[ISO,1-y01(4,10.5)],[SOG,1-y01(5,11)]]){m.visible=k>.02&&D<1;m.scale.set(.5+.5*k,Math.max(.02,k),.5+.5*k)}
@@ -116,5 +117,5 @@ export function sofraKur({T,kok,doku,mat,ekle,torna,SOFRA,porse}){
       const h=d(.02,.135);return[h[0],h[1],SOFRA.x+tepsi.position.x,SOFRA.z+tepsi.position.z,d(-.07,-.13),d(-.186,.06),d(.045,.155)]},
     suAkis:(p,q)=>{suA.visible=!!p;if(!p)return;const a=S.worldToLocal(p.clone()),b=S.worldToLocal(q.clone()),h=Math.max(.02,a.y-b.y);suA.position.set((a.x+b.x)/2,b.y+h/2,(a.z+b.z)/2);suA.scale.y=h},
     // testi: p dünyada yer (yoksa sofradaki yerine döner), y yön, e eğim; bardağa b'ye kadar akar
-    testiYer:(p,y=0,e=0,b=null)=>{if(p){P.copy(p).sub(S.position);testi.position.lerp(P,.3)}else testi.position.lerp(EV,.15);testi.rotation.y+=((p?y:0)-testi.rotation.y)*(p?1:.15);testi.rotation.z+=(-e-testi.rotation.z)*.3;akis.visible=!!b;if(b){const u=new T.Vector3(.075,.262,0);testi.updateMatrixWorld(true);testi.localToWorld(u);S.worldToLocal(u);const v=S.worldToLocal(b.clone()),h=Math.max(.02,u.y-v.y);akis.position.set((u.x+v.x)/2,v.y+h/2,(u.z+v.z)/2);akis.scale.y=h}},
+    testiYer:(p,y=0,e=0,b=null)=>{if(p){P.copy(p).sub(S.position);testi.position.lerp(P,yak(.3))}else testi.position.lerp(EV,yak(.15));testi.rotation.y+=((p?y:0)-testi.rotation.y)*(p?1:yak(.15));testi.rotation.z+=(-e-testi.rotation.z)*yak(.3);akis.visible=!!b;if(b){const u=new T.Vector3(.075,.262,0);testi.updateMatrixWorld(true);testi.localToWorld(u);S.worldToLocal(u);const v=S.worldToLocal(b.clone()),h=Math.max(.02,u.y-v.y);akis.position.set((u.x+v.x)/2,v.y+h/2,(u.z+v.z)/2);akis.scale.y=h}},
     kulp:()=>{testi.updateMatrixWorld(true);return{p:testi.localToWorld(new T.Vector3(-.115,.17,0)),a:new T.Vector3(0,1,0).transformDirection(testi.matrixWorld)}}}}

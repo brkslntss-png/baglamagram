@@ -1,13 +1,13 @@
 // Saz evinin etkinlikleri (Burak, 2 Ocak 2027): halay, közde mısır, kahve ve fal, mangal, yemek masası (dürüm, çatal, ayran), kedi, kolonya, hediye, salıncak.
 // Herkesin tek bir "elindeki iş"i vardır: k.is=[tür, veri]; ağda 4+11 bit gider (ev-hal.js). Ortak şeyler W'dedir (ev.js), sayaçlıdır.
 import {t} from './dil.js';
-import {it,YER,EN,BOY,MEYDAN,MANGAL,TEZGAH,SALINCAK,OCAK,SACAYAK,SACY,YEMEK,YEMEKYER} from './ev-oda.js?v=10';
-import {esyaKur,KEBAP,HEDIYE} from './ev-esya.js?v=4';
-import {mangalKur,DOLAP,ODUNLUK,SIS,GRY,MASY} from './ev-mangal.js?v=4';
-import {yemekKur,tabak,tabakYaz,ILKYER} from './ev-yemek.js?v=3';
-import {S16,esle} from './ev-ses.js?v=3';
-import {kediKur} from './ev-kedi.js?v=4';
-import {HALAY,vurus,adim,halka} from './ev-halay.js?v=3';
+import {it,YER,EN,BOY,MEYDAN,MANGAL,TEZGAH,SALINCAK,OCAK,SACAYAK,SACY,YEMEK,YEMEKYER} from './ev-oda.js?v=11';
+import {esyaKur,KEBAP,HEDIYE} from './ev-esya.js?v=5';
+import {mangalKur,DOLAP,ODUNLUK,SIS,GRY,MASY} from './ev-mangal.js?v=5';
+import {yemekKur,tabak,tabakYaz,ILKYER} from './ev-yemek.js?v=4';
+import {S16,esle} from './ev-ses.js?v=4';
+import {kediKur} from './ev-kedi.js?v=5';
+import {HALAY,vurus,adim,halka} from './ev-halay.js?v=4';
 export const IS={HALAY:1,MISIR:2,KAHVE:3,DURUM:4,CATAL:5,BARDAK:6,IKRAM:7,MALZEME:8,KEDI:9,KUTU:10,ODUN:11,SIS:12}; // BARDAK (6) artık kullanılmaz: ayran bardağı masada durur
 // Gizli hareketler: ev.js HAREKET dizisinin sonuna bu sırayla eklenir (ağdaki sayı değişmesin, sona eklenir)
 export const EKHAR=[['isir',1.9],['yudum',2.6],['sapla',10.2],['uzan',1.3],['kolonya',4.2],['it',1.1],['sallan',1.2],['sev',3],['kap',1.3],['doldur',3.4],['yelle',4],['koy',1.2]].map(([a,s])=>[a,s,()=>({})]);

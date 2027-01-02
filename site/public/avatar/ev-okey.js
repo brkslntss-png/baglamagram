@@ -1,20 +1,21 @@
 // Saz evinde okey: 4 tabure, boş yerlere Dayı, Kalfa, Usta oturur. Kurallar ev-okey-kural.js'te; her telefon aynı eli kendi yürütür.
 // Ağda yalnız dağıtım (sayaç, tohum, oturan insanlar) ve kişinin son hamlesi gider (ev.js: okey taburesinde x ve z'nin artan basamakları).
 import {t} from './dil.js';
-import {OKEY} from './ev-oda.js?v=10';
-import {paket,coz,yerYaz,yeniMi,artir} from './ev-hal.js?v=3';
-import {dagit,renk,sayi,deger,akil,cek,at,biter,istaka} from './ev-okey-kural.js?v=3';
+import {OKEY} from './ev-oda.js?v=11';
+import {topla} from './ev-avlu.js?v=5';
+import {paket,coz,yerYaz,yeniMi,artir} from './ev-hal.js?v=4';
+import {dagit,renk,sayi,deger,akil,cek,at,biter,istaka} from './ev-okey-kural.js?v=4';
 const RENK=['#1f4fa8','#c22a22','#1d1d1f','#c98a12'],ILK=17,BX=[4,8,16,4,4],BZ=[8,1,1,7,4,15],IMZA=11,MY=.62;
 const BOT=[['Dayı',{c:'e',ten:'#a86b43',sac:'kisa',sacrenk:'#8e8a86',sakal:'gur',biyik:'pala',sakalrenk:'#e6e3de',kas:'kalin',bas:'kasketduz',basrenk:'#5a5f6b',ust:'yelek',k1:'#3a2c24',altg:'pantolon',yuztip:'uzun',buruntip:'kemerli',goz:'dusuk',gozrenk:'#2e1c10',kilo:.6,agiz:'tebessum',ayak:'cizme'}],['Kalfa',{c:'e',sac:'kisa',bas:'kasket',ust:'gomlek',k1:'#3f6b48',biyik:'dolgun',altg:'pantolon'}],['Usta',{c:'e',sac:'kisa',bas:'fes',ust:'cepken',k1:'#2d3b6f',altg:'potur',biyik:'dolgun',sakal:'kisa'}]];
 export function okeyKur({T,O,KISI,ben,C,kok}){
   const g=new T.Group();g.position.set(OKEY.x,0,OKEY.z);O.oda.add(g);g.userData.is='okey';const{koyu,ahsap}=O.MT,yesil=O.mat('#2c6a4a',{roughness:1}),E=(...a)=>{const q=O.ekle(...a);q.castShadow=false;return q};
   O.torna([[0,0],[.26,0],[.26,.02],[.07,.05],[.04,.12],[.06,.3],[.04,.44],[.11,.55],[0,.55]],koyu,0,0,0,g);O.kutu(.96,.04,.96,ahsap,0,.575,0,g);O.kutu(.98,.014,.98,koyu,0,.555,0,g);O.kutu(.86,.006,.86,yesil,0,.598,0,g);
   const YON=[[1,0],[0,-1],[-1,0],[0,1]],aci=YON.map(([a,b])=>Math.atan2(a,b));
-  for(const[a,b]of YON){const s=new T.Group();s.position.set(a*.84,0,b*.84);g.add(s);for(const e of[1,-1])for(const f of[1,-1])O.ekle(new T.CylinderGeometry(.016,.022,.34,8),koyu,e*.115,.165,f*.115,s);O.ekle(new T.CylinderGeometry(.165,.155,.035,24),ahsap,0,.335,0,s);O.ekle(new T.CylinderGeometry(.16,.165,.045,24),O.MT.minderM||yesil,0,.372,0,s)}
+  for(const[a,b]of YON){const s=new T.Group();s.position.set(a*.84,0,b*.84);g.add(s);for(const e of[1,-1])for(const f of[1,-1])O.ekle(new T.CylinderGeometry(.016,.022,.34,8),koyu,e*.115,.165,f*.115,s);O.ekle(new T.CylinderGeometry(.165,.155,.035,24),ahsap,0,.335,0,s);O.ekle(new T.CylinderGeometry(.16,.165,.045,24),O.MT.minderM||yesil,0,.372,0,s);topla(T,s)}
   // taşlar: yüzü bir kez çizilir
   const kre=O.mat('#f3ecd9',{roughness:.35}),tg=new T.BoxGeometry(.034,.046,.012),YUZ={};const yuzM=t_=>YUZ[t_]||(YUZ[t_]=(()=>{const d=O.doku(68,92,(x,w,h)=>{x.fillStyle='#f6f0df';x.fillRect(0,0,w,h);yaz(x,w,h,t_)});return[kre,kre,kre,kre,O.mat('#fff',{map:d,roughness:.35}),kre]})());
   const yaz=(x,w,h,t_)=>{x.textAlign='center';x.textBaseline='middle';if(t_>103){x.fillStyle='#1d7a4a';x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=(i%2?.17:.40)*w;x.lineTo(w/2+Math.cos(a)*r,h*.46+Math.sin(a)*r)}x.fill();return}x.fillStyle=RENK[renk(t_)];x.font=`800 ${w*.66|0}px Figtree,system-ui`;x.fillText(sayi(t_),w/2,h*.40);x.beginPath();x.arc(w/2,h*.80,w*.10,0,7);x.fill()};
-  const sirt=new T.InstancedMesh(tg,kre,64),mm=new T.Matrix4(),qq=new T.Quaternion(),eu=new T.Euler();sirt.frustumCulled=false;g.add(sirt);const IST=YON.map(([a,b],i)=>{const s=new T.Group();s.rotation.y=aci[i];s.position.set(a*.36,.602,b*.36);g.add(s);E(new T.BoxGeometry(.60,.010,.094),koyu,0,.005,.010,s);E(new T.BoxGeometry(.60,.034,.046),koyu,0,.017,-.026,s);for(const[y,z]of[[.030,-.005],[.056,-.049]]){const q=E(new T.BoxGeometry(.60,.046,.006),koyu,0,y,z-.006,s);q.rotation.x=-.32}for(const e of[-1,1])E(new T.BoxGeometry(.010,.060,.094),koyu,e*.303,.03,.002,s);return s});
+  const sirt=new T.InstancedMesh(tg,kre,64),mm=new T.Matrix4(),qq=new T.Quaternion(),eu=new T.Euler();sirt.frustumCulled=false;g.add(sirt);const IST=YON.map(([a,b],i)=>{const s=new T.Group();s.rotation.y=aci[i];s.position.set(a*.36,.602,b*.36);g.add(s);E(new T.BoxGeometry(.60,.010,.094),koyu,0,.005,.010,s);E(new T.BoxGeometry(.60,.034,.046),koyu,0,.017,-.026,s);for(const[y,z]of[[.030,-.005],[.056,-.049]]){const q=E(new T.BoxGeometry(.60,.046,.006),koyu,0,y,z-.006,s);q.rotation.x=-.32}for(const e of[-1,1])E(new T.BoxGeometry(.010,.060,.094),koyu,e*.303,.03,.002,s);topla(T,s);return s});
   const acik=new T.Group();g.add(acik);
   // Istakadaki göz (0–14 arka kat, 15–29 ön kat) → masadaki yer
   const SLOT=(p,i)=>{const s=aci[p],u=((i%15)-7)*.0385,ar=i<15,r=.36+(ar?-.039:.006),y=.602+(ar?.060:.035);return[Math.cos(s)*u+Math.sin(s)*r,y,-Math.sin(s)*u+Math.cos(s)*r]};

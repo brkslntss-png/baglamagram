@@ -1,7 +1,19 @@
 // Saz evinin avlusu (Burak, 2 Ocak 2027): kapıdan çıkılır. Taş döşeme ve duvarlar, kuyu, çardaklı sedir, dut ağacında salıncak.
 // Duvarlar tek yüzlüdür (ev-oda.js gibi). Kımıldamayan parçalar malzemeye göre birleştirilir: telefonda az çizim.
-import {AVLU,CARDAK,MEYDAN,KUYU,SALINCAK,AGAC,KAPIX,EN,BOY} from './ev-oda.js?v=10';
+import {AVLU,CARDAK,MEYDAN,KUYU,SALINCAK,AGAC,KAPIX,EN,BOY} from './ev-oda.js?v=11';
 /** Bir grubun durağan ağlarını malzeme başına tek ağda toplar (userData.ayri olanlar kalır) */
+/** Kımıldamayan parçaları malzemeye göre tek çizimde toplar; görüntü aynı kalır (gölge ayarı, saydamlar ve userData taşıyan, yani dokunulan ya da oynayan parçalar olduğu gibi durur) */
+export function topla(T,g){g.updateMatrixWorld(true);const ters=new T.Matrix4().copy(g.matrixWorld).invert(),H=new Map();
+  const koy=(q,mt,a,n)=>{const k=[mt.uuid,q.castShadow,q.receiveShadow,q.renderOrder].join();if(!H.has(k))H.set(k,[]);H.get(k).push({q,mt,a,n})};
+  const gez=p=>{for(const q of p.children){if(Object.keys(q.userData).length||!q.visible)continue;if(!q.isMesh){if(q.isGroup)gez(q);continue}const G=q.geometry,M=[].concat(q.material);
+    if(q.isInstancedMesh||q.isSkinnedMesh||q.children.length||M.some(m=>m.transparent||!m.visible)||Object.keys(G.attributes).some(a=>!/^(position|normal|uv)$/.test(a))||!G.attributes.uv)continue;
+    const top=(G.index||G.attributes.position).count;if(Array.isArray(q.material))for(const r of G.groups)koy(q,M[r.materialIndex],r.start,r.count);else koy(q,M[0],0,top)}};gez(g);
+  const giden=new Set(),yeni=[],tek=new Set();for(const L of H.values())if(L.length<2)tek.add(L[0].q);
+  for(const L of H.values()){const S=L.filter(e=>!tek.has(e.q)||Array.isArray(e.q.material));if(S.length<2&&!Array.isArray(S[0]?.q.material))continue;const P=[],N=[],U=[],I=[],v=new T.Vector3(),m=new T.Matrix4(),nm=new T.Matrix3();
+    for(const{q,a,n}of S){const G=q.geometry,A=G.attributes,es=new Map();m.multiplyMatrices(ters,q.matrixWorld);nm.getNormalMatrix(m);const ay=m.determinant()<0,ix=i=>{const j=G.index?G.index.getX(i):i;if(!es.has(j)){es.set(j,P.length/3);v.fromBufferAttribute(A.position,j).applyMatrix4(m);P.push(v.x,v.y,v.z);v.fromBufferAttribute(A.normal,j).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);U.push(A.uv.getX(j),A.uv.getY(j))}return es.get(j)};
+      for(let i=a;i<a+n;i+=3){const x=ix(i),y=ix(i+1),z=ix(i+2);ay?I.push(x,z,y):I.push(x,y,z)}giden.add(q)}
+    const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(P,3));b.setAttribute('normal',new T.Float32BufferAttribute(N,3));b.setAttribute('uv',new T.Float32BufferAttribute(U,2));b.setIndex(I);const o=S[0].q,q=new T.Mesh(b,S[0].mt);q.castShadow=o.castShadow;q.receiveShadow=o.receiveShadow;q.renderOrder=o.renderOrder;yeni.push(q)}
+  for(const q of giden)q.removeFromParent();if(yeni.length)g.add(...yeni)}
 export function birlestir(T,g){g.updateMatrixWorld(true);const ters=new T.Matrix4().copy(g.matrixWorld).invert(),H=new Map(),sil=[];
   g.traverse(q=>{if(!q.isMesh||q.isInstancedMesh||Array.isArray(q.material))return;for(let p=q;p&&p!==g;p=p.parent)if(p.userData.ayri)return;const k=q.material.uuid+(q.castShadow?1:0)+(q.userData.yer?2:0);if(!H.has(k))H.set(k,{m:q.material,c:q.castShadow,yer:q.userData.yer,L:[]});H.get(k).L.push(q);sil.push(q)});
   for(const q of sil)q.parent.remove(q);

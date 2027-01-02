@@ -183,6 +183,8 @@ const S={
 "Pembe": ["Pink", "Rosa", "Розовый"],
 "Oturup çal": ["Sit and play", "Hinsetzen und spielen", "Сесть и играть"],
 "Etkinlik": ["Activities", "Aktivitäten", "Занятия"],
+"Yancı sandalyesi": ["Onlooker's chair", "Zuschauerstuhl", "Стул зрителя"],
+"Oyun başlamış. Tahtayı yeni oyunda görürsün.": ["The game has already started. You'll see the board from the next game.", "Das Spiel läuft schon. Das Brett siehst du ab dem nächsten Spiel.", "Игра уже идёт. Доску увидишь со следующей партии."],
 "Yazı yaz": ["Write", "Schreiben", "Написать"],
 "Koltuk": ["Sofa", "Sofa", "Диван"],
 "Minder": ["Floor cushion", "Sitzkissen", "Подушка"],

@@ -1,6 +1,6 @@
 // Saz evinin elde tutulan ve sofraya konan eşyaları: kebap şişleri, dürüm, çatal tabağı, odun, mısır, cezve, fincan, kolonya, hediye kutusu, mendil.
 // Elde tutulanların uzun ekseni yerel z'dir (avucun kavradığı eksen; yukarısı başparmak tarafı).
-import {birlestir} from './ev-avlu.js?v=4';
+import {birlestir,topla} from './ev-avlu.js?v=5';
 // Kimlikler sıralıdır, sona eklenir (ağda 3 bit: 1–6)
 export const KEBAP=['','Patlıcan kebabı','Haşhaş kebabı','Sade kıyma','Biber şiş','Domates şiş','Küşleme'];
 export const HEDIYE=['Nazar boncuğu','Menekşe','Çaydanlık','Gaz lambası','Kelaynak biblosu','Def'];
@@ -55,7 +55,7 @@ export function esyaKur({T,doku,mat,ekle,torna,MT}){
   const lokmalar=(L,yenen,u)=>{const kal=L.slice(yenen),e=L.find(q=>q[0]!=4&&q[0]!=5);if(e){const y=L.slice(0,yenen).filter(q=>q[0]==e[0]).length;if(y<5)u.add(etTabak(e[0],y))}for(const[tur,i]of kal){
     if(tur==4){const q=E(bibG,bib[1],-.078-i*.021,.024+i*.004,.004-i*.006,u);q.rotation.x=Math.PI/2;q.scale.set(.0125,.042,.0125)}
     if(tur==5)E(topG,dom[1],.086,.030,-.050+i*.052,u,i).scale.set(.025,.023,.025)}};
-  const catal=()=>{const g=new T.Group();E(new T.BoxGeometry(.007,.004,.13),celik,0,0,.0,g);E(new T.BoxGeometry(.022,.003,.022),celik,0,0,.075,g);for(let i=0;i<4;i++)E(new T.BoxGeometry(.0028,.003,.032),celik,-.0095+i*.0063,0,.10,g);const l=E(topG,et[1],0,.006,.112,g);l.scale.setScalar(.014);g.userData.lokma=l;return g};
+  const catal=()=>{const g=new T.Group();E(new T.BoxGeometry(.007,.004,.13),celik,0,0,.0,g);E(new T.BoxGeometry(.022,.003,.022),celik,0,0,.075,g);for(let i=0;i<4;i++)E(new T.BoxGeometry(.0028,.003,.032),celik,-.0095+i*.0063,0,.10,g);const l=E(topG,et[1],0,.006,.112,g);l.scale.setScalar(.014);l.userData.ayri=1;g.userData.lokma=l;topla(T,g);return g};
   // ── Odun ──
   const cakmak=()=>{const g=new T.Group();E(new T.BoxGeometry(.020,.026,.10),mat('#c0212b',{roughness:.3}),0,0,0,g);E(new T.CylinderGeometry(.0045,.0045,.09,10),celik,0,.004,.095,g,0,Math.PI/2);E(new T.BoxGeometry(.008,.014,.018),koyu,0,-.018,.02,g);return g};
   const kabM=mat('#fff',{roughness:1,map:doku(64,128,(x,w,h)=>{x.fillStyle='#5f4430';x.fillRect(0,0,w,h);for(let i=0;i<60;i++){x.fillStyle=ras()<.5?'#3d2a1d55':'#8a694a55';x.fillRect(ras()*w,ras()*h,2+ras()*4,10+ras()*34)}})}),kesM=mat('#c99f6a',{roughness:.9});
