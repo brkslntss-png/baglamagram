@@ -51,7 +51,8 @@ export async function beden({T,kur,S,OL,agizlar=[],tut=false,eller=false}){
   // alkış: [eller açık, eller birleşik]
   const CIRP={};for(const e of[1,-1])CIRP[e>0?'L':'R']=[uzuv(...kolRest(e),yon(e*.24,-.86,.42),yon(-e*.42,.52,.84)),uzuv(...kolRest(e),yon(e*.20,-.86,.42),yon(-e*.80,.50,.72))];
   const YAP=1.12; // bir tam adım döngüsünde alınan yol (m)
-  const poz={koltuk:0,otur:0,kalp:0,uzan:0,dusun:0,kol:null,el:null,tut:null,basZ:0,alkis:0,vur:0,bacak:null,adim:0,siddet:0,egil:0,basY:0,basX:0};
+  const poz={koltuk:0,otur:0,kalp:0,uzan:0,dusun:0,kol:null,el:null,tut:null,basZ:0,alkis:0,vur:0,bacak:null,adim:0,siddet:0,egil:0,basY:0,basX:0,yumus:1}; // yumus: kolların yeni poza bu karede ne kadar geçtiği (1: hemen)
+  const ONCE={}; // kolların önceki karedeki açıları
   const tmp=Q(),tv=V(),TOPUK=[V(0,-.42,-.28),V(0,-.42,.62)];
   // Koltuk: kalça yüksekliği ve gerisi (avatar birimi), kolların oturuştaki yeri (eller dizin üstünde)
   const KALCA=2.62, GERI=1.50, B1=1.60, B2=1.60;
@@ -69,7 +70,7 @@ export async function beden({T,kur,S,OL,agizlar=[],tut=false,eller=false}){
   const tutus=()=>{if(!eller)return;let hal='';for(const n of['L','R']){const h=poz.tut?.[n],ac=h&&(h.guc??1)>.02?h.el:null;if(ac)hal+=n;for(const t in EL[n])EL[n][t].g.visible=t==ac;if(!ac)continue;const e=n=='L'?1:-1;
       bd.updateMatrixWorld(true);const I=new T.Matrix4().copy(gog.matrixWorld).invert(),nokta=p=>p.isVector3?p.clone().applyMatrix4(I).add(gog.userData.y):V(...p),eks=a=>a.isVector3?a.clone().transformDirection(I):V(...a).normalize();
       const hedef=nokta(h.p),A=eks(h.a);if(h.p2){hedef.lerp(nokta(h.p2),h.u);A.lerp(eks(h.a2||h.a),h.u).normalize()}
-      const S=K['omz'+n].userData.y,U0=K['dir'+n].userData.y.clone().sub(S),G0=EL[n][ac].c,L1=U0.length(),L2=G0.length(),D=hedef.sub(S),u=kis(D.length(),.45,L1+L2-.01);D.normalize();
+      const S=K['omz'+n].userData.y,U0=K['dir'+n].userData.y.clone().sub(S),G0=EL[n][ac].c,L1=U0.length(),L2=G0.length(),D=hedef.sub(S),u=kis(D.length(),.95,L1+L2-.02);D.normalize();
       const P=V(e*(h.dis??.6),-1,h.geri??-.3);P.addScaledVector(D,-P.dot(D)).normalize();const a=(L1*L1+u*u-L2*L2)/(2*u),b=Math.sqrt(Math.max(0,L1*L1-a*a)),E=D.clone().multiplyScalar(a).addScaledVector(P,b),F=D.clone().multiplyScalar(u).sub(E).normalize();
       const qU=dq(U0.clone().normalize(),E.normalize()),qF=qU.clone();qF.premultiply(dq(G0.clone().normalize().applyQuaternion(qF),F));
       const z=V(0,0,1).applyQuaternion(qF);z.addScaledVector(F,-z.dot(F)).normalize();A.addScaledVector(F,-A.dot(F));if(A.lengthSq()>1e-4){A.normalize();qF.premultiply(Q().setFromAxisAngle(F,Math.atan2(V(0,0,0).crossVectors(z,A).dot(F),z.dot(A))))}
@@ -79,10 +80,10 @@ export async function beden({T,kur,S,OL,agizlar=[],tut=false,eller=false}){
     for(const e of[1,-1]){const n=e>0?'L':'R',a=f+(e>0?0:Math.PI),sa=Math.sin(a),ca=Math.cos(a),h=.43*sa*g+.05*g, d=(.10+.95*Math.pow(Math.max(0,ca),1.4))*g;
       const kq=Q().setFromAxisAngle(X,-h),zq=Q().setFromAxisAngle(X,d);K['kal'+n].quaternion.slerpQuaternions(kq,BAG['b'+n][0],o);K['diz'+n].quaternion.slerpQuaternions(zq,BAG['b'+n][1],o);
       K['bil'+n].quaternion.slerpQuaternions(Q().setFromAxisAngle(X,(h-d)*.8+.25*Math.max(0,-sa)*Math.max(0,ca)*g),BAG['a'+n],o);
-      const kol=Q().setFromAxisAngle(X,.36*sa*g+.02),dir=Q().setFromAxisAngle(X,-(.16+.20*Math.max(0,-sa))*g-.08);kol.premultiply(Q().setFromAxisAngle(V(0,0,1),e*-.03));
+      const on=-sa,kol=Q().setFromAxisAngle(X,-.40*on*g-.05*g+.02),dir=Q().setFromAxisAngle(X,-(.26+.30*yk(-.6,1,on))*g-.10);kol.premultiply(Q().setFromAxisAngle(V(0,0,1),e*(.035+.05*g)));dir.premultiply(Q().setFromAxisAngle(V(0,0,1),-e*.10*g*yk(-.2,1,on)));
       let A=K['omz'+n].quaternion.slerpQuaternions(kol,BAG['k'+n][0],o),B=K['dir'+n].quaternion.slerpQuaternions(dir,BAG['k'+n][1],o);if(e<0&&poz.kalp){A.slerp(KALP.R[0],poz.kalp);B.slerp(KALP.R[1],poz.kalp)}if(e<0)for(const[g2,P]of[[poz.uzan,UZAN.R],[poz.dusun,DUSUN.R]])if(g2){A.slerp(P[0],g2);B.slerp(P[1],g2)}}
     // bacak: dans adımı (ev-halay.js). [öne, yana, diz]
-    if(poz.bacak)for(const e of[1,-1]){const n=e>0?'L':'R',[h,yn,d]=poz.bacak[n];K['kal'+n].quaternion.setFromAxisAngle(V(0,0,1),e*yn).multiply(Q().setFromAxisAngle(X,-h));K['diz'+n].quaternion.setFromAxisAngle(X,d);K['bil'+n].quaternion.setFromAxisAngle(X,(h-d)*.85)}
+    if(poz.bacak)for(const e of[1,-1]){const n=e>0?'L':'R',[h,yn,d]=poz.bacak[n];const g=poz.bacak.g??1;K['kal'+n].quaternion.slerp(Q().setFromAxisAngle(V(0,0,1),e*yn).multiply(Q().setFromAxisAngle(X,-h)),g);K['diz'+n].quaternion.slerp(Q().setFromAxisAngle(X,d),g);K['bil'+n].quaternion.slerp(Q().setFromAxisAngle(X,poz.bacak.uc??(h-d)*.85),g)}
     kok.quaternion.setFromEuler(new T.Euler(.02*g,.07*Math.sin(f)*g,.025*Math.cos(f)*g));gog.quaternion.setFromEuler(new T.Euler(poz.egil+.03*g-.02*o,-.13*Math.sin(f)*g,-.03*Math.cos(f)*g));
     // yere basma: en alçaktaki ayak zeminde; otururken kalça postun üstünde
     kok.position.copy(kok.userData.y);kok.updateMatrixWorld(true);let alt=9;const ters=new T.Matrix4().copy(bd.matrixWorld).invert();for(const n of['L','R'])for(const t of TOPUK){tv.copy(t).applyMatrix4(K['bil'+n].matrixWorld).applyMatrix4(ters);alt=Math.min(alt,tv.y)}
@@ -90,10 +91,12 @@ export async function beden({T,kur,S,OL,agizlar=[],tut=false,eller=false}){
     if(poz.koltuk>0)koltuk(poz.koltuk);
     if(poz.kol)for(const n of['L','R'])if(poz.kol[n]){const k=uzuv(...kolRest(n=='L'?1:-1),yon(...poz.kol[n][0]),yon(...poz.kol[n][1]));K['omz'+n].quaternion.copy(k[0]);K['dir'+n].quaternion.copy(k[1])}
     // el: avuç verilen yere gider, dirsek aşağı ve dışa bükülür. [x,y,z] gövdenin dinlenme ölçüsünde, Vector3 ise dünyada
-    if(poz.el){bd.updateMatrixWorld(true);for(const n of['L','R']){const h=poz.el[n];if(!h)continue;const e=n=='L'?1:-1,w=h.isVector3?h.clone().applyMatrix4(new T.Matrix4().copy(gog.matrixWorld).invert()).add(gog.userData.y):V(...h),S=K['omz'+n].userData.y,L1=1.04,L2=1.20,D=w.sub(S),u=kis(D.length(),.35,L1+L2-.01);D.normalize();
+    if(poz.el){bd.updateMatrixWorld(true);for(const n of['L','R']){const h=poz.el[n];if(!h)continue;const e=n=='L'?1:-1,w=h.isVector3?h.clone().applyMatrix4(new T.Matrix4().copy(gog.matrixWorld).invert()).add(gog.userData.y):V(...h),S=K['omz'+n].userData.y,L1=1.04,L2=1.20,D=w.sub(S),u=kis(D.length(),eller?.85:.35,L1+L2-.01);D.normalize();
       const P=V(e*(poz.el.dis??.55),-1,poz.el.geri??-.25);P.addScaledVector(D,-P.dot(D)).normalize();const a=(L1*L1+u*u-L2*L2)/(2*u),b=Math.sqrt(Math.max(0,L1*L1-a*a)),d1=D.clone().multiplyScalar(a).addScaledVector(P,b),d2=D.clone().multiplyScalar(u).sub(d1),k=uzuv(...kolRest(e),d1.normalize(),d2.normalize()),g=poz.el.guc??1;K['omz'+n].quaternion.slerp(k[0],g);K['dir'+n].quaternion.slerp(k[1],g)}}
     if(poz.alkis)for(const n of['L','R']){const[a,b]=CIRP[n];K['omz'+n].quaternion.slerp(Q().slerpQuaternions(a[0],b[0],poz.vur),poz.alkis);K['dir'+n].quaternion.slerp(Q().slerpQuaternions(a[1],b[1],poz.vur),poz.alkis)}
     tutus();
+    // Kollar bir pozdan ötekine savrulmadan, omuz ve dirsekten dönerek geçer
+    for(const ad of['omzL','dirL','omzR','dirR']){const q=K[ad].quaternion,o=ONCE[ad];if(o&&poz.yumus<1)q.copy(o.slerp(q,poz.yumus));ONCE[ad]=(o||Q()).copy(q)}
     bd.updateMatrixWorld(true);const m=new T.Matrix4().copy(g0.matrixWorld).invert().multiply(gog.matrixWorld);tv.copy(BOYUN).sub(gog.userData.y).applyMatrix4(m);basG.position.copy(tv);
     tmp.setFromRotationMatrix(new T.Matrix4().extractRotation(m));basG.quaternion.copy(tmp).slerp(Q(),.5).multiply(Q().setFromEuler(new T.Euler(poz.basX,poz.basY,poz.basZ,'YXZ')))};
 
