@@ -1,7 +1,7 @@
 // Saz evinin odası (Burak, 30 Aralık 2026: "gerçek 3D olsun, yalnız x ekseninde gidip gelinmesin"). Ölçüler metre; y yukarı.
 // Duvarlar tek yüzlüdür: kamera duvarın dışına çıkınca duvar ve üstündekiler görünmez, oda hep açık kalır.
 // Gölgeler bir kez hesaplanır (ışık ve eşya kımıldamaz); avatarların altında yumuşak leke vardır.
-import {sofraKur} from './ev-sofra.js?v=1';
+import {sofraKur} from './ev-sofra.js?v=2';
 export const EN=5.5, BOY=4.6, TAV=3.25; // yarı genişlik, yarı derinlik, tavan
 export const DUZEN={
   duvar:[['Kireç','#ece0c8'],['Toprak','#c98f62'],['Çini mavisi','#4f86a3'],['Zeytin','#8b9868'],['Gül kurusu','#c0807d'],['Lacivert','#36476e']],
